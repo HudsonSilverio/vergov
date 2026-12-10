@@ -1,0 +1,65 @@
+# Regra de leitura: SICONFI RREO Anexo 02 — Despesa por funcao e subfuncao
+# Fonte: API do Tesouro Nacional
+# Dados reais de qualquer municipio de MG
+
+id: siconfi_rreo_anexo_02
+versao: 1
+tipo_dado: despesa_por_funcao
+
+# Como reconhecer esse arquivo
+assinatura:
+  formato: json
+  campos_obrigatorios:
+    - exercicio
+    - periodo
+    - cod_ibge
+    - conta
+    - coluna
+    - valor
+  campo_identificador:
+    campo: anexo
+    valor: "RREO-Anexo 02"
+
+# Mapeamento: campo da API → campo do contrato Pydantic
+mapeamento:
+  exercicio: exercicio
+  periodo: periodo
+  cod_ibge: cod_ibge
+  coluna: coluna
+  conta: conta
+  cod_conta: cod_conta
+  valor: valor
+  rotulo: rotulo
+  populacao: populacao
+  instituicao: instituicao
+
+# Quais colunas (do campo "coluna") extrair como metricas
+colunas_metricas:
+  - nome_original: "DOTAÇÃO INICIAL"
+    campo_destino: dotacao_inicial
+  - nome_original: "DOTAÇÃO ATUALIZADA (a)"
+    campo_destino: dotacao_atualizada
+  - nome_original: "DESPESAS EMPENHADAS ATÉ O BIMESTRE (b)"
+    campo_destino: empenhado
+  - nome_original: "DESPESAS LIQUIDADAS ATÉ O BIMESTRE (d)"
+    campo_destino: liquidado
+
+# Linhas a ignorar (totalizadores que nao sao funcao/subfuncao)
+ignorar_linhas:
+  - campo: conta
+    contem:
+      - "DESPESAS (EXCETO INTRA"
+      - "DESPESAS (INTRA"
+      - "TOTAL"
+      - "RESERVA"
+
+# Como carregar no banco
+carga:
+  modo: substituir_periodo
+  chave_periodo:
+    - cod_ibge
+    - exercicio
+    - periodo
+
+conciliacao:
+  total: soma(valor)

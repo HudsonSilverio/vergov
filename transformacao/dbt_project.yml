@@ -1,0 +1,40 @@
+# Projeto dbt — VerGov
+# Segue arquitetura Medallion (padrao lvgalvao/northwind):
+#   staging  = Silver (limpeza e tipagem)
+#   marts    = Gold   (fatos e dimensoes)
+#   indicadores = Gold (indicadores legais)
+#   alertas  = Gold   (regras de alerta)
+
+name: vergov
+version: "0.1.0"
+config-version: 2
+profile: vergov
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  vergov:
+    staging:
+      +materialized: view
+      +schema: tratada
+    marts:
+      +materialized: table
+      +schema: pronta
+    indicadores:
+      +materialized: table
+      +schema: pronta
+    alertas:
+      +materialized: table
+      +schema: pronta
+
+# Variaveis de negocio (limites legais)
+vars:
+  minimo_educacao: 0.25        # 25% da receita em educacao
+  minimo_saude: 0.15           # 15% da receita em saude
+  limite_pessoal_rcl: 0.54     # 54% da RCL (limite prudencial LRF)

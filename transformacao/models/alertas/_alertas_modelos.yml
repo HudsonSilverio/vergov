@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: alertas_fiscais
+    description: "Alertas automaticos quando indicadores ultrapassam limites"
+    columns:
+      - name: cod_ibge
+        tests:
+          - not_null
+      - name: exercicio
+        tests:
+          - not_null
+      - name: indicador
+        tests:
+          - not_null
+      - name: gravidade
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["critico", "alto", "medio"]
+      - name: mensagem
+        tests:
+          - not_null

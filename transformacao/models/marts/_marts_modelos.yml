@@ -1,0 +1,121 @@
+version: 2
+
+models:
+  - name: dim_municipio
+    description: "Dimensao de municipios de MG com codigo IBGE, nome e populacao"
+    columns:
+      - name: cod_ibge
+        description: "Codigo IBGE do municipio (7 digitos)"
+        tests:
+          - not_null
+          - unique
+
+      - name: nome
+        description: "Nome do municipio"
+        tests:
+          - not_null
+
+      - name: uf
+        description: "Unidade federativa"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["MG"]
+
+      - name: populacao
+        description: "Populacao estimada (Censo 2022)"
+        tests:
+          - not_null
+
+  - name: dim_tempo
+    description: "Dimensao temporal com ano, mes, bimestre e quadrimestre"
+    columns:
+      - name: ano_mes
+        description: "Chave no formato AAAA-MM"
+        tests:
+          - not_null
+          - unique
+
+      - name: ano
+        description: "Ano (ex: 2025)"
+        tests:
+          - not_null
+
+      - name: bimestre
+        description: "Bimestre (1 a 6) — periodicidade do RREO"
+        tests:
+          - not_null
+
+      - name: quadrimestre
+        description: "Quadrimestre (1 a 3) — periodicidade do RGF"
+        tests:
+          - not_null
+
+  - name: dim_orgao
+    description: "Dimensao de orgaos (secretarias) da prefeitura"
+    columns:
+      - name: orgao_id
+        description: "Codigo do orgao na prefeitura"
+        tests:
+          - not_null
+          - unique
+
+      - name: cod_ibge
+        description: "Municipio ao qual o orgao pertence"
+        tests:
+          - not_null
+
+      - name: nome
+        description: "Nome completo do orgao"
+        tests:
+          - not_null
+
+      - name: funcao_principal
+        description: "Area de governo principal (Educacao, Saude, etc.)"
+        tests:
+          - not_null
+
+  - name: fato_despesa_funcao
+    description: "Despesa orcamentaria por funcao/subfuncao, pivotada (Gold)"
+    columns:
+      - name: cod_ibge
+        tests:
+          - not_null
+      - name: exercicio
+        tests:
+          - not_null
+      - name: bimestre
+        tests:
+          - not_null
+      - name: funcao_subfuncao
+        tests:
+          - not_null
+      - name: dotacao_atualizada
+        tests:
+          - not_null
+      - name: empenhado
+        tests:
+          - not_null
+      - name: liquidado
+        tests:
+          - not_null
+
+  - name: fato_despesa_pessoal
+    description: "Despesa com pessoal e RCL por conta RGF, pivotada (Gold)"
+    columns:
+      - name: cod_ibge
+        tests:
+          - not_null
+      - name: exercicio
+        tests:
+          - not_null
+      - name: quadrimestre
+        tests:
+          - not_null
+      - name: conta_rgf
+        tests:
+          - not_null
+      - name: total_12_meses
+        tests:
+          - not_null

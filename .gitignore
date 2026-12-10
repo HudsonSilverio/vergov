@@ -1,0 +1,32 @@
+# ambiente virtual
+.venv/
+__pycache__/
+*.pyc
+
+# variaveis de ambiente (nunca commitar)
+.env
+
+# uv
+uv.lock
+
+# dbt
+transformacao/target/
+transformacao/dbt_packages/
+transformacao/logs/
+
+# dados reais (nunca commitar)
+dados_reais/
+
+# dados de teste baixados (publicos, mas pesados)
+dados_teste/publico/
+
+# IDE
+.vscode/
+.idea/
+
+# claude code (memorias locais)
+.claude/
+
+# sistema
+.DS_Store
+Thumbs.db

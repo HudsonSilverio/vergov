@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: bruta
+    description: "Dados crus como chegaram dos arquivos (camada Bronze)"
+    schema: bruta
+    tables:
+      - name: envios
+        description: "Registro de cada arquivo que entrou no sistema"
+      - name: linhas_extraidas
+        description: "Linhas extraidas dos arquivos, com origem exata"
+
+  - name: tratada
+    description: "Dados limpos e validados (camada Silver)"
+    schema: tratada
+    tables:
+      - name: rejeicoes
+        description: "Linhas que falharam na validacao Pydantic"
+      - name: despesa_funcao
+        description: "Despesa por funcao/subfuncao (RREO Anexo 02) validada"
+      - name: despesa_pessoal
+        description: "Despesa com pessoal e RCL (RGF Anexo 01) validada"

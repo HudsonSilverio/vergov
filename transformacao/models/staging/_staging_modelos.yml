@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: stg_despesa_funcao
+    description: "Despesa por funcao/subfuncao (RREO Anexo 02) padronizada"
+    columns:
+      - name: despesa_funcao_id
+        description: "ID unico da linha"
+        tests:
+          - unique
+          - not_null
+      - name: exercicio
+        tests:
+          - not_null
+      - name: bimestre
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6]
+      - name: cod_ibge
+        tests:
+          - not_null
+      - name: tipo_valor
+        tests:
+          - not_null
+      - name: funcao_subfuncao
+        tests:
+          - not_null
+      - name: valor
+        tests:
+          - not_null
+
+  - name: stg_despesa_pessoal
+    description: "Despesa com pessoal e RCL (RGF Anexo 01) padronizada"
+    columns:
+      - name: despesa_pessoal_id
+        description: "ID unico da linha"
+        tests:
+          - unique
+          - not_null
+      - name: exercicio
+        tests:
+          - not_null
+      - name: quadrimestre
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3]
+      - name: cod_ibge
+        tests:
+          - not_null
+      - name: tipo_valor
+        tests:
+          - not_null
+      - name: conta_rgf
+        tests:
+          - not_null
+      - name: valor
+        tests:
+          - not_null

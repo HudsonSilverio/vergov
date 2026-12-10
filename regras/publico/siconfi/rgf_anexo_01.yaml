@@ -1,0 +1,64 @@
+# Regra de leitura: SICONFI RGF Anexo 01 — Despesa com pessoal
+# Fonte: API do Tesouro Nacional
+# Mostra despesa com pessoal e % sobre a RCL
+
+id: siconfi_rgf_anexo_01
+versao: 1
+tipo_dado: despesa_pessoal
+
+assinatura:
+  formato: json
+  campos_obrigatorios:
+    - exercicio
+    - periodo
+    - cod_ibge
+    - conta
+    - coluna
+    - valor
+  campo_identificador:
+    campo: anexo
+    valor: "RGF-Anexo 01"
+
+mapeamento:
+  exercicio: exercicio
+  periodo: periodo
+  cod_ibge: cod_ibge
+  coluna: coluna
+  conta: conta
+  cod_conta: cod_conta
+  valor: valor
+  co_poder: poder
+  populacao: populacao
+  instituicao: instituicao
+
+# Colunas relevantes do RGF
+colunas_metricas:
+  - nome_original: "TOTAL (ÚLTIMOS 12 MESES) (a)"
+    campo_destino: total_12_meses
+  - nome_original: "% sobre a RCL Ajustada"
+    campo_destino: percentual_rcl
+
+# Contas-chave que nos interessam
+contas_chave:
+  - cod_conta: DespesaComPessoalBruta
+    descricao: "Despesa bruta com pessoal"
+  - cod_conta: DespesaComPessoalLiquida
+    descricao: "Despesa liquida com pessoal (apos deducoes)"
+  - cod_conta: ReceitaCorrenteLiquidaAjustada
+    descricao: "Receita corrente liquida ajustada"
+  - cod_conta: LimiteMaximo
+    descricao: "Limite maximo LRF (54%)"
+  - cod_conta: LimitePrudencial
+    descricao: "Limite prudencial LRF (51,3%)"
+  - cod_conta: LimiteDeAlerta
+    descricao: "Limite de alerta LRF (48,6%)"
+
+carga:
+  modo: substituir_periodo
+  chave_periodo:
+    - cod_ibge
+    - exercicio
+    - periodo
+
+conciliacao:
+  total: soma(valor)

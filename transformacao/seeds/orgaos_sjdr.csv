@@ -1,0 +1,11 @@
+orgao_id,cod_ibge,nome,sigla,funcao_principal
+01,3162500,Gabinete do Prefeito,GAB,Administracao
+02,3162500,Secretaria de Fazenda,SEFAZ,Administracao
+03,3162500,Secretaria de Educacao,SMED,Educacao
+04,3162500,Secretaria de Saude,SMS,Saude
+05,3162500,Secretaria de Assistencia Social,SMAS,Assistencia Social
+06,3162500,Secretaria de Obras e Urbanismo,SMOU,Urbanismo
+07,3162500,Secretaria de Cultura e Turismo,SMCT,Cultura
+08,3162500,Secretaria de Meio Ambiente,SMMA,Gestao Ambiental
+09,3162500,Secretaria de Transporte,SMT,Transporte
+10,3162500,Camara Municipal,CM,Legislativa

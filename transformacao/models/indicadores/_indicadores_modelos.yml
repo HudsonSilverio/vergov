@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: indicador_pessoal_rcl
+    description: "Percentual de despesa com pessoal sobre RCL (limite LRF 54%)"
+    columns:
+      - name: cod_ibge
+        tests:
+          - not_null
+      - name: exercicio
+        tests:
+          - not_null
+      - name: indicador
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["pessoal_rcl"]
+      - name: percentual_rcl
+        tests:
+          - not_null
+      - name: situacao
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["DENTRO_LIMITE", "ALERTA", "PRUDENCIAL", "ACIMA_LIMITE"]
+
+  - name: indicador_execucao_funcao
+    description: "Execucao orcamentaria por funcao com classificacao de situacao"
+    columns:
+      - name: cod_ibge
+        tests:
+          - not_null
+      - name: exercicio
+        tests:
+          - not_null
+      - name: funcao_subfuncao
+        tests:
+          - not_null
+      - name: situacao_execucao
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["ACIMA_DOTACAO", "BOA_EXECUCAO", "EXECUCAO_MEDIA", "BAIXA_EXECUCAO", "SEM_EXECUCAO"]
