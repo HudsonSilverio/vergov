@@ -1,0 +1,30 @@
+# Regra de leitura: Patrimonio Historico Tombado
+# Fonte: CSV da Secretaria de Cultura e Turismo
+
+id: manual_patrimonio
+versao: 1
+tipo_dado: patrimonio
+
+assinatura:
+  formato: csv
+  campos_obrigatorios:
+    - nome
+    - tipo
+    - tombamento
+    - estado_conservacao
+
+mapeamento:
+  bem_id: bem_id_externo
+  nome: nome
+  tipo: tipo
+  endereco: endereco
+  tombamento: tombamento
+  ano_tombamento: ano_tombamento
+  estado_conservacao: estado_conservacao
+  ultima_vistoria: ultima_vistoria
+  intervencao_necessaria: intervencao_necessaria
+  custo_estimado_restauro: custo_estimado_restauro
+  responsavel: responsavel
+
+carga:
+  modo: acrescentar

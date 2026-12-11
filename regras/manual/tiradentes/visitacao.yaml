@@ -1,0 +1,32 @@
+# Regra de leitura: Visitacao em Pontos Turisticos
+# Fonte: CSV da Secretaria de Cultura e Turismo
+
+id: manual_visitacao
+versao: 1
+tipo_dado: visitacao
+
+assinatura:
+  formato: csv
+  campos_obrigatorios:
+    - nome
+    - tipo
+    - mes
+    - ano
+    - visitantes
+
+mapeamento:
+  ponto_id: ponto_id_externo
+  nome: nome
+  tipo: tipo
+  mes: mes
+  ano: ano
+  visitantes: visitantes
+  receita_ingresso: receita_ingresso
+  horario_funcionamento: horario_funcionamento
+  necessita_manutencao: necessita_manutencao
+
+carga:
+  modo: substituir_periodo
+  chave_periodo:
+    - ano
+    - mes

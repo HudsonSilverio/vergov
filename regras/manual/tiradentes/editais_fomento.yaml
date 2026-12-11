@@ -1,0 +1,30 @@
+# Regra de leitura: Editais de Fomento Cultural
+# Fonte: CSV da Secretaria de Cultura e Turismo
+
+id: manual_editais_fomento
+versao: 1
+tipo_dado: edital_fomento
+
+assinatura:
+  formato: csv
+  campos_obrigatorios:
+    - nome_edital
+    - lei_base
+    - valor_total
+    - status
+
+mapeamento:
+  edital_id: edital_id_externo
+  nome_edital: nome_edital
+  lei_base: lei_base
+  valor_total: valor_total
+  vagas: vagas
+  data_abertura: data_abertura
+  data_encerramento: data_encerramento
+  inscritos: inscritos
+  aprovados: aprovados
+  valor_por_projeto: valor_por_projeto
+  status: status
+
+carga:
+  modo: acrescentar

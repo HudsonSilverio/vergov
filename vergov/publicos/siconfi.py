@@ -17,7 +17,6 @@ Uso:
 import hashlib
 import json
 import os
-from datetime import datetime
 from pathlib import Path
 
 import httpx
@@ -118,7 +117,9 @@ class ColetorSiconfi:
             )
             envio_id = cursor.fetchone()[0]
             conexao.commit()
-            print(f"  Envio registrado: id={envio_id}, {len(dados)} registros, {len(conteudo)} bytes")
+            print(
+                f"  Envio registrado: id={envio_id}, {len(dados)} registros, {len(conteudo)} bytes"
+            )
             return envio_id
 
         except Exception:
@@ -187,7 +188,9 @@ class ColetorSiconfi:
         Returns:
             envio_id ou None se ja existia
         """
-        print(f"Coletando RGF {anexo} de {cod_ibge}, exercicio {exercicio}, quadrimestre {periodo}...")
+        print(
+            f"Coletando RGF {anexo} de {cod_ibge}, exercicio {exercicio}, quadrimestre {periodo}..."
+        )
 
         params = {
             "an_exercicio": exercicio,

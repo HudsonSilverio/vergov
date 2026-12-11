@@ -10,15 +10,17 @@ Padrao: caio-moliveira/sales-pipeline-project (SalesRecord)
 
 from pydantic import BaseModel, field_validator
 
+from vergov.contratos._helpers import float_flexivel
+
 
 class DespesaFuncao(BaseModel):
     """Uma linha de despesa por funcao/subfuncao do RREO."""
 
     exercicio: int
-    periodo: int                     # bimestre (1-6)
+    periodo: int  # bimestre (1-6)
     cod_ibge: int | str
-    coluna: str                      # tipo de valor (dotacao, empenhado, etc.)
-    conta: str                       # funcao ou subfuncao
+    coluna: str  # tipo de valor (dotacao, empenhado, etc.)
+    conta: str  # funcao ou subfuncao
     cod_conta: str | None = None
     valor: float | None = None
     rotulo: str | None = None
@@ -46,9 +48,4 @@ class DespesaFuncao(BaseModel):
     @field_validator("valor", mode="before")
     @classmethod
     def valor_numerico(cls, v):
-        if v is None:
-            return 0.0
-        if isinstance(v, str):
-            # Formato brasileiro: "1.234,56" -> 1234.56
-            v = v.replace(".", "").replace(",", ".")
-        return float(v)
+        return float_flexivel(v, 0.0)

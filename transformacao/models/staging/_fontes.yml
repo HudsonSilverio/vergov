@@ -20,3 +20,17 @@ sources:
         description: "Despesa por funcao/subfuncao (RREO Anexo 02) validada"
       - name: despesa_pessoal
         description: "Despesa com pessoal e RCL (RGF Anexo 01) validada"
+      - name: orcamento_secretaria
+        description: "Orcamento da secretaria por funcao/subfuncao/programa/acao"
+      - name: evento
+        description: "Eventos culturais e turisticos da secretaria"
+      - name: patrimonio
+        description: "Bens do patrimonio historico tombado"
+      - name: edital_fomento
+        description: "Editais de fomento cultural (Aldir Blanc, Paulo Gustavo, etc.)"
+      - name: visitacao
+        description: "Visitacao mensal em pontos turisticos"
+      - name: contrato
+        description: "Contratos da secretaria com fornecedores"
+      - name: pessoal
+        description: "Servidores da secretaria"

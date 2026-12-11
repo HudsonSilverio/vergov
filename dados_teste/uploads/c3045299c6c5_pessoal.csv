@@ -1,0 +1,24 @@
+matricula;cargo;vinculo;lotacao;salario_bruto;data_admissao;ativo
+01040;Secretário Municipal de Turismo, Cultura, Esporte e Lazer;comissionado;turismo;6800.00;02/01/2025;sim
+01057;Secretário Municipal de Turismo, Cultura, Esporte e Lazer;comissionado;turismo;6850.00;02/01/2021;nao
+01074;Diretor de Cultura e Patrimônio;comissionado;cultura;4100.00;06/01/2025;sim
+01091;Diretor de Turismo;comissionado;turismo;4100.00;03/02/2021;sim
+01108;Coordenador de Eventos;comissionado;turismo;2950.00;01/03/2022;sim
+01125;Coordenador de Esportes;comissionado;esporte;2950.00;06/01/2025;sim
+01142;Coordenador do Centro de Atendimento ao Turista;comissionado;turismo;2400.00;01/08/2023;sim
+01159;Arquiteto e Urbanista;efetivo;cultura;4950.00;14/03/2012;sim
+01176;Agente Cultural;efetivo;cultura;2480.00;02/05/2009;sim
+01193;Agente Cultural;efetivo;cultura;2310.00;10/02/2014;sim
+01210;Agente Cultural;efetivo;cultura;2190.00;01/04/2019;sim
+01227;Monitor de Museu / Casa de Cultura;efetivo;cultura;1920.00;01/04/2019;sim
+01244;Guia de Turismo;efetivo;turismo;2240.00;15/06/2011;sim
+01261;Guia de Turismo;efetivo;turismo;2080.00;01/04/2019;sim
+01278;Guia de Turismo;temporario;turismo;1850.00;03/02/2025;sim
+01295;Guia de Turismo;temporario;turismo;1850.00;01/02/2024;nao
+01312;Instrutor de Esportes;efetivo;esporte;2150.00;15/06/2011;sim
+01329;Instrutor de Esportes;temporario;esporte;1950.00;03/02/2025;sim
+01346;Auxiliar Administrativo;efetivo;cultura;1980.00;02/05/2009;sim
+01363;Auxiliar Administrativo;efetivo;turismo;1760.00;01/04/2019;sim
+01380;Auxiliar de Serviços Gerais;efetivo;lazer;1640.00;02/05/2009;sim
+01397;Vigia;efetivo;cultura;1610.00;15/06/2011;sim
+01414;Motorista;efetivo;turismo;2050.00;10/02/2014;sim

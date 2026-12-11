@@ -1,271 +1,261 @@
 """
-Painel VerGov — Raio-X Fiscal do Municipio.
+Painel VerGov — Secretaria de Cultura e Turismo.
 
-Le dados da camada Gold (pronta) e mostra:
-- Resumo fiscal (pessoal/RCL, execucao)
-- Despesa por funcao (grafico de barras)
-- Indicadores legais com semaforo
-- Alertas automaticos
+Tela de login com email/senha, apos autenticacao mostra o painel
+da secretaria com dashboard, alertas, certificacao ISO e upload.
 
-Padrao: lvgalvao/data-engineering-roadmap (dashboard com Streamlit)
+Leitura de dados via vergov/consultas/ (Regra 4).
 
 Uso:
     streamlit run vergov/painel/app.py
 """
 
-import os
+# Forca reload dos modulos para evitar cache velho do Streamlit
+import importlib
+import sys
 
-import pandas as pd
-import psycopg2
 import streamlit as st
-from dotenv import load_dotenv
-
-load_dotenv()
 
 
-def _conectar():
-    """Cria conexao com o Postgres."""
-    return psycopg2.connect(
-        host=os.getenv("POSTGRES_HOST", "localhost"),
-        port=os.getenv("POSTGRES_PORT", "5432"),
-        dbname=os.getenv("POSTGRES_DB", "vergov"),
-        user=os.getenv("POSTGRES_USER", "vergov"),
-        password=os.getenv("POSTGRES_PASSWORD", "vergov_dev"),
-    )
+def _recarregar_modulos() -> None:
+    """Recarrega modulos internos em ordem de dependencia durante dev no Streamlit."""
+    ordem = [
+        "vergov.contratos._helpers",
+        "vergov.contratos.contrato_secretaria",
+        "vergov.contratos.despesa_funcao",
+        "vergov.contratos.despesa_pessoal",
+        "vergov.contratos.edital_fomento",
+        "vergov.contratos.evento",
+        "vergov.contratos.orcamento_secretaria",
+        "vergov.contratos.patrimonio",
+        "vergov.contratos.pessoal",
+        "vergov.contratos.visitacao",
+        "vergov.validador.validador",
+        "vergov.leitor.leitor",
+        "vergov.consultas.consultas",
+        "vergov.acesso.autenticacao",
+        "vergov.painel.estilo",
+        "vergov.painel.paginas.alertas",
+        "vergov.painel.paginas.certificacao_iso",
+        "vergov.painel.paginas.dashboard",
+        "vergov.painel.paginas.upload",
+        "vergov.assistente.assistente",
+    ]
+    for nome in ordem:
+        if nome in sys.modules:
+            importlib.reload(sys.modules[nome])
 
 
-@st.cache_data(ttl=300)
-def consultar(sql: str) -> pd.DataFrame:
-    """Executa SQL e retorna DataFrame."""
-    conn = _conectar()
-    try:
-        return pd.read_sql(sql, conn)
-    finally:
-        conn.close()
+_recarregar_modulos()
 
+import pandas as pd  # noqa: E402
+
+from vergov.acesso.autenticacao import autenticar  # noqa: E402
+from vergov.consultas.consultas import Consultas  # noqa: E402
+from vergov.painel.estilo import aplicar_estilo, logo_login, logo_sidebar  # noqa: E402
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def _cached_municipio(secretaria: str) -> pd.DataFrame:
+    return Consultas(secretaria).municipio()
+
+
+from vergov.painel.paginas import alertas, certificacao_iso, dashboard, upload  # noqa: E402
 
 # === CONFIGURACAO DA PAGINA ===
 
 st.set_page_config(
-    page_title="VerGov — Raio-X Fiscal",
+    page_title="VerGov — Cultura e Turismo",
     page_icon="🏛️",
     layout="wide",
 )
 
-st.title("VerGov — Raio-X Fiscal")
-st.caption("Regiao Campo das Vertentes (MG) | Dados reais do SICONFI / Tesouro Nacional")
-
-# === SIDEBAR: FILTROS ===
-
-st.sidebar.header("Filtros")
-
-municipios = consultar("SELECT cod_ibge, nome FROM pronta.dim_municipio ORDER BY nome;")
-municipio_sel = st.sidebar.selectbox(
-    "Municipio",
-    municipios["nome"].tolist(),
-    index=municipios["nome"].tolist().index("Sao Joao del-Rei")
-    if "Sao Joao del-Rei" in municipios["nome"].tolist()
-    else 0,
-)
-cod_ibge = municipios[municipios["nome"] == municipio_sel]["cod_ibge"].values[0]
-
-exercicios = consultar(
-    f"SELECT DISTINCT exercicio FROM pronta.fato_despesa_funcao "
-    f"WHERE cod_ibge = '{cod_ibge}' ORDER BY exercicio DESC;"
-)
-
-if exercicios.empty:
-    st.sidebar.warning("Sem dados fiscais para este municipio.")
-    st.info(
-        f"O municipio **{municipio_sel}** ainda nao tem dados no sistema. "
-        f"Por enquanto, apenas Sao Joao del-Rei tem dados coletados do SICONFI. "
-        f"Selecione Sao Joao del-Rei na sidebar para ver o Raio-X."
-    )
-    st.stop()
-
-exercicio_sel = st.sidebar.selectbox("Exercicio", exercicios["exercicio"].tolist())
-
-bimestres = consultar(
-    f"SELECT DISTINCT bimestre FROM pronta.fato_despesa_funcao "
-    f"WHERE cod_ibge = '{cod_ibge}' AND exercicio = {exercicio_sel} ORDER BY bimestre DESC;"
-)
-bimestre_sel = st.sidebar.selectbox("Bimestre", bimestres["bimestre"].tolist())
+aplicar_estilo()
 
 
-# === SECAO 1: INDICADOR PESSOAL/RCL ===
-
-st.header("Indicador Legal: Pessoal / RCL")
-
-pessoal = consultar(
-    f"SELECT * FROM pronta.indicador_pessoal_rcl "
-    f"WHERE cod_ibge = '{cod_ibge}' AND exercicio = {exercicio_sel} "
-    f"ORDER BY quadrimestre;"
-)
-
-if not pessoal.empty:
-    ultimo = pessoal.iloc[-1]
-
-    col1, col2, col3, col4 = st.columns(4)
-    col1.metric(
-        "Despesa Pessoal (12m)",
-        f"R$ {ultimo['despesa_pessoal_12m']:,.0f}".replace(",", "."),
-    )
-    col2.metric("% da RCL", f"{ultimo['percentual_rcl']}%")
-    col3.metric("Limite Maximo", f"{ultimo['limite_maximo']}%")
-
-    situacao = ultimo["situacao"]
-    cor = {
-        "DENTRO_LIMITE": "🟢",
-        "ALERTA": "🟡",
-        "PRUDENCIAL": "🟠",
-        "ACIMA_LIMITE": "🔴",
-    }
-    col4.metric("Situacao", f"{cor.get(situacao, '')} {situacao}")
-
-    # Grafico evolucao por quadrimestre
-    if len(pessoal) > 1:
-        st.subheader("Evolucao Pessoal/RCL por Quadrimestre")
-        chart_data = pessoal[["quadrimestre", "percentual_rcl", "limite_maximo"]].copy()
-        chart_data = chart_data.rename(columns={
-            "percentual_rcl": "% Pessoal/RCL",
-            "limite_maximo": "Limite 54%",
-        })
-        chart_data = chart_data.set_index("quadrimestre")
-        st.line_chart(chart_data)
-else:
-    st.info("Sem dados de pessoal/RCL para este municipio e exercicio.")
+# === FUNCOES DE SESSAO ===
 
 
-# === SECAO 2: DESPESA POR FUNCAO ===
-
-st.header("Despesa por Funcao")
-
-despesas = consultar(
-    f"SELECT funcao_subfuncao, dotacao_atualizada, empenhado, liquidado, pct_execucao "
-    f"FROM pronta.fato_despesa_funcao "
-    f"WHERE cod_ibge = '{cod_ibge}' AND exercicio = {exercicio_sel} "
-    f"AND bimestre = {bimestre_sel} AND dotacao_atualizada > 0 "
-    f"ORDER BY dotacao_atualizada DESC;"
-)
-
-if not despesas.empty:
-    # Metricas resumo
-    col1, col2, col3 = st.columns(3)
-    col1.metric(
-        "Dotacao Total",
-        f"R$ {despesas['dotacao_atualizada'].sum():,.0f}".replace(",", "."),
-    )
-    col2.metric(
-        "Total Empenhado",
-        f"R$ {despesas['empenhado'].sum():,.0f}".replace(",", "."),
-    )
-    pct_geral = (
-        despesas["empenhado"].sum() / despesas["dotacao_atualizada"].sum() * 100
-        if despesas["dotacao_atualizada"].sum() > 0
-        else 0
-    )
-    col3.metric("Execucao Geral", f"{pct_geral:.1f}%")
-
-    # Top 10 funcoes por dotacao
-    st.subheader(f"Top 10 Funcoes — Bimestre {bimestre_sel}")
-    top10 = despesas.head(10).copy()
-    top10["funcao_subfuncao"] = top10["funcao_subfuncao"].str[:30]
-
-    chart = top10[["funcao_subfuncao", "dotacao_atualizada", "empenhado"]].copy()
-    chart = chart.rename(columns={
-        "funcao_subfuncao": "Funcao",
-        "dotacao_atualizada": "Dotacao",
-        "empenhado": "Empenhado",
-    })
-    chart = chart.set_index("Funcao")
-    st.bar_chart(chart)
-
-    # Tabela completa
-    with st.expander("Ver tabela completa"):
-        st.dataframe(
-            despesas.rename(columns={
-                "funcao_subfuncao": "Funcao/Subfuncao",
-                "dotacao_atualizada": "Dotacao Atualizada",
-                "empenhado": "Empenhado",
-                "liquidado": "Liquidado",
-                "pct_execucao": "% Execucao",
-            }),
-            use_container_width=True,
-            hide_index=True,
-        )
-else:
-    st.info("Sem dados de despesa para este filtro.")
+def _iniciar_sessao():
+    """Inicializa variaveis de sessao se nao existem."""
+    if "usuario" not in st.session_state:
+        st.session_state.usuario = None
 
 
-# === SECAO 3: EXECUCAO POR FUNCAO (SEMAFORO) ===
-
-st.header("Situacao da Execucao Orcamentaria")
-
-execucao = consultar(
-    f"SELECT funcao_subfuncao, pct_execucao, situacao_execucao, "
-    f"dotacao_atualizada, empenhado "
-    f"FROM pronta.indicador_execucao_funcao "
-    f"WHERE cod_ibge = '{cod_ibge}' AND exercicio = {exercicio_sel} "
-    f"AND bimestre = {bimestre_sel} AND dotacao_atualizada > 1000000 "
-    f"ORDER BY pct_execucao ASC;"
-)
-
-if not execucao.empty:
-    semaforo = {
-        "ACIMA_DOTACAO": "🔴 Acima da dotacao",
-        "BOA_EXECUCAO": "🟢 Boa execucao",
-        "EXECUCAO_MEDIA": "🟡 Execucao media",
-        "BAIXA_EXECUCAO": "🟠 Baixa execucao",
-        "SEM_EXECUCAO": "⚫ Sem execucao",
-    }
-    execucao["Situacao"] = execucao["situacao_execucao"].map(semaforo)
-
-    st.dataframe(
-        execucao[["funcao_subfuncao", "pct_execucao", "Situacao",
-                   "dotacao_atualizada", "empenhado"]].rename(columns={
-            "funcao_subfuncao": "Funcao",
-            "pct_execucao": "% Execucao",
-            "dotacao_atualizada": "Dotacao",
-            "empenhado": "Empenhado",
-        }),
-        use_container_width=True,
-        hide_index=True,
-    )
-else:
-    st.info("Sem dados de execucao para este filtro.")
+def _fazer_logout():
+    """Limpa sessao do usuario."""
+    st.session_state.usuario = None
 
 
-# === SECAO 4: ALERTAS ===
+# === TELA DE LOGIN ===
 
-st.header("Alertas Fiscais")
 
-alertas = consultar(
-    f"SELECT gravidade, indicador, mensagem, periodo, tipo_periodo "
-    f"FROM pronta.alertas_fiscais "
-    f"WHERE cod_ibge = '{cod_ibge}' AND exercicio = {exercicio_sel} "
-    f"ORDER BY gravidade, periodo;"
-)
+def _tela_login():
+    """Renderiza a tela de login."""
+    # Espaco vertical
+    st.markdown("<br>", unsafe_allow_html=True)
 
-if not alertas.empty:
-    icone = {"critico": "🔴", "alto": "🟠", "medio": "🟡"}
+    col1, col2, col3 = st.columns([1, 1.5, 1])
 
-    for _, alerta in alertas.iterrows():
-        grav = alerta["gravidade"]
+    with col2:
+        logo_login()
+
         st.markdown(
-            f"{icone.get(grav, '⚪')} **[{grav.upper()}]** "
-            f"{alerta['mensagem']} "
-            f"*({alerta['tipo_periodo']} {alerta['periodo']})*"
+            '<p class="login-subtitulo">' "Plataforma de dados para secretarias municipais" "</p>",
+            unsafe_allow_html=True,
         )
 
-    st.caption(f"Total: {len(alertas)} alerta(s)")
+        # Card de login
+        st.markdown('<div class="login-container">', unsafe_allow_html=True)
+        st.markdown(
+            '<p class="login-titulo">Acesse sua conta</p>',
+            unsafe_allow_html=True,
+        )
+
+        with st.form("login_form"):
+            email = st.text_input(
+                "Email institucional",
+                placeholder="usuario@prefeitura.gov.br",
+            )
+            senha = st.text_input("Senha", type="password")
+            st.markdown("<br>", unsafe_allow_html=True)
+            enviado = st.form_submit_button("Entrar", use_container_width=True)
+
+        if enviado:
+            if not email or not senha:
+                st.error("Preencha email e senha.")
+            else:
+                usuario = autenticar(email, senha)
+                if usuario:
+                    st.session_state.usuario = usuario
+                    st.rerun()
+                else:
+                    st.error("Email ou senha incorretos.")
+
+        st.markdown("</div>", unsafe_allow_html=True)
+
+        st.markdown("<br>", unsafe_allow_html=True)
+        st.caption("Teste: cultura@tiradentes.gov.br / teste123")
+
+
+# === PAINEL DA SECRETARIA ===
+
+# Icones para cada pagina
+_ICONES_NAV = {
+    "Dashboard": "📊",
+    "Alertas": "🔔",
+    "Certificacao ISO": "🏅",
+    "Upload": "📎",
+}
+
+
+def _painel_secretaria():
+    """Renderiza o painel apos login."""
+    usuario = st.session_state.usuario
+    consultas = Consultas(usuario["secretaria"])
+
+    mun = _cached_municipio(usuario["secretaria"])
+    nome_municipio = mun.iloc[0]["nome"] if not mun.empty else usuario["cod_ibge"]
+
+    # === SIDEBAR ===
+    with st.sidebar:
+        logo_sidebar()
+
+        # Info do usuario
+        st.markdown(
+            f'<div style="text-align: center; padding: 4px 0 0 0;">'
+            f'<span style="color: #F2F5F9; font-weight: 600; font-size: 14px;">'
+            f'{usuario["nome"]}</span><br>'
+            f'<span style="color: #9AA4B2; font-size: 12px;">'
+            f'{usuario["secretaria"].replace("_", " ").title()}</span><br>'
+            f'<span style="color: #9AA4B2; font-size: 12px;">'
+            f'{nome_municipio}</span>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+
+        st.markdown("---")
+
+        # Navegacao com icones
+        opcoes = list(_ICONES_NAV.keys())
+        opcoes_formatadas = [f"{_ICONES_NAV[op]}  {op}" for op in opcoes]
+
+        pagina_idx = st.radio(
+            "Navegacao",
+            range(len(opcoes)),
+            format_func=lambda i: opcoes_formatadas[i],
+            label_visibility="collapsed",
+        )
+        pagina = opcoes[pagina_idx]
+
+        st.markdown("---")
+
+        # === ASSISTENTE IA ===
+        st.markdown(
+            '<div style="color: #9AA4B2; font-size: 11px; '
+            "text-transform: uppercase; letter-spacing: 0.08em; "
+            'margin-bottom: 8px;">🤖 Assistente IA</div>',
+            unsafe_allow_html=True,
+        )
+
+        pergunta_ia = st.text_input(
+            "Pergunte sobre os dados",
+            placeholder="Ex: Quais eventos tiveram mais publico?",
+            label_visibility="collapsed",
+            key="sidebar_pergunta_ia",
+        )
+
+        if st.button("Perguntar", key="sidebar_enviar_ia", use_container_width=True):
+            if not pergunta_ia.strip():
+                st.warning("Digite uma pergunta.")
+            else:
+                from vergov.assistente.assistente import ia_disponivel
+
+                if not ia_disponivel():
+                    st.info("🔧 IA nao configurada.\n\n" "Instale com:\n`uv sync --extra ia`")
+                else:
+                    st.info(
+                        "🚧 Em breve: resposta gerada pela IA.\n\n"
+                        "O modulo do assistente esta preparado "
+                        "e sera ativado na proxima fatia."
+                    )
+
+        # Ultima resposta guardada na sessao
+        if "ultima_resposta_ia" in st.session_state:
+            with st.expander("Ultima resposta", expanded=True):
+                st.markdown(st.session_state["ultima_resposta_ia"])
+
+        st.markdown("---")
+
+        if st.button("Sair", use_container_width=True):
+            _fazer_logout()
+            st.rerun()
+
+        # Rodape sidebar
+        st.markdown(
+            '<div style="text-align: center; padding: 16px 0 0 0;">'
+            '<span style="color: #9AA4B2; font-size: 11px;">'
+            "VerGov · Dados organizados,<br>municipio certificado."
+            "</span></div>",
+            unsafe_allow_html=True,
+        )
+
+    # === CONTEUDO ===
+    if pagina == "Dashboard":
+        dashboard.mostrar(consultas, usuario)
+    elif pagina == "Alertas":
+        alertas.mostrar(consultas, usuario)
+    elif pagina == "Certificacao ISO":
+        certificacao_iso.mostrar(consultas, usuario)
+    elif pagina == "Upload":
+        upload.mostrar(consultas, usuario)
+
+
+# === MAIN ===
+
+_iniciar_sessao()
+
+if st.session_state.usuario:
+    _painel_secretaria()
 else:
-    st.success("Nenhum alerta fiscal para este periodo.")
-
-
-# === RODAPE ===
-
-st.divider()
-st.caption(
-    "VerGov v0.1 | Dados publicos do SICONFI (Tesouro Nacional) | "
-    "Pipeline: Coletor → Leitor → Validador → dbt → Painel"
-)
+    _tela_login()

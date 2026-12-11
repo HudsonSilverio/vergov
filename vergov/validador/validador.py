@@ -16,14 +16,20 @@ Uso:
 
 import json
 import os
-from pathlib import Path
 
 import psycopg2
 from dotenv import load_dotenv
 from pydantic import ValidationError
 
+from vergov.contratos.contrato_secretaria import ContratoSecretaria
 from vergov.contratos.despesa_funcao import DespesaFuncao
 from vergov.contratos.despesa_pessoal import DespesaPessoal
+from vergov.contratos.edital_fomento import EditalFomento
+from vergov.contratos.evento import Evento
+from vergov.contratos.orcamento_secretaria import OrcamentoSecretaria
+from vergov.contratos.patrimonio import Patrimonio
+from vergov.contratos.pessoal import Pessoal
+from vergov.contratos.visitacao import Visitacao
 
 load_dotenv()
 
@@ -33,17 +39,162 @@ CONTRATOS = {
         "modelo": DespesaFuncao,
         "tabela": "tratada.despesa_funcao",
         "campos": [
-            "envio_id", "linha_id", "exercicio", "periodo", "cod_ibge",
-            "coluna", "conta", "cod_conta", "valor", "rotulo", "populacao",
+            "envio_id",
+            "linha_id",
+            "exercicio",
+            "periodo",
+            "cod_ibge",
+            "coluna",
+            "conta",
+            "cod_conta",
+            "valor",
+            "rotulo",
+            "populacao",
         ],
     },
     "siconfi_rgf_anexo_01": {
         "modelo": DespesaPessoal,
         "tabela": "tratada.despesa_pessoal",
         "campos": [
-            "envio_id", "linha_id", "exercicio", "periodo", "cod_ibge",
-            "coluna", "conta", "cod_conta", "valor", "populacao",
-            "poder", "instituicao",
+            "envio_id",
+            "linha_id",
+            "exercicio",
+            "periodo",
+            "cod_ibge",
+            "coluna",
+            "conta",
+            "cod_conta",
+            "valor",
+            "populacao",
+            "poder",
+            "instituicao",
+        ],
+    },
+    "manual_orcamento_secretaria": {
+        "modelo": OrcamentoSecretaria,
+        "tabela": "tratada.orcamento_secretaria",
+        "campos": [
+            "envio_id",
+            "linha_id",
+            "exercicio",
+            "funcao",
+            "subfuncao",
+            "programa",
+            "acao",
+            "dotacao_inicial",
+            "credito_adicional",
+            "dotacao_atualizada",
+            "empenhado",
+            "liquidado",
+            "pago",
+        ],
+    },
+    "manual_eventos": {
+        "modelo": Evento,
+        "tabela": "tratada.evento",
+        "campos": [
+            "envio_id",
+            "linha_id",
+            "evento_id_externo",
+            "nome",
+            "tipo",
+            "data_inicio",
+            "data_fim",
+            "orcamento_previsto",
+            "despesa_realizada",
+            "publico_estimado",
+            "publico_real",
+            "patrocinio_captado",
+            "local",
+            "status",
+        ],
+    },
+    "manual_patrimonio": {
+        "modelo": Patrimonio,
+        "tabela": "tratada.patrimonio",
+        "campos": [
+            "envio_id",
+            "linha_id",
+            "bem_id_externo",
+            "nome",
+            "tipo",
+            "endereco",
+            "tombamento",
+            "ano_tombamento",
+            "estado_conservacao",
+            "ultima_vistoria",
+            "intervencao_necessaria",
+            "custo_estimado_restauro",
+            "responsavel",
+        ],
+    },
+    "manual_editais_fomento": {
+        "modelo": EditalFomento,
+        "tabela": "tratada.edital_fomento",
+        "campos": [
+            "envio_id",
+            "linha_id",
+            "edital_id_externo",
+            "nome_edital",
+            "lei_base",
+            "valor_total",
+            "vagas",
+            "data_abertura",
+            "data_encerramento",
+            "inscritos",
+            "aprovados",
+            "valor_por_projeto",
+            "status",
+        ],
+    },
+    "manual_visitacao": {
+        "modelo": Visitacao,
+        "tabela": "tratada.visitacao",
+        "campos": [
+            "envio_id",
+            "linha_id",
+            "ponto_id_externo",
+            "nome",
+            "tipo",
+            "mes",
+            "ano",
+            "visitantes",
+            "receita_ingresso",
+            "horario_funcionamento",
+            "necessita_manutencao",
+        ],
+    },
+    "manual_contratos": {
+        "modelo": ContratoSecretaria,
+        "tabela": "tratada.contrato",
+        "campos": [
+            "envio_id",
+            "linha_id",
+            "contrato_id_externo",
+            "fornecedor",
+            "cnpj",
+            "objeto",
+            "tipo",
+            "valor",
+            "data_inicio",
+            "data_fim",
+            "evento_relacionado",
+            "situacao",
+        ],
+    },
+    "manual_pessoal": {
+        "modelo": Pessoal,
+        "tabela": "tratada.pessoal",
+        "campos": [
+            "envio_id",
+            "linha_id",
+            "matricula",
+            "cargo",
+            "vinculo",
+            "lotacao",
+            "salario_bruto",
+            "data_admissao",
+            "ativo",
         ],
     },
 }
@@ -136,10 +287,15 @@ class Validador:
                     for detalhe in erro.errors():
                         campo_erro = ".".join(str(loc) for loc in detalhe["loc"])
                         valor_original = dados.get(campo_erro, "")
-                        lote_rejeicoes.append((
-                            envio_id, linha_id, campo_erro,
-                            str(valor_original)[:200], detalhe["msg"][:500],
-                        ))
+                        lote_rejeicoes.append(
+                            (
+                                envio_id,
+                                linha_id,
+                                campo_erro,
+                                str(valor_original)[:200],
+                                detalhe["msg"][:500],
+                            )
+                        )
                     rejeitados += 1
 
             # Batch insert validos
@@ -199,8 +355,10 @@ class Validador:
             total_validos += resultado["validos"]
             total_rejeitados += resultado["rejeitados"]
 
-        print(f"\nTotal: {total_validos} validos, {total_rejeitados} rejeitados "
-              f"de {len(envios_validos)} envio(s).")
+        print(
+            f"\nTotal: {total_validos} validos, {total_rejeitados} rejeitados "
+            f"de {len(envios_validos)} envio(s)."
+        )
         return {
             "total_validos": total_validos,
             "total_rejeitados": total_rejeitados,

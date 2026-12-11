@@ -1,0 +1,15 @@
+edital_id;nome_edital;lei_base;valor_total;vagas;data_abertura;data_encerramento;inscritos;aprovados;valor_por_projeto;status
+ED-2024-01;LPG – Produção Audiovisual (curtas e documentários);Paulo_Gustavo;82900.00;4;18/12/2023;29/01/2024;11;4;20725.00;prestacao_contas
+ED-2024-02;LPG – Demais Áreas da Cultura;Paulo_Gustavo;35600.00;8;18/12/2023;29/01/2024;19;8;4450.00;prestacao_contas
+ED-2024-03;PNAB 2024 – Prêmio Trajetórias Culturais;Aldir_Blanc;46000.00;10;07/10/2024;08/11/2024;23;10;4600.00;encerrado
+ED-2024-04;PNAB 2024 – Fomento a Projetos Culturais;Aldir_Blanc;30000.00;3;07/10/2024;08/11/2024;9;3;10000.00;prestacao_contas
+ED-2024-05;Apoio às Festas Tradicionais e Religiosas 2024;Municipal;24000.00;8;04/03/2024;05/04/2024;10;8;3000.00;encerrado
+ED-2024-06;Ocupação Artística da Casa de Cultura 2024;Municipal;12000.00;6;05/02/2024;08/03/2024;14;6;2000.00;encerrado
+ED-2024-07;Bolsa Atleta Municipal 2024;Municipal;21600.00;6;15/01/2024;16/02/2024;9;6;3600.00;encerrado
+ED-2025-01;PNAB 2025 – Prêmio Mestres e Mestras da Cultura Popular;Aldir_Blanc;36000.00;6;02/06/2025;04/07/2025;13;6;6000.00;encerrado
+ED-2025-02;PNAB 2025 – Fomento a Projetos (música, cênicas e artesanato);Aldir_Blanc;40000.00;4;02/06/2025;04/07/2025;12;4;10000.00;em_execucao
+ED-2025-03;Apoio às Festas Tradicionais e Religiosas 2025;Municipal;27000.00;9;10/03/2025;11/04/2025;11;9;3000.00;prestacao_contas
+ED-2025-04;Ocupação Artística da Casa de Cultura 2025;Municipal;14000.00;7;03/02/2025;07/03/2025;16;7;2000.00;em_execucao
+ED-2025-05;Bolsa Atleta Municipal 2025;Municipal;24000.00;8;13/01/2025;14/02/2025;12;7;3000.00;em_execucao
+ED-2025-06;Prêmio Ceramistas e Artesãos de Tiradentes;Municipal;10000.00;5;12/05/2025;13/06/2025;8;5;2000.00;encerrado
+ED-2025-07;Calendário Cultural 2026 – Fomento a Pequenos Eventos;Municipal;30000.00;6;15/12/2025;30/01/2026;5;0;5000.00;aberto

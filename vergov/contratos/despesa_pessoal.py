@@ -10,19 +10,21 @@ Padrao: caio-moliveira/sales-pipeline-project (SalesRecord)
 
 from pydantic import BaseModel, field_validator
 
+from vergov.contratos._helpers import float_flexivel
+
 
 class DespesaPessoal(BaseModel):
     """Uma linha de despesa com pessoal / RCL do RGF."""
 
     exercicio: int
-    periodo: int                     # quadrimestre (1-3)
+    periodo: int  # quadrimestre (1-3)
     cod_ibge: int | str
-    coluna: str                      # tipo de valor
-    conta: str                       # conta RGF (DespesaComPessoalBruta, etc.)
+    coluna: str  # tipo de valor
+    conta: str  # conta RGF (DespesaComPessoalBruta, etc.)
     cod_conta: str | None = None
     valor: float | None = None
     populacao: int | None = None
-    poder: str | None = None         # E=Executivo, L=Legislativo
+    poder: str | None = None  # E=Executivo, L=Legislativo
     instituicao: str | None = None
 
     @field_validator("exercicio")
@@ -47,8 +49,4 @@ class DespesaPessoal(BaseModel):
     @field_validator("valor", mode="before")
     @classmethod
     def valor_numerico(cls, v):
-        if v is None:
-            return 0.0
-        if isinstance(v, str):
-            v = v.replace(".", "").replace(",", ".")
-        return float(v)
+        return float_flexivel(v, 0.0)

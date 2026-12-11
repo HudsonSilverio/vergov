@@ -200,5 +200,14 @@ OCR de PDF escaneado; servidor MCP expondo `consultas/`; módulo ISO (Raio-X ISO
 | Modelo de IA da demonstração (Ollama local ou API gratuita) | Fatia 1, passo 8 | Fundador |
 | Sistema operacional do fundador e Docker instalado | Fatia 0 | Fundador |
 
-## 10. Glossário mínimo
+## 10. Repositórios de referência (farol máximo)
+Estes três repositórios definem o padrão de qualidade do projeto. Toda decisão técnica deve se alinhar a eles. Quando se afastar, justifique em `docs/decisoes.md`.
+
+1. **lvgalvao/data-engineering-roadmap** — pyproject.toml + taskipy, testes pytest com fixtures, dbt Medallion (bronze→silver→gold por domínio), variáveis de negócio no `dbt_project.yml`, pre-commit + formatação.
+2. **caio-moliveira/sales-pipeline-project** — ETL modular (extract/transform/load), Pydantic row-by-row, Streamlit com `@st.cache_data` + funções de consulta separadas, credenciais via `env_var()` no dbt.
+3. **FabioCantarimM/pdf-extractor** — regras de leitura configuráveis, orquestração extract→sanitize→db.
+
+**Regra:** use só as ideias, reescreva, nunca copie código (nenhum tem licença, exceto `agent-harness-prod` MIT).
+
+## 11. Glossário mínimo
 **Dotação:** valor autorizado no orçamento · **Empenho:** reserva do valor para uma despesa · **Liquidação:** confirmação de que o serviço ou bem foi entregue · **Pagamento:** saída do dinheiro · **Função:** área de governo da despesa (Educação, Saúde...) · **RCL:** receita corrente líquida · **RREO:** Relatório Resumido da Execução Orçamentária (bimestral) · **RGF:** Relatório de Gestão Fiscal (quadrimestral) · **SICONFI:** sistema do Tesouro Nacional que recebe os relatórios fiscais · **SICOM:** sistema do TCE-MG · **IEGM:** Índice de Efetividade da Gestão Municipal · **LRF:** Lei de Responsabilidade Fiscal · **Envio:** qualquer arquivo que entra no sistema, público ou da secretaria · **Regra de leitura:** arquivo YAML que ensina o leitor a ler um relatório.

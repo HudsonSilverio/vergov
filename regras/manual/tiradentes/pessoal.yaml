@@ -1,0 +1,26 @@
+# Regra de leitura: Pessoal da Secretaria
+# Fonte: CSV da Secretaria de Cultura e Turismo
+
+id: manual_pessoal
+versao: 1
+tipo_dado: pessoal
+
+assinatura:
+  formato: csv
+  campos_obrigatorios:
+    - matricula
+    - cargo
+    - vinculo
+    - lotacao
+
+mapeamento:
+  matricula: matricula
+  cargo: cargo
+  vinculo: vinculo
+  lotacao: lotacao
+  salario_bruto: salario_bruto
+  data_admissao: data_admissao
+  ativo: ativo
+
+carga:
+  modo: acrescentar

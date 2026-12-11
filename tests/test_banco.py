@@ -34,30 +34,22 @@ class TestEsquemas:
 
     def test_esquema_bruta_existe(self, conexao):
         cursor = conexao.cursor()
-        cursor.execute(
-            "SELECT 1 FROM information_schema.schemata WHERE schema_name = 'bruta';"
-        )
+        cursor.execute("SELECT 1 FROM information_schema.schemata WHERE schema_name = 'bruta';")
         assert cursor.fetchone() is not None
 
     def test_esquema_tratada_existe(self, conexao):
         cursor = conexao.cursor()
-        cursor.execute(
-            "SELECT 1 FROM information_schema.schemata WHERE schema_name = 'tratada';"
-        )
+        cursor.execute("SELECT 1 FROM information_schema.schemata WHERE schema_name = 'tratada';")
         assert cursor.fetchone() is not None
 
     def test_esquema_pronta_existe(self, conexao):
         cursor = conexao.cursor()
-        cursor.execute(
-            "SELECT 1 FROM information_schema.schemata WHERE schema_name = 'pronta';"
-        )
+        cursor.execute("SELECT 1 FROM information_schema.schemata WHERE schema_name = 'pronta';")
         assert cursor.fetchone() is not None
 
     def test_esquema_auditoria_existe(self, conexao):
         cursor = conexao.cursor()
-        cursor.execute(
-            "SELECT 1 FROM information_schema.schemata WHERE schema_name = 'auditoria';"
-        )
+        cursor.execute("SELECT 1 FROM information_schema.schemata WHERE schema_name = 'auditoria';")
         assert cursor.fetchone() is not None
 
 
@@ -91,14 +83,12 @@ class TestDbtDimMunicipio:
         cursor = conexao.cursor()
         cursor.execute("SELECT count(*) FROM pronta.dim_municipio;")
         total = cursor.fetchone()[0]
-        assert total == 5
+        assert total == 36
 
     def test_sjdr_presente(self, conexao):
         """Sao Joao del-Rei (piloto) deve estar na dimensao."""
         cursor = conexao.cursor()
-        cursor.execute(
-            "SELECT nome FROM pronta.dim_municipio WHERE cod_ibge = '3162500';"
-        )
+        cursor.execute("SELECT nome FROM pronta.dim_municipio WHERE cod_ibge = '3162500';")
         resultado = cursor.fetchone()
         assert resultado is not None
         assert "Sao Joao del-Rei" in resultado[0]
@@ -109,9 +99,7 @@ class TestMigracoes:
 
     def test_tabela_controle_existe(self, conexao):
         cursor = conexao.cursor()
-        cursor.execute(
-            "SELECT count(*) FROM migracoes_aplicadas;"
-        )
+        cursor.execute("SELECT count(*) FROM migracoes_aplicadas;")
         total = cursor.fetchone()[0]
         assert total >= 3  # pelo menos 3 migracoes aplicadas
 

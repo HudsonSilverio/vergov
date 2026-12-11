@@ -1,0 +1,409 @@
+ponto_id;nome;tipo;mes;ano;visitantes;receita_ingresso;horario_funcionamento;necessita_manutencao
+PT-01;Museu da Liturgia;museu;1;2024;4618;64104.39;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;2;2024;3773;53283.82;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;3;2024;2882;40123.89;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;4;2024;3697;51878.60;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;5;2024;2496;34745.66;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;6;2024;2725;37226.82;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;7;2024;4660;65430.47;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;8;2024;4263;58869.65;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;9;2024;3107;43649.02;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;10;2024;3406;48791.44;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;11;2024;2862;38534.40;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;12;2024;3598;48740.20;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;1;2025;5421;78026.85;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;2;2025;4084;57726.27;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;3;2025;2990;41081.91;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;4;2025;3325;44935.51;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;5;2025;2638;37376.82;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;6;2025;3164;43050.36;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;7;2025;5514;78152.40;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;8;2025;4514;62447.60;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;9;2025;3236;44563.06;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;10;2025;3288;45210.84;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;11;2025;3053;43096.52;Qua a Seg, 9h às 17h;nao
+PT-01;Museu da Liturgia;museu;12;2025;3923;52789.44;Qua a Seg, 9h às 17h;nao
+PT-02;Museu Padre Toledo;museu;1;2024;3723;28034.70;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;2;2024;2733;19512.15;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;3;2024;1854;14131.83;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;4;2024;2391;18070.47;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;5;2024;1753;12565.93;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;6;2024;1976;14643.47;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;7;2024;3272;24448.32;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;8;2024;3381;25060.26;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;9;2024;2146;16472.70;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;10;2024;2474;19078.70;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;11;2024;2092;15197.88;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;12;2024;2831;21659.57;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;1;2025;4025;30112.14;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;2;2025;3113;23189.67;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;3;2025;1928;14515.63;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;4;2025;2784;20630.68;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;5;2025;1842;13148.23;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;6;2025;2231;16212.54;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;7;2025;4112;30069.37;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;8;2025;3285;25296.51;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;9;2025;2443;18400.81;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;10;2025;2465;19035.36;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;11;2025;2324;17008.62;Ter a Dom, 10h às 17h;sim
+PT-02;Museu Padre Toledo;museu;12;2025;2574;18397.37;Ter a Dom, 10h às 17h;sim
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;1;2024;4560;41398.54;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;2;2024;3307;30523.98;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;3;2024;2334;20578.95;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;4;2024;2942;27482.82;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;5;2024;2194;20307.72;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;6;2024;2456;22171.14;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;7;2024;4387;39879.58;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;8;2024;3526;30846.02;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;9;2024;2291;21316.97;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;10;2024;2445;22400.43;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;11;2024;2341;20308.13;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;12;2024;3117;29052.57;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;1;2025;4599;42718.26;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;2;2025;3323;29711.23;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;3;2025;2524;23302.80;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;4;2025;2772;25483.90;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;5;2025;2127;18859.38;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;6;2025;2495;21900.45;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;7;2025;4441;39163.88;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;8;2025;3593;32505.32;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;9;2025;2630;23237.11;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;10;2025;2710;25272.98;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;11;2025;2288;20234.66;Qua a Seg, 10h às 19h;nao
+PT-03;Museu de Sant'Ana (Antiga Cadeia);museu;12;2025;3411;31867.53;Qua a Seg, 10h às 19h;nao
+PT-04;Casa de Cultura;museu;1;2024;2475;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;2;2024;2044;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;3;2024;1168;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;4;2024;1626;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;5;2024;1142;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;6;2024;1223;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;7;2024;2358;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;8;2024;2272;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;9;2024;1368;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;10;2024;1498;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;11;2024;1269;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;12;2024;1836;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;1;2025;2578;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;2;2025;1827;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;3;2025;1316;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;4;2025;1887;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;5;2025;1240;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;6;2025;1382;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;7;2025;2401;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;8;2025;2216;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;9;2025;1471;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;10;2025;1477;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;11;2025;1499;0.00;Ter a Dom, 9h às 17h;sim
+PT-04;Casa de Cultura;museu;12;2025;1833;0.00;Ter a Dom, 9h às 17h;sim
+PT-05;Centro Cultural;museu;1;2024;1928;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;2;2024;1732;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;3;2024;1044;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;4;2024;1324;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;5;2024;1125;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;6;2024;1138;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;7;2024;1898;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;8;2024;1747;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;9;2024;1203;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;10;2024;1306;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;11;2024;1221;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;12;2024;1639;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;1;2025;2207;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;2;2025;1876;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;3;2025;1188;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;4;2025;1673;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;5;2025;1204;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;6;2025;1272;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;7;2025;2146;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;8;2025;1831;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;9;2025;1315;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;10;2025;1298;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;11;2025;1271;0.00;Ter a Sáb, 10h às 18h;nao
+PT-05;Centro Cultural;museu;12;2025;1441;0.00;Ter a Sáb, 10h às 18h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;1;2024;25022;204029.72;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;2;2024;16990;137851.89;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;3;2024;13349;109181.69;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;4;2024;14473;118323.82;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;5;2024;12526;101747.75;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;6;2024;13017;105322.00;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;7;2024;21347;178502.57;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;8;2024;20653;165084.81;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;9;2024;14691;116249.71;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;10;2024;13833;113884.45;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;11;2024;13017;107622.02;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;12;2024;18209;146484.10;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;1;2025;24467;201339.41;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;2;2025;18179;152038.35;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;3;2025;13566;107837.20;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;4;2025;17909;150838.51;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;5;2025;11868;98106.22;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;6;2025;14935;124027.27;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;7;2025;22854;192410.88;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;8;2025;21649;176768.70;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;9;2025;14210;119297.93;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;10;2025;16129;129432.79;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;11;2025;14687;117049.58;Todos os dias, 9h às 17h;nao
+PT-06;Igreja Matriz de Santo Antônio;igreja;12;2025;19039;157024.93;Todos os dias, 9h às 17h;nao
+PT-07;Capela de São João Evangelista;igreja;1;2024;5298;21251.79;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;2;2024;4182;15928.14;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;3;2024;2455;9693.71;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;4;2024;3466;13444.68;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;5;2024;2517;9670.06;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;6;2024;2837;11646.11;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;7;2024;5174;20521.28;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;8;2024;4208;16268.99;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;9;2024;2831;11615.62;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;10;2024;3294;13558.50;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;11;2024;2687;10431.36;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;12;2024;3902;14890.00;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;1;2025;5381;20626.27;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;2;2025;4399;17513.40;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;3;2025;2715;10423.24;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;4;2025;3541;13520.56;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;5;2025;2857;11757.07;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;6;2025;2975;11725.59;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;7;2025;4728;18969.61;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;8;2025;5069;19887.38;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;9;2025;2903;11674.39;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;10;2025;3224;12257.55;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;11;2025;2759;11363.49;Ter a Dom, 9h às 17h;sim
+PT-07;Capela de São João Evangelista;igreja;12;2025;4005;16453.38;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;1;2024;7461;29720.47;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;2;2024;5222;20719.21;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;3;2024;3823;15720.10;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;4;2024;5003;19991.55;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;5;2024;3813;14747.00;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;6;2024;4246;17126.41;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;7;2024;6755;26662.89;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;8;2024;7250;27763.12;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;9;2024;4140;16989.88;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;10;2024;4966;18998.95;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;11;2024;4279;17061.50;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;12;2024;5123;20903.49;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;1;2025;7289;28329.37;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;2;2025;6625;26588.64;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;3;2025;4430;17006.21;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;4;2025;5472;20979.43;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;5;2025;3545;13919.76;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;6;2025;4467;18073.86;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;7;2025;6764;27444.26;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;8;2025;6989;27911.84;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;9;2025;4511;17829.28;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;10;2025;4408;17934.44;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;11;2025;4016;15441.13;Ter a Dom, 9h às 17h;sim
+PT-08;Igreja de N. S. do Rosário dos Pretos;igreja;12;2025;5408;22238.66;Ter a Dom, 9h às 17h;sim
+PT-09;Capela do Bom Jesus da Pobreza;igreja;1;2024;3569;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;2;2024;2613;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;3;2024;1634;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;4;2024;2432;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;5;2024;1621;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;6;2024;1976;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;7;2024;3274;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;8;2024;3271;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;9;2024;2066;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;10;2024;2006;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;11;2024;1761;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;12;2024;2478;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;1;2025;3849;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;2;2025;2826;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;3;2025;1758;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;4;2025;2663;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;5;2025;1652;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;6;2025;2161;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;7;2025;3685;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;8;2025;3528;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;9;2025;2267;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;10;2025;2324;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;11;2025;1985;0.00;Sáb e Dom, 9h às 16h;nao
+PT-09;Capela do Bom Jesus da Pobreza;igreja;12;2025;2594;0.00;Sáb e Dom, 9h às 16h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;1;2024;6457;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;2;2024;4536;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;3;2024;3385;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;4;2024;3918;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;5;2024;3229;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;6;2024;3552;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;7;2024;6242;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;8;2024;5530;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;9;2024;3777;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;10;2024;3991;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;11;2024;3186;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;12;2024;4555;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;1;2025;7101;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;2;2025;5206;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;3;2025;3193;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;4;2025;4439;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;5;2025;3292;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;6;2025;3681;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;7;2025;6952;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;8;2025;6006;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;9;2025;4151;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;10;2025;3717;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;11;2025;3526;0.00;Todos os dias, 7h às 18h;nao
+PT-10;Santuário da Santíssima Trindade;igreja;12;2025;4916;0.00;Todos os dias, 7h às 18h;nao
+PT-11;Chafariz de São José;monumento;1;2024;15441;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;2;2024;11072;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;3;2024;8653;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;4;2024;11237;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;5;2024;7796;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;6;2024;8777;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;7;2024;16388;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;8;2024;12825;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;9;2024;8586;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;10;2024;9078;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;11;2024;7968;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;12;2024;11613;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;1;2025;15922;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;2;2025;13334;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;3;2025;8104;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;4;2025;11276;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;5;2025;4573;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;6;2025;4931;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;7;2025;9138;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;8;2025;8568;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;9;2025;5470;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;10;2025;5317;0.00;Acesso livre;sim
+PT-11;Chafariz de São José;monumento;11;2025;9839;0.00;Acesso livre;nao
+PT-11;Chafariz de São José;monumento;12;2025;10599;0.00;Acesso livre;nao
+PT-12;Serra de São José – trilhas;natureza;1;2024;4552;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;2;2024;3205;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;3;2024;2101;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;4;2024;2828;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;5;2024;2087;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;6;2024;2305;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;7;2024;3802;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;8;2024;4075;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;9;2024;2497;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;10;2024;2906;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;11;2024;2408;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;12;2024;3041;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;1;2025;4367;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;2;2025;3687;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;3;2025;2586;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;4;2025;3263;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;5;2025;2285;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;6;2025;2826;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;7;2025;4657;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;8;2025;4457;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;9;2025;2991;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;10;2025;2671;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;11;2025;2494;0.00;Todos os dias, 7h às 17h;sim
+PT-12;Serra de São José – trilhas;natureza;12;2025;3512;0.00;Todos os dias, 7h às 17h;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;1;2024;1419;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;2;2024;1189;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;3;2024;764;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;4;2024;950;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;5;2024;725;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;6;2024;830;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;7;2024;1359;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;8;2024;1196;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;9;2024;870;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;10;2024;956;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;11;2024;836;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;12;2024;1134;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;1;2025;1440;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;2;2025;1143;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;3;2025;811;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;4;2025;1038;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;5;2025;848;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;6;2025;873;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;7;2025;1660;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;8;2025;1440;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;9;2025;875;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;10;2025;1013;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;11;2025;935;0.00;Acesso livre;sim
+PT-13;Caminho Velho da Estrada Real – trecho Tiradentes;natureza;12;2025;1208;0.00;Acesso livre;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;1;2024;9135;488527.77;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;2;2024;5959;332615.68;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;3;2024;4161;225708.52;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;4;2024;5767;329383.42;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;5;2024;4071;216833.51;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;6;2024;4298;227934.82;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;7;2024;8249;441856.49;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;8;2024;7649;429792.51;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;9;2024;4537;241446.52;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;10;2024;5595;313370.60;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;11;2024;4645;262527.49;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;12;2024;6399;360890.35;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;1;2025;9462;539080.91;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;2;2025;7590;434042.96;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;3;2025;0;0.00;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;4;2025;6594;370298.47;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;5;2025;4232;243153.38;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;6;2025;4733;261013.69;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;7;2025;8883;487329.38;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;8;2025;7912;436462.58;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;9;2025;4994;271009.32;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;10;2025;5215;293922.92;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;11;2025;4627;246304.55;Sex a Dom e feriados, 10h e 15h;sim
+PT-14;Passeio de Maria Fumaça (Tiradentes – São João del-Rei);passeio;12;2025;6884;393350.21;Sex a Dom e feriados, 10h e 15h;sim
+PT-15;Largo das Forras – polo gastronômico;gastronomia;1;2024;35959;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;2;2024;26804;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;3;2024;18081;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;4;2024;25154;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;5;2024;17909;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;6;2024;19827;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;7;2024;33952;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;8;2024;32853;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;9;2024;19262;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;10;2024;21340;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;11;2024;18372;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;12;2024;25306;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;1;2025;37336;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;2;2025;31044;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;3;2025;17858;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;4;2025;24121;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;5;2025;19014;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;6;2025;20521;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;7;2025;35289;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;8;2025;36089;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;9;2025;21117;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;10;2025;21660;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;11;2025;21146;0.00;Todos os dias, 11h às 23h;nao
+PT-15;Largo das Forras – polo gastronômico;gastronomia;12;2025;26655;0.00;Todos os dias, 11h às 23h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;1;2024;21803;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;2;2024;14931;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;3;2024;11060;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;4;2024;13575;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;5;2024;9233;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;6;2024;10490;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;7;2024;17449;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;8;2024;19170;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;9;2024;10722;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;10;2024;13343;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;11;2024;10449;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;12;2024;15266;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;1;2025;21826;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;2;2025;17441;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;3;2025;11911;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;4;2025;16103;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;5;2025;9868;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;6;2025;12107;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;7;2025;19496;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;8;2025;17868;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;9;2025;13725;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;10;2025;13795;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;11;2025;11426;0.00;Qua a Dom, 12h às 22h;nao
+PT-16;Rota Gastronômica da Rua Direita;gastronomia;12;2025;16714;0.00;Qua a Dom, 12h às 22h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;1;2024;7718;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;2;2024;6217;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;3;2024;3800;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;4;2024;5508;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;5;2024;3516;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;6;2024;4120;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;7;2024;6780;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;8;2024;6352;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;9;2024;4969;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;10;2024;4356;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;11;2024;4321;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;12;2024;5991;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;1;2025;8312;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;2;2025;7103;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;3;2025;4654;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;4;2025;5286;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;5;2025;4321;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;6;2025;4811;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;7;2025;8069;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;8;2025;8169;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;9;2025;4789;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;10;2025;5380;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;11;2025;4720;0.00;Todos os dias, 9h às 18h;nao
+PT-17;Mercado de Artesanato e Doces;gastronomia;12;2025;5884;0.00;Todos os dias, 9h às 18h;nao

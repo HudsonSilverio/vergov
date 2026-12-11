@@ -18,6 +18,7 @@ import json
 import os
 from pathlib import Path
 
+import pandas as pd
 import psycopg2
 import yaml
 from dotenv import load_dotenv
@@ -87,6 +88,46 @@ def _deve_ignorar(registro: dict, regra: dict) -> bool:
     return False
 
 
+def _ler_csv_auto(caminho: Path) -> pd.DataFrame:
+    """Le CSV detectando o separador automaticamente.
+
+    CSVs brasileiros costumam usar ponto-e-virgula (;) como separador.
+    Usa engine='python' do pandas com sep=None para deteccao automatica.
+    Se falhar, tenta ; e depois , explicitamente.
+    """
+    # Abordagem 1: pandas com deteccao automatica (engine python)
+    try:
+        df = pd.read_csv(caminho, sep=None, engine="python", encoding="utf-8-sig")
+        if len(df.columns) > 1:
+            return df
+    except Exception:
+        pass
+
+    # Abordagem 2: tenta ponto-e-virgula (padrao brasileiro)
+    try:
+        df = pd.read_csv(caminho, sep=";", encoding="utf-8-sig")
+        if len(df.columns) > 1:
+            return df
+    except Exception:
+        pass
+
+    # Abordagem 3: tenta virgula (padrao internacional)
+    return pd.read_csv(caminho, sep=",", encoding="utf-8-sig")
+
+
+def _df_para_lista(df: pd.DataFrame) -> list[dict]:
+    """Converte DataFrame para lista de dicts, trocando NaN por None."""
+    registros = df.to_dict(orient="records")
+    for reg in registros:
+        for chave, valor in reg.items():
+            try:
+                if pd.isna(valor):
+                    reg[chave] = None
+            except (ValueError, TypeError):
+                pass
+    return registros
+
+
 class Leitor:
     """Leitor generico que interpreta arquivos usando regras YAML."""
 
@@ -95,7 +136,10 @@ class Leitor:
         print(f"Leitor carregado com {len(self.regras)} regra(s): {list(self.regras.keys())}")
 
     def _ler_arquivo(self, caminho: str) -> list[dict]:
-        """Le o conteudo do arquivo baseado no formato."""
+        """Le o conteudo do arquivo baseado no formato.
+
+        Suporta JSON (SICONFI), CSV e Excel (planilhas da secretaria).
+        """
         caminho = Path(caminho)
 
         if caminho.suffix == ".json":
@@ -105,8 +149,33 @@ class Leitor:
                     return dados["items"]
                 return dados
 
-        # Outros formatos (CSV, Excel) serao adicionados nas proximas fatias
+        if caminho.suffix == ".csv":
+            df = _ler_csv_auto(caminho)
+            return _df_para_lista(df)
+
+        if caminho.suffix in (".xlsx", ".xls"):
+            df = pd.read_excel(caminho)
+            return _df_para_lista(df)
+
         raise ValueError(f"Formato nao suportado: {caminho.suffix}")
+
+    def ler_bytes(self, nome_arquivo: str, conteudo: bytes) -> list[dict]:
+        """Le conteudo de um arquivo a partir de bytes (upload).
+
+        Salva em arquivo temporario, le e retorna lista de dicts.
+        Util para preview antes de gravar no pipeline.
+        """
+        import tempfile
+
+        sufixo = Path(nome_arquivo).suffix
+        with tempfile.NamedTemporaryFile(suffix=sufixo, delete=False) as tmp:
+            tmp.write(conteudo)
+            tmp_path = tmp.name
+
+        try:
+            return self._ler_arquivo(tmp_path)
+        finally:
+            Path(tmp_path).unlink(missing_ok=True)
 
     def processar_envio(self, envio_id: int) -> int:
         """Processa um envio: le o arquivo, identifica a regra, extrai linhas.
@@ -164,7 +233,8 @@ class Leitor:
             if not regra:
                 cursor.execute(
                     "UPDATE bruta.envios SET status = 'com_problema', "
-                    "mensagem_erro = 'Nenhuma regra reconheceu este arquivo', atualizado_em = now() "
+                    "mensagem_erro = 'Nenhuma regra reconheceu este arquivo', "
+                    "atualizado_em = now() "
                     "WHERE envio_id = %s;",
                     (envio_id,),
                 )

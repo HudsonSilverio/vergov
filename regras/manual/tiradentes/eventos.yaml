@@ -1,0 +1,31 @@
+# Regra de leitura: Calendario de Eventos
+# Fonte: CSV da Secretaria de Cultura e Turismo
+
+id: manual_eventos
+versao: 1
+tipo_dado: evento
+
+assinatura:
+  formato: csv
+  campos_obrigatorios:
+    - nome
+    - tipo
+    - orcamento_previsto
+    - status
+
+mapeamento:
+  evento_id: evento_id_externo
+  nome: nome
+  tipo: tipo
+  data_inicio: data_inicio
+  data_fim: data_fim
+  orcamento_previsto: orcamento_previsto
+  despesa_realizada: despesa_realizada
+  publico_estimado: publico_estimado
+  publico_real: publico_real
+  patrocinio_captado: patrocinio_captado
+  local: local
+  status: status
+
+carga:
+  modo: acrescentar

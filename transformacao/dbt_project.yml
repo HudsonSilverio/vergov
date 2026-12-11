@@ -33,8 +33,18 @@ models:
       +materialized: table
       +schema: pronta
 
-# Variaveis de negocio (limites legais)
+# Variaveis de negocio (limites legais e thresholds)
+# Padrao: lvgalvao/data-engineering-roadmap (variaveis no dbt_project.yml)
+# Nunca hardcode esses valores nos SQLs — use {{ var('nome') }}
 vars:
-  minimo_educacao: 0.25        # 25% da receita em educacao
-  minimo_saude: 0.15           # 15% da receita em saude
-  limite_pessoal_rcl: 0.54     # 54% da RCL (limite prudencial LRF)
+  # Limites constitucionais e legais
+  minimo_educacao: 0.25           # 25% da receita em educacao (CF Art. 212)
+  minimo_saude: 0.15              # 15% da receita em saude (LC 141/2012)
+  limite_pessoal_rcl: 0.54        # 54% da RCL para Executivo (LRF Art. 20)
+
+  # Thresholds de execucao orcamentaria
+  execucao_boa: 80                # >= 80% = boa execucao
+  execucao_media: 50              # >= 50% = execucao media (abaixo = baixa)
+
+  # Thresholds de alerta
+  dotacao_minima_alerta: 1000000  # so alerta funcoes com dotacao > R$ 1M

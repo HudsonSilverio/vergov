@@ -174,8 +174,6 @@ class TestTabelasSilver:
 
     def test_despesa_funcao_sjdr_presente(self, conexao):
         cursor = conexao.cursor()
-        cursor.execute(
-            "SELECT COUNT(*) FROM tratada.despesa_funcao WHERE cod_ibge = '3162500';"
-        )
+        cursor.execute("SELECT COUNT(*) FROM tratada.despesa_funcao WHERE cod_ibge = '3162500';")
         total = cursor.fetchone()[0]
         assert total > 0

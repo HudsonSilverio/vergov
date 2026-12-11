@@ -18,8 +18,8 @@ select
     pct_execucao,
     case
         when pct_execucao > 100 then 'ACIMA_DOTACAO'
-        when pct_execucao >= 80 then 'BOA_EXECUCAO'
-        when pct_execucao >= 50 then 'EXECUCAO_MEDIA'
+        when pct_execucao >= {{ var('execucao_boa') }} then 'BOA_EXECUCAO'
+        when pct_execucao >= {{ var('execucao_media') }} then 'EXECUCAO_MEDIA'
         when pct_execucao > 0 then 'BAIXA_EXECUCAO'
         else 'SEM_EXECUCAO'
     end as situacao_execucao

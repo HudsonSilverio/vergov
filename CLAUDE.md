@@ -81,5 +81,20 @@ dados_teste/    kit SIM_ (sintético)
 ## Fora do escopo agora (não implemente sem eu pedir)
 OCR de PDF escaneado, servidor MCP, Gabinete, painel público, Keycloak, React, Grafana, pgvector, conexão direta com ERP, tempo real, módulo ISO B (aba, painel, dossiê).
 
-## Código de referência
-Os repositórios de referência (workshop-mcp, workshop-jev, ProjetoDoZero2026, pdf-extractor e outros) **não têm licença**, exceto `agent-harness-prod` (MIT). Use só as ideias: reescreva, nunca copie código deles.
+## Repositórios de referência (farol máximo)
+Estes três repositórios são o **padrão de qualidade máximo** do projeto. Toda decisão de arquitetura, organização de código e pipeline deve seguir os padrões deles. Quando se afastar, justifique.
+
+1. **lvgalvao/data-engineering-roadmap** — pyproject.toml + taskipy, testes pytest com fixtures, dbt Medallion (bronze→silver→gold organizado por domínio), variáveis de negócio no `dbt_project.yml`, pre-commit + formatação.
+2. **caio-moliveira/sales-pipeline-project** — ETL em módulos separados (extract/transform/load), Pydantic para validação row-by-row, Streamlit com `@st.cache_data` + ttl + funções de consulta separadas (pasta `analysis/`), credenciais via dotenv + `env_var()` no dbt.
+3. **FabioCantarimM/pdf-extractor** — regras de leitura configuráveis, classe orquestradora (extract→merge→sanitize→csv→db), sanitização de dados.
+
+**Regra:** use só as ideias, reescreva, nunca copie código (nenhum tem licença, exceto `agent-harness-prod` MIT).
+
+### Checklist de conformidade (verificar a cada entrega)
+- [ ] Variáveis de negócio (limites legais, thresholds) no `dbt_project.yml`, nunca hardcoded no SQL
+- [ ] `profiles.yml` com `{{ env_var() }}`, nunca credenciais em texto
+- [ ] pre-commit ativo com ruff (check + format)
+- [ ] Funções de consulta separadas em `vergov/consultas/` (Regra 4)
+- [ ] Streamlit com `@st.cache_data(ttl=...)`, nunca conexão em cache
+- [ ] Testes pytest com fixtures reutilizáveis
+- [ ] ETL em módulos separados (coletor, leitor, validador)

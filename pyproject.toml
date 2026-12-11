@@ -21,6 +21,12 @@ dependencies = [
     "python-dotenv>=1.0",
     # http (coletores publicos)
     "httpx>=0.27",
+    # autenticacao
+    "bcrypt>=4.0",
+    # regras YAML
+    "pyyaml>=6.0",
+    # graficos profissionais
+    "plotly>=5.24",
 ]
 
 [project.optional-dependencies]

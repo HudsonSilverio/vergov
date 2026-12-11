@@ -1,0 +1,36 @@
+bem_id;nome;tipo;endereco;tombamento;ano_tombamento;estado_conservacao;ultima_vistoria;intervencao_necessaria;custo_estimado_restauro;responsavel
+BEM-001;Conjunto Arquitetônico e Urbanístico de Tiradentes;conjunto;Centro Histórico;federal;1938;regular;12/11/2025;sim;4800000.00;IPHAN
+BEM-002;Igreja Matriz de Santo Antônio;edificacao;Rua da Câmara, s/n – Centro;federal;1938;bom;18/09/2025;nao;0.00;IPHAN / Paróquia de Santo Antônio
+BEM-003;Capela de São João Evangelista;edificacao;Largo do Ó, s/n – Centro;federal;1949;regular;22/07/2025;sim;385000.00;IPHAN / Paróquia de Santo Antônio
+BEM-004;Igreja de Nossa Senhora do Rosário dos Pretos;edificacao;Rua Direita, s/n – Centro;federal;1949;regular;22/07/2025;sim;540000.00;IPHAN / Irmandade de N. S. do Rosário
+BEM-005;Capela de Nossa Senhora das Mercês;edificacao;Rua das Mercês, s/n – Centro;federal;1949;precario;05/03/2025;sim;720000.00;IPHAN / Paróquia de Santo Antônio
+BEM-006;Capela do Bom Jesus da Pobreza;edificacao;Largo das Forras, s/n – Centro;federal;1949;bom;14/10/2025;nao;0.00;IPHAN / Paróquia de Santo Antônio
+BEM-007;Capela de São Francisco de Paula;edificacao;Alto de São Francisco – Centro;federal;1949;regular;05/03/2025;sim;310000.00;IPHAN / Paróquia de Santo Antônio
+BEM-008;Santuário da Santíssima Trindade;edificacao;Rua da Santíssima Trindade, s/n;municipal;2003;bom;28/05/2025;nao;0.00;Paróquia de Santo Antônio (Diocese de São João del-Rei)
+BEM-009;Capelas dos Passos da Paixão;conjunto;Diversos logradouros do Centro Histórico;federal;1938;bom;16/09/2024;nao;0.00;Prefeitura – Sec. de Turismo, Cultura, Esporte e Lazer
+BEM-010;Chafariz de São José;edificacao;Rua do Chafariz, s/n – Centro;federal;1938;bom;17/11/2025;nao;0.00;Prefeitura – Sec. de Turismo, Cultura, Esporte e Lazer
+BEM-011;Aqueduto de Pedra do Chafariz de São José;edificacao;Encosta da Serra de São José;federal;1938;regular;17/11/2025;sim;95000.00;Prefeitura – Sec. de Turismo, Cultura, Esporte e Lazer
+BEM-012;Museu Padre Toledo (Casa do Padre Toledo);edificacao;Rua Padre Toledo, s/n – Centro;federal;1952;regular;09/04/2025;sim;460000.00;Instituição mantenedora do museu
+BEM-013;Antiga Cadeia Pública;edificacao;Rua Direita, s/n – Centro;federal;1952;bom;09/04/2025;nao;0.00;Instituição mantenedora do museu
+BEM-014;Sobrado Ramalho;edificacao;Rua da Câmara – Centro;federal;1952;regular;30/01/2025;sim;610000.00;Proprietário particular
+BEM-015;Casa de Cultura (Sobrado da Rua Direita);edificacao;Rua Direita – Centro;municipal;1998;regular;20/08/2025;sim;185000.00;Prefeitura – Sec. de Turismo, Cultura, Esporte e Lazer
+BEM-016;Centro Cultural (antigo casarão da Rua Direita);edificacao;Rua Direita – Centro;municipal;1998;bom;20/08/2025;nao;0.00;Instituição cultural cessionária
+BEM-017;Edifício do Museu da Liturgia;edificacao;Rua Jogo de Bola – Centro;municipal;2006;bom;11/06/2025;nao;0.00;Instituição mantenedora do museu
+BEM-018;Estação Ferroviária de Tiradentes;edificacao;Praça da Estação – Bairro da Estação;federal;1989;regular;03/10/2025;sim;270000.00;Concessionária ferroviária / IPHAN
+BEM-019;Locomotiva a vapor e carros de passageiros (Maria Fumaça);bem_movel;Estação Ferroviária de Tiradentes;federal;1989;regular;03/10/2025;sim;420000.00;Concessionária ferroviária / IPHAN
+BEM-020;Ponte de Pedra sobre o Córrego Santo Antônio;edificacao;Rua da Ponte – Centro;federal;1938;regular;25/06/2025;sim;88000.00;Prefeitura – Sec. de Turismo, Cultura, Esporte e Lazer
+BEM-021;Pontilhão de Pedra do Caminho Velho;edificacao;Saída para o Caminho Velho – zona rural;municipal;2009;precario;25/06/2025;sim;64000.00;Prefeitura – Sec. de Turismo, Cultura, Esporte e Lazer
+BEM-022;Largo das Forras;conjunto;Largo das Forras – Centro;federal;1938;bom;12/11/2025;nao;0.00;Prefeitura – Sec. de Turismo, Cultura, Esporte e Lazer
+BEM-023;Casario da Rua Direita;conjunto;Rua Direita – Centro;federal;1938;regular;12/11/2025;sim;950000.00;Proprietários particulares / IPHAN
+BEM-024;Casario da Rua da Câmara;conjunto;Rua da Câmara – Centro;federal;1938;regular;12/11/2025;sim;950000.00;Proprietários particulares / IPHAN
+BEM-025;Casario da Rua Padre Toledo;conjunto;Rua Padre Toledo – Centro;federal;1938;bom;12/11/2025;nao;0.00;Proprietários particulares / IPHAN
+BEM-026;Calçamento em pé-de-moleque do Centro Histórico;conjunto;Centro Histórico;federal;1938;regular;12/11/2025;sim;230000.00;Prefeitura – Sec. de Turismo, Cultura, Esporte e Lazer
+BEM-027;Sobrado da Rua do Sol nº 48;edificacao;Rua do Sol, 48 – Centro;municipal;2001;precario;14/02/2025;sim;890000.00;Proprietário particular
+BEM-028;Ruínas do Casarão da Rua das Mercês;edificacao;Rua das Mercês – Centro;municipal;2001;ruinas;14/02/2025;sim;1650000.00;Espólio (proprietário particular)
+BEM-029;Cruzeiro do Adro da Matriz;edificacao;Adro da Igreja Matriz – Centro;federal;1938;bom;18/09/2025;nao;0.00;IPHAN / Paróquia de Santo Antônio
+BEM-030;Retábulo-mor da Igreja Matriz;bem_movel;Igreja Matriz de Santo Antônio;federal;1938;regular;18/09/2025;sim;1250000.00;IPHAN / Paróquia de Santo Antônio
+BEM-031;Órgão de tubos setecentista da Igreja Matriz;bem_movel;Igreja Matriz de Santo Antônio;federal;1938;bom;18/09/2025;nao;0.00;IPHAN / Paróquia de Santo Antônio
+BEM-032;Acervo de imaginária sacra da Matriz;bem_movel;Igreja Matriz de Santo Antônio / Museu da Liturgia;federal;1938;bom;11/06/2025;nao;0.00;IPHAN / Paróquia de Santo Antônio
+BEM-033;Acervo de pinturas do forro da Capela das Mercês;bem_movel;Capela de Nossa Senhora das Mercês;federal;1949;precario;05/03/2025;sim;340000.00;IPHAN / Paróquia de Santo Antônio
+BEM-034;Serra de São José;paisagem;Entre Tiradentes, Santa Cruz de Minas, Prados e Coronel Xavier Chaves;estadual;1989;regular;30/10/2025;sim;120000.00;IEF / Conselho Gestor da UC / Prefeitura
+BEM-035;Trecho do Caminho Velho da Estrada Real;paisagem;Zona rural – saída para Prados;estadual;2007;regular;30/10/2025;sim;75000.00;IEPHA / Prefeitura

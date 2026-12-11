@@ -1,0 +1,29 @@
+# Regra de leitura: Contratos da Secretaria
+# Fonte: CSV da Secretaria de Cultura e Turismo
+
+id: manual_contratos
+versao: 1
+tipo_dado: contrato
+
+assinatura:
+  formato: csv
+  campos_obrigatorios:
+    - fornecedor
+    - objeto
+    - tipo
+    - valor
+
+mapeamento:
+  contrato_id: contrato_id_externo
+  fornecedor: fornecedor
+  cnpj: cnpj
+  objeto: objeto
+  tipo: tipo
+  valor: valor
+  data_inicio: data_inicio
+  data_fim: data_fim
+  evento_relacionado: evento_relacionado
+  situacao: situacao
+
+carga:
+  modo: acrescentar

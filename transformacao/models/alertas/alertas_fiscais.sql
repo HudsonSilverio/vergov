@@ -27,7 +27,7 @@ with alertas_pessoal as (
     where situacao != 'DENTRO_LIMITE'
 ),
 
--- Alerta 2: Execucao orcamentaria baixa (< 50%) em funcoes com dotacao relevante
+-- Alerta 2: Execucao orcamentaria baixa em funcoes com dotacao relevante
 alertas_execucao as (
     select
         cod_ibge,
@@ -36,17 +36,24 @@ alertas_execucao as (
         'bimestre' as tipo_periodo,
         'execucao_' || lower(replace(funcao_subfuncao, ' ', '_')) as indicador,
         pct_execucao as valor_atual,
-        50.0 as valor_referencia,
+        {{ var('execucao_media') }}::numeric as valor_referencia,
         situacao_execucao as situacao,
         'medio' as gravidade,
         funcao_subfuncao || ': execucao de apenas ' || pct_execucao
             || '% (dotacao: R$ ' || dotacao_atualizada || ')' as mensagem
     from {{ ref('indicador_execucao_funcao') }}
     where situacao_execucao in ('BAIXA_EXECUCAO', 'SEM_EXECUCAO')
-        and dotacao_atualizada > 1000000
+        and dotacao_atualizada > {{ var('dotacao_minima_alerta') }}
 )
 
 select * from alertas_pessoal
 union all
 select * from alertas_execucao
-order by gravidade, cod_ibge, exercicio, periodo
+order by
+    case gravidade
+        when 'critico' then 1
+        when 'alto' then 2
+        when 'medio' then 3
+        else 4
+    end,
+    cod_ibge, exercicio, periodo
