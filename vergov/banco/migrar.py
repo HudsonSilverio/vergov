@@ -9,27 +9,12 @@ Uso:
     uv run python -m vergov.banco.migrar
 """
 
-import os
 import sys
 from pathlib import Path
 
-import psycopg2
-from dotenv import load_dotenv
-
-load_dotenv()
+from vergov.banco.conexao import conectar
 
 PASTA_MIGRACOES = Path(__file__).parent / "migracoes"
-
-
-def conectar():
-    """Cria conexao com o Postgres usando variaveis de ambiente."""
-    return psycopg2.connect(
-        host=os.getenv("POSTGRES_HOST", "localhost"),
-        port=os.getenv("POSTGRES_PORT", "5432"),
-        dbname=os.getenv("POSTGRES_DB", "vergov"),
-        user=os.getenv("POSTGRES_USER", "vergov"),
-        password=os.getenv("POSTGRES_PASSWORD", "vergov_dev"),
-    )
 
 
 def garantir_tabela_controle(cursor):

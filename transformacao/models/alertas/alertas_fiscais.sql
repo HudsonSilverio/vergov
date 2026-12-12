@@ -46,9 +46,11 @@ alertas_execucao as (
         and dotacao_atualizada > {{ var('dotacao_minima_alerta') }}
 )
 
-select * from alertas_pessoal
-union all
-select * from alertas_execucao
+select * from (
+    select * from alertas_pessoal
+    union all
+    select * from alertas_execucao
+) alertas
 order by
     case gravidade
         when 'critico' then 1

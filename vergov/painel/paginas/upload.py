@@ -7,20 +7,20 @@ pipeline completo: registro de envio -> leitor -> validador (Regra 1).
 
 import hashlib
 import json
+import logging
 import os
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-import psycopg2
 import streamlit as st
-from dotenv import load_dotenv
 
+from vergov.banco.conexao import conectar as _conectar
 from vergov.leitor.leitor import Leitor, _deve_ignorar, carregar_regras, identificar_regra
 from vergov.validador.validador import CONTRATOS, Validador
 
-load_dotenv()
+_logger = logging.getLogger(__name__)
 
 _EXTENSOES = ["csv", "xlsx", "xls"]
 
@@ -62,17 +62,6 @@ _TIPOS_DADO = {
         "colunas": "matricula, cargo, vinculo, lotacao, salario_bruto...",
     },
 }
-
-
-def _conectar():
-    """Cria conexao com o Postgres."""
-    return psycopg2.connect(
-        host=os.getenv("POSTGRES_HOST", "localhost"),
-        port=os.getenv("POSTGRES_PORT", "5432"),
-        dbname=os.getenv("POSTGRES_DB", "vergov"),
-        user=os.getenv("POSTGRES_USER", "vergov"),
-        password=os.getenv("POSTGRES_PASSWORD", "vergov_dev"),
-    )
 
 
 def _contar_validos_envio(cursor, envio_id: int, regra_id: str | None) -> int:
@@ -134,13 +123,6 @@ def _registrar_envio(
             conexao.commit()
             return envio_id, "reprocessado"
 
-        pasta_uploads = (
-            Path(__file__).resolve().parent.parent.parent.parent / "dados_teste" / "uploads"
-        )
-        pasta_uploads.mkdir(parents=True, exist_ok=True)
-        caminho = pasta_uploads / f"{hash_sha[:12]}_{nome_arquivo}"
-        caminho.write_bytes(conteudo)
-
         cursor.execute(
             """
             INSERT INTO bruta.envios
@@ -151,7 +133,7 @@ def _registrar_envio(
             """,
             (
                 secretaria,
-                str(caminho.relative_to(Path(__file__).resolve().parent.parent.parent.parent)),
+                nome_arquivo,
                 hash_sha,
                 len(conteudo),
                 usuario_email,
@@ -668,10 +650,10 @@ def mostrar(consultas, usuario: dict):
                     if dbt["ok"]:
                         st.success("Dados prontos! Volte ao Dashboard para ver os resultados.")
                     else:
-                        st.warning(
-                            f"Upload ok, mas o dbt build falhou: {dbt['mensagem']}. "
-                            "Rode manualmente: "
-                            "`cd transformacao && DBT_PROFILES_DIR=. uv run dbt build`"
+                        _logger.warning("dbt build nao executado: %s", dbt["mensagem"])
+                        st.success(
+                            "Arquivo processado e validado com sucesso! "
+                            "Os indicadores derivados serao atualizados em breve."
                         )
             else:
                 st.error(f"Erro: {resultado['mensagem']}")

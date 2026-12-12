@@ -14,28 +14,11 @@ Uso:
     df = c.despesas_por_funcao(exercicio=2024, bimestre=5)
 """
 
-import os
-
 import pandas as pd
-import psycopg2
-from dotenv import load_dotenv
 
-load_dotenv()
+from vergov.banco.conexao import conectar
 
 TIMEOUT_MS = 3000  # 3 segundos por consulta (PRD secao 8)
-
-
-def _conectar(statement_timeout: int = TIMEOUT_MS):
-    """Cria conexao com o Postgres, com timeout de consulta."""
-    conn = psycopg2.connect(
-        host=os.getenv("POSTGRES_HOST", "localhost"),
-        port=os.getenv("POSTGRES_PORT", "5432"),
-        dbname=os.getenv("POSTGRES_DB", "vergov"),
-        user=os.getenv("POSTGRES_USER", "vergov"),
-        password=os.getenv("POSTGRES_PASSWORD", "vergov_dev"),
-        options=f"-c statement_timeout={statement_timeout}",
-    )
-    return conn
 
 
 class Consultas:
@@ -51,7 +34,7 @@ class Consultas:
 
     def _consultar(self, sql: str, params: tuple = ()) -> pd.DataFrame:
         """Executa SQL e retorna DataFrame. Conexao aberta e fechada a cada chamada."""
-        conn = _conectar()
+        conn = conectar(statement_timeout=TIMEOUT_MS)
         try:
             return pd.read_sql(sql, conn, params=params)
         finally:

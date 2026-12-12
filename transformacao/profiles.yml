@@ -10,3 +10,4 @@ vergov:
       dbname: "{{ env_var('POSTGRES_DB', 'vergov') }}"
       schema: pronta
       threads: 2
+      sslmode: "{{ env_var('POSTGRES_SSLMODE', 'prefer') }}"

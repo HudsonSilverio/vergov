@@ -15,12 +15,10 @@ Uso:
 """
 
 import json
-import os
 
-import psycopg2
-from dotenv import load_dotenv
 from pydantic import ValidationError
 
+from vergov.banco.conexao import conectar as _conectar
 from vergov.contratos.contrato_secretaria import ContratoSecretaria
 from vergov.contratos.despesa_funcao import DespesaFuncao
 from vergov.contratos.despesa_pessoal import DespesaPessoal
@@ -30,8 +28,6 @@ from vergov.contratos.orcamento_secretaria import OrcamentoSecretaria
 from vergov.contratos.patrimonio import Patrimonio
 from vergov.contratos.pessoal import Pessoal
 from vergov.contratos.visitacao import Visitacao
-
-load_dotenv()
 
 # Mapeamento: regra_id → (contrato Pydantic, tabela destino, campos da tabela)
 CONTRATOS = {
@@ -198,17 +194,6 @@ CONTRATOS = {
         ],
     },
 }
-
-
-def _conectar():
-    """Cria conexao com o Postgres."""
-    return psycopg2.connect(
-        host=os.getenv("POSTGRES_HOST", "localhost"),
-        port=os.getenv("POSTGRES_PORT", "5432"),
-        dbname=os.getenv("POSTGRES_DB", "vergov"),
-        user=os.getenv("POSTGRES_USER", "vergov"),
-        password=os.getenv("POSTGRES_PASSWORD", "vergov_dev"),
-    )
 
 
 class Validador:

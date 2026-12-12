@@ -5,6 +5,8 @@ __pycache__/
 
 # variaveis de ambiente (nunca commitar)
 .env
+.env.neon
+.streamlit/secrets.toml
 
 # uv
 uv.lock

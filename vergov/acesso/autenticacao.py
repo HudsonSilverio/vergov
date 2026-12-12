@@ -14,24 +14,9 @@ Uso:
         print(f"Logado como {usuario['nome']}")
 """
 
-import os
-
 import bcrypt
-import psycopg2
-from dotenv import load_dotenv
 
-load_dotenv()
-
-
-def _conectar():
-    """Cria conexao com o Postgres."""
-    return psycopg2.connect(
-        host=os.getenv("POSTGRES_HOST", "localhost"),
-        port=os.getenv("POSTGRES_PORT", "5432"),
-        dbname=os.getenv("POSTGRES_DB", "vergov"),
-        user=os.getenv("POSTGRES_USER", "vergov"),
-        password=os.getenv("POSTGRES_PASSWORD", "vergov_dev"),
-    )
+from vergov.banco.conexao import conectar as _conectar
 
 
 def criar_senha_hash(senha: str) -> str:
