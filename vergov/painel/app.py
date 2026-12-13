@@ -125,11 +125,21 @@ def _tela_login():
             if not email or not senha:
                 st.error("Preencha email e senha.")
             else:
-                usuario = autenticar(email, senha)
+                try:
+                    usuario = autenticar(email, senha)
+                except Exception as e:
+                    from vergov.banco.conexao import _ler_config
+
+                    cfg = _ler_config()
+                    st.error(
+                        f"Erro de conexao com o banco: {type(e).__name__}: {e}\n\n"
+                        f"Host: {cfg['host']}, DB: {cfg['dbname']}, User: {cfg['user']}"
+                    )
+                    usuario = None
                 if usuario:
                     st.session_state.usuario = usuario
                     st.rerun()
-                else:
+                elif enviado and email and senha:
                     st.error("Email ou senha incorretos.")
 
         st.markdown("</div>", unsafe_allow_html=True)
