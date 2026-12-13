@@ -21,8 +21,14 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
+_secrets_erro: str | None = None
+
+
 def _ler_config() -> dict:
     """Le credenciais de st.secrets (Cloud) ou variaveis de ambiente (local)."""
+    global _secrets_erro
+    _secrets_erro = None
+
     # Tenta st.secrets primeiro (Streamlit Cloud)
     try:
         import streamlit as st
@@ -35,8 +41,10 @@ def _ler_config() -> dict:
             "user": s["user"],
             "password": s["password"],
         }
-    except (ImportError, KeyError, FileNotFoundError):
-        pass
+    except ImportError:
+        _secrets_erro = "streamlit nao importado"
+    except Exception as e:
+        _secrets_erro = f"{type(e).__name__}: {e}"
 
     # Fallback: variaveis de ambiente / .env (local)
     return {
