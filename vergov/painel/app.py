@@ -127,14 +127,10 @@ def _tela_login():
             else:
                 try:
                     usuario = autenticar(email, senha)
-                except Exception as e:
-                    from vergov.banco.conexao import _ler_config, _secrets_erro
-
-                    cfg = _ler_config()
+                except Exception:
                     st.error(
-                        f"Erro de conexao com o banco: {type(e).__name__}: {e}\n\n"
-                        f"Host: {cfg['host']}, DB: {cfg['dbname']}, User: {cfg['user']}\n\n"
-                        f"Secrets debug: {_secrets_erro}"
+                        "Nao foi possivel conectar ao servidor. "
+                        "Tente novamente em alguns instantes."
                     )
                     usuario = None
                 if usuario:
