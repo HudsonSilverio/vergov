@@ -36,6 +36,11 @@ TEXTO_SUB = "#C3CBD6"
 PALETA_SEQUENCIAL = [AZUL, AZUL_CLARO, AMBAR, VERDE, VERMELHO, ROXO, ROSA]
 
 
+def config_plotly() -> dict:
+    """Config para st.plotly_chart: esconde toolbar e botoes."""
+    return {"displayModeBar": False}
+
+
 def _layout_base(altura: int = 360, showlegend: bool = True) -> dict:
     """Retorna kwargs de layout comuns a todos os graficos."""
     return dict(
@@ -54,12 +59,19 @@ def _layout_base(altura: int = 360, showlegend: bool = True) -> dict:
             linecolor=BORDA,
             tickfont=dict(color=TEXTO_SUB),
             title_font=dict(color=TEXTO_SUB),
+            separatethousands=True,
         ),
         yaxis=dict(
             gridcolor=BORDA,
             linecolor=BORDA,
             tickfont=dict(color=TEXTO_SUB),
             title_font=dict(color=TEXTO_SUB),
+            separatethousands=True,
+        ),
+        hoverlabel=dict(
+            bgcolor="#1A212B",
+            bordercolor="#4C9BF5",
+            font=dict(color=TEXTO, family="Inter, sans-serif", size=13),
         ),
     )
 
@@ -84,6 +96,7 @@ def grafico_barra_h(
                 orientation="h",
                 marker_color=cores[i % len(cores)],
                 marker_line_width=0,
+                hovertemplate="%{y}<br>" + nome + ": R$ %{x:,.0f}<extra></extra>",
             )
         )
     fig.update_layout(barmode="group", **_layout_base(altura))
@@ -106,7 +119,8 @@ def grafico_donut(
             hole=0.52,
             marker=dict(colors=cores[: len(labels)], line=dict(color=FUNDO_CARD, width=2)),
             textfont=dict(color=TEXTO, size=11),
-            hovertemplate="%{label}: %{value:,.0f} (%{percent})<extra></extra>",
+            texttemplate="%{percent:.0%}",
+            hovertemplate="%{label}<br>%{value:,.0f} (%{percent})<extra></extra>",
         )
     )
     layout = _layout_base(altura)
@@ -131,9 +145,10 @@ def grafico_linha(
     kwargs_trace = dict(
         x=df[col_x],
         y=df[col_y],
-        line=dict(color=cor, width=2),
+        line=dict(color=cor, width=2.5),
         mode="lines+markers",
-        marker=dict(size=5, color=cor),
+        marker=dict(size=6, color=cor),
+        hovertemplate="%{x}<br>%{y:,.0f}<extra></extra>",
     )
     if area:
         kwargs_trace["fill"] = "tozeroy"
@@ -163,7 +178,11 @@ def grafico_gauge(
         go.Indicator(
             mode="gauge+number",
             value=valor,
-            number=dict(suffix=unidade, font=dict(color=TEXTO, size=28, family="Space Grotesk")),
+            number=dict(
+                suffix=unidade,
+                font=dict(color=TEXTO, size=28, family="Space Grotesk"),
+                valueformat=",.1f",
+            ),
             title=dict(text=titulo, font=dict(color=TEXTO_SUB, size=13)),
             gauge=dict(
                 axis=dict(
@@ -203,6 +222,7 @@ def grafico_barra_v(
             y=valores,
             marker_color=cor,
             marker_line_width=0,
+            hovertemplate="%{x}<br>R$ %{y:,.0f}<extra></extra>",
         )
     )
     fig.update_layout(**_layout_base(altura, showlegend=False))

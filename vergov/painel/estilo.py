@@ -464,6 +464,161 @@ div[data-testid="stAlert"] {
 .stSpinner > div {
     border-top-color: #0B74E5 !important;
 }
+
+/* === ESCONDER UI PADRAO DO STREAMLIT === */
+header[data-testid="stHeader"] {
+    background: transparent !important;
+    backdrop-filter: none !important;
+}
+#MainMenu { visibility: hidden !important; }
+footer { visibility: hidden !important; }
+
+/* === PLOTLY CONTAINER === */
+div[data-testid="stPlotlyChart"] {
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    border: 1px solid #1A212B !important;
+}
+
+/* === POLISH: TRANSICOES E GLOW === */
+.iso-card {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+.iso-card:hover {
+    border-color: #4C9BF5 !important;
+    box-shadow: 0 0 20px rgba(11, 116, 229, 0.08) !important;
+}
+div[data-testid="stMetric"] {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+div[data-testid="stMetric"]:hover {
+    box-shadow: 0 0 16px rgba(76, 155, 245, 0.1) !important;
+}
+
+/* === KPI DELTA STYLING === */
+div[data-testid="stMetricDelta"] svg {
+    width: 14px !important;
+    height: 14px !important;
+}
+div[data-testid="stMetricDelta"][style*="color: rgb(9, 171, 59)"] {
+    color: #22C55E !important;
+}
+div[data-testid="stMetricDelta"][style*="color: rgb(255, 43, 43)"] {
+    color: #EF4444 !important;
+}
+
+/* === MULTISELECT / SELECT DROPDOWN === */
+div[data-baseweb="popover"] {
+    background-color: #0E1218 !important;
+    border: 1px solid #1A212B !important;
+    border-radius: 8px !important;
+}
+div[data-baseweb="popover"] li {
+    background-color: #0E1218 !important;
+}
+div[data-baseweb="popover"] li:hover {
+    background-color: rgba(76, 155, 245, 0.1) !important;
+}
+
+/* === MOBILE RESPONSIVE === */
+@media (max-width: 768px) {
+    /* Layout geral */
+    .stApp {
+        font-size: 14px !important;
+    }
+    .stApp h1 { font-size: 22px !important; }
+    .stApp h2 { font-size: 18px !important; }
+    .stApp h3 { font-size: 16px !important; }
+
+    /* Main content padding */
+    .block-container {
+        padding: 1rem 0.75rem !important;
+    }
+
+    /* KPI cards */
+    div[data-testid="stMetric"] {
+        padding: 14px 12px !important;
+    }
+    div[data-testid="stMetric"] div[data-testid="stMetricValue"] {
+        font-size: 20px !important;
+    }
+    div[data-testid="stMetric"] label {
+        font-size: 11px !important;
+    }
+
+    /* Tabs mobile: scroll horizontal */
+    div[data-baseweb="tab-list"] {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        flex-wrap: nowrap !important;
+        scrollbar-width: none !important;
+    }
+    div[data-baseweb="tab-list"]::-webkit-scrollbar {
+        display: none !important;
+    }
+    button[data-baseweb="tab"] {
+        font-size: 12px !important;
+        padding: 6px 12px !important;
+        white-space: nowrap !important;
+    }
+
+    /* Graficos minimos */
+    div[data-testid="stPlotlyChart"] {
+        min-height: 250px !important;
+    }
+
+    /* Login mobile */
+    .login-container {
+        padding: 24px 16px !important;
+        margin: 0 8px !important;
+    }
+    .login-titulo { font-size: 18px !important; }
+    .login-subtitulo { font-size: 13px !important; }
+
+    /* Section header */
+    .section-header {
+        font-size: 15px !important;
+    }
+
+    /* ISO cards */
+    .iso-card {
+        padding: 14px !important;
+    }
+    .iso-numero { font-size: 14px !important; }
+    .iso-nome { font-size: 13px !important; }
+
+    /* Sidebar navigation */
+    div[data-testid="stRadio"] > div > label {
+        padding: 8px 12px !important;
+    }
+
+    /* Alertas */
+    .alerta-critico, .alerta-alto, .alerta-medio {
+        padding: 10px 14px !important;
+        font-size: 13px !important;
+    }
+
+    /* Tabelas */
+    div[data-testid="stDataFrame"] {
+        font-size: 12px !important;
+    }
+
+    /* File uploader */
+    section[data-testid="stFileUploader"] {
+        padding: 12px !important;
+    }
+}
+
+/* Telas muito pequenas (celular em retrato) */
+@media (max-width: 480px) {
+    .stApp h1 { font-size: 20px !important; }
+    div[data-testid="stMetric"] div[data-testid="stMetricValue"] {
+        font-size: 18px !important;
+    }
+    .block-container {
+        padding: 0.5rem 0.5rem !important;
+    }
+}
 </style>
 """
 

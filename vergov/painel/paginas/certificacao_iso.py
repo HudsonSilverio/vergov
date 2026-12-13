@@ -10,6 +10,9 @@ import pandas as pd
 import streamlit as st
 
 from vergov.consultas.consultas import Consultas
+from vergov.painel.graficos import config_plotly, grafico_barra_v
+
+_PLOTLY_CFG = config_plotly()
 
 _TTL = 300
 
@@ -131,7 +134,12 @@ def mostrar(consultas: Consultas, usuario: dict):
             st.dataframe(temas, use_container_width=True, hide_index=True)
 
         with col2:
-            st.bar_chart(temas.set_index("Tema"))
+            fig_temas = grafico_barra_v(
+                temas["Tema"].tolist(),
+                temas["Indicadores"].tolist(),
+                altura=320,
+            )
+            st.plotly_chart(fig_temas, use_container_width=True, config=_PLOTLY_CFG)
 
         # Tabela completa
         with st.expander("Ver todos os indicadores"):

@@ -39,7 +39,6 @@ def _recarregar_modulos() -> None:
         "vergov.painel.paginas.certificacao_iso",
         "vergov.painel.paginas.dashboard",
         "vergov.painel.paginas.upload",
-        "vergov.assistente.assistente",
     ]
     for nome in ordem:
         if nome in sys.modules:
@@ -141,9 +140,6 @@ def _tela_login():
 
         st.markdown("</div>", unsafe_allow_html=True)
 
-        st.markdown("<br>", unsafe_allow_html=True)
-        st.caption("Teste: cultura@tiradentes.gov.br / teste123")
-
 
 # === PAINEL DA SECRETARIA ===
 
@@ -194,43 +190,6 @@ def _painel_secretaria():
             label_visibility="collapsed",
         )
         pagina = opcoes[pagina_idx]
-
-        st.markdown("---")
-
-        # === ASSISTENTE IA ===
-        st.markdown(
-            '<div style="color: #9AA4B2; font-size: 11px; '
-            "text-transform: uppercase; letter-spacing: 0.08em; "
-            'margin-bottom: 8px;">🤖 Assistente IA</div>',
-            unsafe_allow_html=True,
-        )
-
-        pergunta_ia = st.text_input(
-            "Pergunte sobre os dados",
-            placeholder="Ex: Quais eventos tiveram mais publico?",
-            label_visibility="collapsed",
-            key="sidebar_pergunta_ia",
-        )
-
-        if st.button("Perguntar", key="sidebar_enviar_ia", use_container_width=True):
-            if not pergunta_ia.strip():
-                st.warning("Digite uma pergunta.")
-            else:
-                from vergov.assistente.assistente import ia_disponivel
-
-                if not ia_disponivel():
-                    st.info("🔧 IA nao configurada.\n\n" "Instale com:\n`uv sync --extra ia`")
-                else:
-                    st.info(
-                        "🚧 Em breve: resposta gerada pela IA.\n\n"
-                        "O modulo do assistente esta preparado "
-                        "e sera ativado na proxima fatia."
-                    )
-
-        # Ultima resposta guardada na sessao
-        if "ultima_resposta_ia" in st.session_state:
-            with st.expander("Ultima resposta", expanded=True):
-                st.markdown(st.session_state["ultima_resposta_ia"])
 
         st.markdown("---")
 
