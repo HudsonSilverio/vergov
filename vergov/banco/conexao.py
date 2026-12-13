@@ -23,21 +23,24 @@ load_dotenv()
 
 def _ler_config() -> dict:
     """Le credenciais de st.secrets (Cloud) ou variaveis de ambiente (local)."""
+    # Tenta st.secrets primeiro (Streamlit Cloud)
     try:
         import streamlit as st
 
-        if hasattr(st, "secrets") and "postgres" in st.secrets:
-            s = st.secrets["postgres"]
-            return {
-                "host": s["host"],
-                "port": int(s.get("port", 5432)),
-                "dbname": s["dbname"],
-                "user": s["user"],
-                "password": s["password"],
-            }
-    except Exception:
+        if hasattr(st, "secrets") and len(st.secrets) > 0:
+            if "postgres" in st.secrets:
+                s = st.secrets["postgres"]
+                return {
+                    "host": s["host"],
+                    "port": int(s.get("port", 5432)),
+                    "dbname": s["dbname"],
+                    "user": s["user"],
+                    "password": s["password"],
+                }
+    except ImportError:
         pass
 
+    # Fallback: variaveis de ambiente / .env (local)
     return {
         "host": os.getenv("POSTGRES_HOST", "localhost"),
         "port": int(os.getenv("POSTGRES_PORT", "5432")),
