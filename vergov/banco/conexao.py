@@ -27,17 +27,15 @@ def _ler_config() -> dict:
     try:
         import streamlit as st
 
-        if hasattr(st, "secrets") and len(st.secrets) > 0:
-            if "postgres" in st.secrets:
-                s = st.secrets["postgres"]
-                return {
-                    "host": s["host"],
-                    "port": int(s.get("port", 5432)),
-                    "dbname": s["dbname"],
-                    "user": s["user"],
-                    "password": s["password"],
-                }
-    except ImportError:
+        s = st.secrets["postgres"]
+        return {
+            "host": s["host"],
+            "port": int(s.get("port", 5432)),
+            "dbname": s["dbname"],
+            "user": s["user"],
+            "password": s["password"],
+        }
+    except (ImportError, KeyError, FileNotFoundError):
         pass
 
     # Fallback: variaveis de ambiente / .env (local)
