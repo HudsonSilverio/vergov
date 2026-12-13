@@ -35,6 +35,7 @@ def _recarregar_modulos() -> None:
         "vergov.consultas.consultas",
         "vergov.acesso.autenticacao",
         "vergov.painel.estilo",
+        "vergov.painel.graficos",
         "vergov.painel.paginas.alertas",
         "vergov.painel.paginas.certificacao_iso",
         "vergov.painel.paginas.dashboard",
