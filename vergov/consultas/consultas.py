@@ -458,6 +458,110 @@ class Consultas:
         )
         return df["ano"].tolist() if not df.empty else []
 
+    # === ALERTAS DE TURISMO (baseados em dados reais de ICMS) ===
+
+    def alertas_turismo(self) -> list[dict]:
+        """Calcula alertas de turismo baseados nos dados reais de ICMS.
+
+        Regras em config/alertas_turismo.yaml (anatomia de 5 partes).
+        R1: queda >25% no acumulado do ano vs mesmo periodo do ano anterior.
+        R2: criterio zerado em ano que recebia no anterior.
+
+        Returns:
+            Lista de dicts com nivel, titulo, detalhe, responsavel, proximo_passo.
+        """
+        alertas = []
+        try:
+            anos = self.anos_repasse_disponiveis()
+        except Exception:
+            return alertas
+
+        if len(anos) < 2:
+            return alertas
+
+        ano_atual = anos[0]
+        ano_anterior = anos[1]
+
+        try:
+            acum_atual = self.repasse_icms_acumulado_ano(ano_atual)
+            acum_anterior = self.repasse_icms_acumulado_ano(ano_anterior)
+        except Exception:
+            return alertas
+
+        if acum_atual.empty or acum_anterior.empty:
+            return alertas
+
+        orgaos = {
+            "Turismo": "Secult-MG",
+            "Esportes": "SEDESE",
+            "Patrimônio Cultural": "IEPHA-MG",
+        }
+
+        for _, row_ant in acum_anterior.iterrows():
+            criterio = row_ant["criterio"]
+            total_ant = float(row_ant["total_rs"])
+
+            # Buscar mesmo criterio no ano atual
+            row_atual = acum_atual[acum_atual["criterio"] == criterio]
+
+            if row_atual.empty:
+                total_at = 0.0
+                meses_at = 0
+            else:
+                total_at = float(row_atual.iloc[0]["total_rs"])
+                meses_at = int(row_atual.iloc[0]["meses"])
+
+            # Proporcionalizar o ano anterior ao mesmo numero de meses
+            meses_ant = int(row_ant["meses"])
+            if meses_ant > 0 and meses_at > 0:
+                total_ant_prop = total_ant / meses_ant * meses_at
+            else:
+                total_ant_prop = total_ant
+
+            # R2: criterio zerado
+            if total_at == 0 and total_ant > 0:
+                indice_ant = float(row_ant["indice_medio"])
+                alertas.append(
+                    {
+                        "nivel": "critico",
+                        "titulo": f"ICMS {criterio} zerado em {ano_atual}",
+                        "detalhe": (
+                            f"Indice = 0 em {ano_atual} "
+                            f"(ano anterior: {indice_ant:.6f}). "
+                            f"Em {ano_anterior} o repasse foi R$ {total_ant:,.2f}."
+                        ),
+                        "responsavel": "Secretaria de Turismo",
+                        "proximo_passo": ("Verificar habilitacao no programa e prazos de envio"),
+                        "fonte": "FJP - Lei Robin Hood",
+                    }
+                )
+                continue
+
+            # R1: queda >25%
+            if total_ant_prop > 0:
+                variacao = (total_at - total_ant_prop) / total_ant_prop * 100
+                if variacao < -25:
+                    orgao = orgaos.get(criterio, "orgao responsavel")
+                    alertas.append(
+                        {
+                            "nivel": "atencao",
+                            "titulo": f"Queda no ICMS {criterio}",
+                            "detalhe": (
+                                f"R$ {total_at:,.2f} contra R$ {total_ant_prop:,.2f} "
+                                f"no mesmo periodo ({variacao:+.0f}%). "
+                                f"Comparando {meses_at} meses de {ano_atual} "
+                                f"com proporcional de {ano_anterior}."
+                            ),
+                            "responsavel": "Secretaria de Turismo",
+                            "proximo_passo": (
+                                f"Verificar com a {orgao} o motivo da mudanca do indice"
+                            ),
+                            "fonte": "FJP - Lei Robin Hood",
+                        }
+                    )
+
+        return alertas
+
     # === HISTORICO DE ENVIOS ===
 
     def historico_envios(self, limite: int = 50) -> pd.DataFrame:

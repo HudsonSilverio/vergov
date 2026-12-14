@@ -1,0 +1,70 @@
+# Regras de alerta para a secretaria de Turismo, Cultura e Esporte.
+# Cada alerta segue a anatomia de 5 partes do layout-plataforma-streamlit.md:
+# o que, quanto, onde, quem age, proximo passo.
+# Regra 8 do CLAUDE.md: regras de negocio nunca no codigo.
+
+alertas:
+  - id: queda_repasse
+    nivel: atencao
+    gatilho: "criterio com queda acima de 25% no acumulado do ano contra mesmo periodo do ano anterior"
+    anatomia:
+      o_que: "Queda no repasse de ICMS {criterio}"
+      quanto: "R$ {valor_atual} contra R$ {valor_anterior} no mesmo periodo ({variacao}%)"
+      onde: "ICMS {criterio} — Lei Robin Hood / FJP"
+      quem_age: "Secretaria de Turismo"
+      proximo_passo: "Verificar com a {orgao_responsavel} o motivo da mudanca do indice"
+    orgaos:
+      Turismo: "Secult-MG"
+      Esportes: "SEDESE"
+      "Patrimônio Cultural": "IEPHA-MG"
+
+  - id: criterio_zerado
+    nivel: critico
+    gatilho: "indice igual a 0 em criterio que o municipio recebia no ano anterior"
+    anatomia:
+      o_que: "ICMS {criterio} zerado em {ano}"
+      quanto: "Indice = 0 (ano anterior: {indice_anterior})"
+      onde: "ICMS {criterio} — Lei Robin Hood / FJP"
+      quem_age: "Secretaria de Turismo"
+      proximo_passo: "Verificar habilitacao no programa e prazos de envio"
+
+  - id: prazo_conformidade
+    nivel_30d: atencao
+    nivel_7d: critico
+    gatilho: "datas de dim_prazo_conformidade"
+    anatomia:
+      o_que: "Prazo de {programa} vence em {dias} dias"
+      quanto: "Data limite: {data_limite}"
+      onde: "{programa} — {etapa}"
+      quem_age: "{responsavel}"
+      proximo_passo: "Preparar documentacao e enviar antes de {data_limite}"
+
+  - id: arquivo_nao_enviado
+    nivel: atencao
+    gatilho: "BOH ou CAT do mes anterior ausente ate o dia 10"
+    anatomia:
+      o_que: "{tipo_arquivo} de {mes_referencia} nao enviado"
+      quanto: "Prazo expirado em {dias} dias"
+      onde: "Envios da secretaria"
+      quem_age: "Secretaria de Turismo"
+      proximo_passo: "Enviar o arquivo na aba Upload"
+
+  - id: ocupacao_fora_normal
+    nivel: informativo
+    gatilho: "mes mais de 25% acima ou abaixo da media do mesmo mes nos anos anteriores"
+    anatomia:
+      o_que: "Ocupacao {direcao} do normal em {mes}"
+      quanto: "{valor}% contra media de {media}% ({variacao}%)"
+      onde: "Boletim de Ocupacao Hoteleira"
+      quem_age: "Secretaria de Turismo"
+      proximo_passo: "Avaliar se houve evento especial ou queda de demanda"
+
+  - id: custo_evento
+    nivel: atencao
+    gatilho: "custo por participante acima de 2x a mediana dos eventos"
+    anatomia:
+      o_que: "Custo elevado no evento {evento}"
+      quanto: "R$ {custo_pp}/participante (mediana: R$ {mediana_pp})"
+      onde: "Eventos da secretaria"
+      quem_age: "Secretaria de Turismo"
+      proximo_passo: "Revisar orcamento e justificativa do evento"

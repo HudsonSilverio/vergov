@@ -13,6 +13,7 @@ import streamlit as st
 
 from vergov.consultas.consultas import Consultas
 from vergov.painel.componentes import (
+    alert_card,
     chart_footer,
     chart_header,
     fmt_numero,
@@ -126,6 +127,11 @@ def _cached_repasse_total(secretaria: str, ano: int) -> float:
 @st.cache_data(ttl=_TTL, show_spinner=False)
 def _cached_repasse_mensal(secretaria: str, ano: int) -> pd.DataFrame:
     return Consultas(secretaria).repasse_icms_mensal(ano)
+
+
+@st.cache_data(ttl=_TTL, show_spinner=False)
+def _cached_alertas_turismo(secretaria: str) -> list[dict]:
+    return Consultas(secretaria).alertas_turismo()
 
 
 def _card_vazio(titulo: str, instrucao: str) -> None:
@@ -1121,32 +1127,229 @@ def _secao_dinheiro(consultas: Consultas):
         )
 
 
+# ---------------------------------------------------------------------------
+# VISAO GERAL (aba 1 da demo)
+# ---------------------------------------------------------------------------
+def _secao_visao_geral(consultas: Consultas):
+    sec = consultas.secretaria
+
+    # --- KPIs ---
+    try:
+        anos = _cached_anos_repasse(sec)
+    except Exception:
+        anos = []
+
+    ano_atual = anos[0] if anos else 2026
+
+    total_icms = 0.0
+    if anos:
+        try:
+            total_icms = _cached_repasse_total(sec, ano_atual)
+        except Exception:
+            pass
+
+    col1, col2, col3, col4 = st.columns(4)
+    _kpi(
+        col1,
+        f"ICMS da Area {ano_atual}",
+        fmt_reais(total_icms) if total_icms > 0 else "—",
+        pill=status_pill("info", "dado real") if total_icms > 0 else "",
+    )
+
+    # Visitantes e CAT mostram placeholder ate D3
+    _kpi(col2, "Ocupacao (ultimo mes)", "—", pill=status_pill("iso", "aguardando dados"))
+    _kpi(col3, "Atendimentos CAT (mes)", "—", pill=status_pill("iso", "aguardando dados"))
+
+    # Empregos placeholder
+    _kpi(col4, "Empregos Turismo (12m)", "—", pill=status_pill("iso", "aguardando dados"))
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    # --- Grafico de repasse mensal ---
+    if anos:
+        try:
+            mensal = _cached_repasse_mensal(sec, ano_atual)
+        except Exception:
+            mensal = pd.DataFrame()
+
+        if not mensal.empty:
+            st.markdown(
+                chart_header(
+                    "Repasse mensal de ICMS por criterio",
+                    f"Turismo + Patrimonio Cultural + Esportes em {ano_atual}",
+                ),
+                unsafe_allow_html=True,
+            )
+
+            cores_criterio = {
+                "Turismo": AZUL_CLARO,
+                "Patrimônio Cultural": VERDE,
+                "Esportes": AMBAR,
+            }
+
+            fig = go.Figure()
+            for criterio in mensal["criterio"].unique():
+                df_c = mensal[mensal["criterio"] == criterio].sort_values("mes")
+                cor = cores_criterio.get(criterio, ROXO)
+                fig.add_trace(
+                    go.Scatter(
+                        x=df_c["mes"],
+                        y=df_c["valor_rs"],
+                        name=criterio,
+                        mode="lines+markers",
+                        line=dict(color=cor, width=2.5),
+                        marker=dict(size=6, color=cor),
+                        hovertemplate=(
+                            f"{criterio}<br>Mes %{{x}}<br>R$ %{{y:,.2f}}<extra></extra>"
+                        ),
+                    )
+                )
+
+            layout = _layout_base(300)
+            layout["xaxis"]["title"] = dict(text="Mes")
+            layout["yaxis"]["title"] = dict(text="R$")
+            layout["xaxis"]["dtick"] = 1
+            fig.update_layout(**layout)
+            st.plotly_chart(fig, width="stretch", config=_PLOTLY_CFG)
+            st.markdown(
+                chart_footer("Fundacao Joao Pinheiro — Lei Robin Hood", str(ano_atual)),
+                unsafe_allow_html=True,
+            )
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    # --- Alertas ---
+    try:
+        alertas = _cached_alertas_turismo(sec)
+    except Exception:
+        alertas = []
+
+    if alertas:
+        st.markdown(
+            '<div class="section-header">Alertas</div>',
+            unsafe_allow_html=True,
+        )
+        for a in alertas[:5]:
+            st.markdown(
+                alert_card(
+                    level=a["nivel"],
+                    title=a["titulo"],
+                    detail=a["detalhe"],
+                    owner=a["responsavel"],
+                    action_label=a["proximo_passo"],
+                ),
+                unsafe_allow_html=True,
+            )
+        if len(alertas) > 5:
+            with st.expander(f"Ver todos ({len(alertas)} alertas)"):
+                for a in alertas[5:]:
+                    st.markdown(
+                        alert_card(
+                            level=a["nivel"],
+                            title=a["titulo"],
+                            detail=a["detalhe"],
+                            owner=a["responsavel"],
+                            action_label=a["proximo_passo"],
+                        ),
+                        unsafe_allow_html=True,
+                    )
+    else:
+        st.info("Nenhum alerta ativo no momento.")
+
+
+# ---------------------------------------------------------------------------
+# OFERTA E EMPREGOS (aba 5 da demo)
+# ---------------------------------------------------------------------------
+def _secao_oferta_empregos(consultas: Consultas):
+    _card_vazio(
+        "Oferta turistica e empregos",
+        "Dados do Cadastur e CAGED serao carregados nas proximas etapas (D2).",
+    )
+
+
+# ---------------------------------------------------------------------------
+# PRAZOS (aba 6 da demo)
+# ---------------------------------------------------------------------------
+def _secao_prazos(consultas: Consultas):
+    st.markdown(
+        '<div class="section-header">Prazos de conformidade</div>',
+        unsafe_allow_html=True,
+    )
+
+    # Prazos conhecidos (fontes publicas, conferidas)
+    prazos = [
+        {
+            "programa": "ICMS Turismo",
+            "etapa": "Envio do relatorio anual a Secult-MG",
+            "responsavel": "Secretaria de Turismo",
+            "fonte": "icmsturismo.mg.gov.br",
+        },
+        {
+            "programa": "ICMS Patrimonio Cultural",
+            "etapa": "Entrega de documentacao ao IEPHA",
+            "responsavel": "Secretaria de Turismo / Patrimonio",
+            "fonte": "IEPHA-MG (mg.gov.br/iepha)",
+        },
+    ]
+
+    for p in prazos:
+        st.markdown(
+            f'<div class="vg-card">'
+            f'<div style="display:flex;justify-content:space-between;align-items:start;">'
+            f"<div>"
+            f'<div class="vg-kpi-label">{p["programa"]}</div>'
+            f'<div style="color:#F2F5F9;font-size:14px;margin-top:4px;">{p["etapa"]}</div>'
+            f"</div>"
+            f"<div>{status_pill('info', 'a confirmar')}</div>"
+            f"</div>"
+            f'<div class="vg-muted" style="margin-top:8px;">'
+            f"Responsavel: {p['responsavel']} · Fonte: {p['fonte']}"
+            f"</div>"
+            f"</div>",
+            unsafe_allow_html=True,
+        )
+
+    st.markdown("<br>", unsafe_allow_html=True)
+    st.caption(
+        "Datas exatas serao adicionadas apos conferencia com a secretaria. "
+        "Os prazos de prestacao de contas de editais aparecerao quando "
+        "os dados simulados forem carregados."
+    )
+
+
 def mostrar(consultas: Consultas, usuario: dict):
     """Renderiza o dashboard completo da secretaria."""
     st.markdown(
         '<h1 style="margin-bottom: 4px;">Dashboard</h1>'
         '<p style="color: #9AA4B2; font-size: 14px; margin-bottom: 24px;">'
-        "Visao geral da Secretaria de Cultura e Turismo</p>",
+        "Secretaria de Turismo, Cultura, Esporte e Lazer — Tiradentes</p>",
         unsafe_allow_html=True,
     )
 
+    # Abas da demo (spec secao 9) + abas internas da secretaria
     (
+        tab_geral,
         tab_din,
-        tab_orc,
-        tab_evt,
-        tab_pat,
         tab_vis,
+        tab_evt,
+        tab_oferta,
+        tab_prazos,
+        tab_orc,
+        tab_pat,
         tab_ctr,
         tab_edt,
         tab_pes,
         tab_fiscal,
     ) = st.tabs(
         [
-            "Dinheiro (ICMS)",
-            "Orcamento",
+            "Visao Geral",
+            "Dinheiro",
+            "Visitantes",
             "Eventos",
+            "Oferta e Empregos",
+            "Prazos",
+            "Orcamento",
             "Patrimonio",
-            "Visitacao",
             "Contratos",
             "Editais",
             "Pessoal",
@@ -1154,16 +1357,22 @@ def mostrar(consultas: Consultas, usuario: dict):
         ]
     )
 
+    with tab_geral:
+        _secao_visao_geral(consultas)
     with tab_din:
         _secao_dinheiro(consultas)
-    with tab_orc:
-        _secao_orcamento(consultas)
-    with tab_evt:
-        _secao_eventos(consultas)
-    with tab_pat:
-        _secao_patrimonio(consultas)
     with tab_vis:
         _secao_visitacao(consultas)
+    with tab_evt:
+        _secao_eventos(consultas)
+    with tab_oferta:
+        _secao_oferta_empregos(consultas)
+    with tab_prazos:
+        _secao_prazos(consultas)
+    with tab_orc:
+        _secao_orcamento(consultas)
+    with tab_pat:
+        _secao_patrimonio(consultas)
     with tab_ctr:
         _secao_contratos(consultas)
     with tab_edt:
