@@ -110,7 +110,14 @@ class ColetorRobinHood:
     """Coletor de dados da Lei Robin Hood (FJP)."""
 
     def __init__(self):
-        self.client = httpx.Client(timeout=30.0)
+        self.client = httpx.Client(
+            timeout=30.0,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                "Referer": "https://robin-hood.fjp.mg.gov.br/",
+                "Accept": "application/json",
+            },
+        )
 
     def _baixar(self, endpoint: str) -> dict:
         """Faz GET na API com rate limiting e retorna o JSON."""
