@@ -19,11 +19,13 @@ import json
 from pydantic import ValidationError
 
 from vergov.banco.conexao import conectar as _conectar
+from vergov.contratos.atendimento_cat import AtendimentoCAT
 from vergov.contratos.contrato_secretaria import ContratoSecretaria
 from vergov.contratos.despesa_funcao import DespesaFuncao
 from vergov.contratos.despesa_pessoal import DespesaPessoal
 from vergov.contratos.edital_fomento import EditalFomento
 from vergov.contratos.evento import Evento
+from vergov.contratos.ocupacao_hoteleira import OcupacaoHoteleira
 from vergov.contratos.orcamento_secretaria import OrcamentoSecretaria
 from vergov.contratos.patrimonio import Patrimonio
 from vergov.contratos.pessoal import Pessoal
@@ -191,6 +193,35 @@ CONTRATOS = {
             "data_fim",
             "evento_relacionado",
             "situacao",
+        ],
+    },
+    "manual_cat_atendimentos": {
+        "modelo": AtendimentoCAT,
+        "tabela": "tratada.atendimento_cat",
+        "campos": [
+            "envio_id",
+            "linha_id",
+            "data",
+            "ponto_atendimento",
+            "tipo_publico",
+            "uf_pais_origem",
+            "quantidade",
+        ],
+    },
+    "manual_boh": {
+        "modelo": OcupacaoHoteleira,
+        "tabela": "tratada.ocupacao_hoteleira",
+        "campos": [
+            "envio_id",
+            "linha_id",
+            "pousada",
+            "uh_disponiveis",
+            "uh_ocupadas_uteis",
+            "uh_ocupadas_fds",
+            "diarias_vendidas",
+            "hospedes",
+            "receita_hospedagem",
+            "uf_origem_principal",
         ],
     },
     "manual_pessoal": {

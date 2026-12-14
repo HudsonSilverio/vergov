@@ -1,0 +1,28 @@
+# Regra de leitura: Atendimentos do CAT (Centro de Atendimento ao Turista)
+# Fonte: Secretaria de Turismo (CSV diario, separador ;, Latin-1)
+# Dados simulados (SIM_) ou reais
+
+id: manual_cat_atendimentos
+versao: 1
+tipo_dado: atendimento_cat
+
+assinatura:
+  formato: csv
+  campos_obrigatorios:
+    - data
+    - ponto_atendimento
+    - tipo_publico
+    - quantidade
+
+mapeamento:
+  data: data
+  ponto_atendimento: ponto_atendimento
+  tipo_publico: tipo_publico
+  uf_pais_origem: uf_pais_origem
+  quantidade: quantidade
+
+carga:
+  tabela_destino: tratada.atendimento_cat
+  modo: substituir_periodo
+  chave_periodo:
+    - data

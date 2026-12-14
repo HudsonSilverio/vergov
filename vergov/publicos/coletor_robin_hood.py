@@ -162,10 +162,10 @@ class ColetorRobinHood:
                 """
                 INSERT INTO bruta.envios
                     (origem, fonte, secretaria, cod_ibge, nome_arquivo,
-                     hash_sha256, tamanho_bytes, status, enviado_por)
+                     hash_sha256, tamanho_bytes, status, regra_id, enviado_por)
                 VALUES
                     ('publica', 'fjp_robin_hood', %s, %s, %s, %s, %s,
-                     'recebido', 'coletor_robin_hood')
+                     'processado', 'fjp_robin_hood_valores_mes', 'coletor_robin_hood')
                 RETURNING envio_id;
                 """,
                 (

@@ -1,0 +1,34 @@
+# Regra de leitura: Boletim de Ocupacao Hoteleira (BOH)
+# Fonte: Secretaria de Turismo (planilha mensal, cabecalho na linha 3)
+# Dados simulados (SIM_) ou reais
+
+id: manual_boh
+versao: 1
+tipo_dado: ocupacao_hoteleira
+
+assinatura:
+  formato: xlsx
+  campos_obrigatorios:
+    - pousada
+    - uh_disponiveis
+    - uh_ocupadas_uteis
+  cabecalho_linha: 3
+
+mapeamento:
+  pousada: pousada
+  uh_disponiveis: uh_disponiveis
+  uh_ocupadas_uteis: uh_ocupadas_uteis
+  uh_ocupadas_fds: uh_ocupadas_fds
+  diarias_vendidas: diarias_vendidas
+  hospedes: hospedes
+  receita_hospedagem: receita_hospedagem
+  uf_origem_principal: uf_origem_principal
+
+carga:
+  tabela_destino: tratada.ocupacao_hoteleira
+  modo: substituir_periodo
+
+validacao:
+  uh_ocupadas_uteis:
+    max_referencia: uh_disponiveis
+    alerta_acima: "Ocupacao acima de 100%"
