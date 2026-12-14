@@ -131,7 +131,7 @@ def mostrar(consultas: Consultas, usuario: dict):
 
         col1, col2 = st.columns([1, 2])
         with col1:
-            st.dataframe(temas, use_container_width=True, hide_index=True)
+            st.dataframe(temas, width="stretch", hide_index=True)
 
         with col2:
             fig_temas = grafico_barra_v(
@@ -139,7 +139,7 @@ def mostrar(consultas: Consultas, usuario: dict):
                 temas["Indicadores"].tolist(),
                 altura=320,
             )
-            st.plotly_chart(fig_temas, use_container_width=True, config=_PLOTLY_CFG)
+            st.plotly_chart(fig_temas, width="stretch", config=_PLOTLY_CFG)
 
         # Tabela completa
         with st.expander("Ver todos os indicadores"):
@@ -152,6 +152,6 @@ def mostrar(consultas: Consultas, usuario: dict):
                 "Secretarias",
                 "Fontes",
             ]
-            st.dataframe(exibir, use_container_width=True, hide_index=True)
+            st.dataframe(exibir, width="stretch", hide_index=True)
     else:
         st.info("Catalogo ISO vazio. As migracoes precisam ser aplicadas.")

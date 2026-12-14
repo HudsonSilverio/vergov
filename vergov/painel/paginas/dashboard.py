@@ -187,7 +187,7 @@ def _secao_orcamento(consultas: Consultas):
             cores=[AZUL, AZUL_CLARO, VERDE],
             altura=max(280, len(agrup) * 50),
         )
-        st.plotly_chart(fig, use_container_width=True, config=_PLOTLY_CFG)
+        st.plotly_chart(fig, width="stretch", config=_PLOTLY_CFG)
         st.markdown(
             chart_footer("Upload secretaria", f"Exercicio {exercicio}"),
             unsafe_allow_html=True,
@@ -199,7 +199,7 @@ def _secao_orcamento(consultas: Consultas):
             unsafe_allow_html=True,
         )
         fig_gauge = grafico_gauge(pct, titulo="% Executado", altura=260)
-        st.plotly_chart(fig_gauge, use_container_width=True, config=_PLOTLY_CFG)
+        st.plotly_chart(fig_gauge, width="stretch", config=_PLOTLY_CFG)
 
     with st.expander("Ver tabela detalhada"):
         st.dataframe(
@@ -215,7 +215,7 @@ def _secao_orcamento(consultas: Consultas):
                     "pct_execucao": "% Exec.",
                 }
             ),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -282,7 +282,7 @@ def _secao_eventos(consultas: Consultas):
                 cores=[AZUL, VERDE],
                 altura=max(280, len(chart_df) * 45),
             )
-            st.plotly_chart(fig, use_container_width=True, config=_PLOTLY_CFG)
+            st.plotly_chart(fig, width="stretch", config=_PLOTLY_CFG)
             st.markdown(chart_footer("Upload secretaria"), unsafe_allow_html=True)
 
     with col_g2:
@@ -304,7 +304,7 @@ def _secao_eventos(consultas: Consultas):
             cores=cores_lista,
             altura=300,
         )
-        st.plotly_chart(fig_d, use_container_width=True, config=_PLOTLY_CFG)
+        st.plotly_chart(fig_d, width="stretch", config=_PLOTLY_CFG)
 
     # Scatter publico estimado vs real
     if not realizados.empty:
@@ -322,7 +322,7 @@ def _secao_eventos(consultas: Consultas):
             fig_sc = grafico_scatter(
                 scatter_df, "publico_estimado", "publico_real", "nome", altura=320
             )
-            st.plotly_chart(fig_sc, use_container_width=True, config=_PLOTLY_CFG)
+            st.plotly_chart(fig_sc, width="stretch", config=_PLOTLY_CFG)
             st.markdown(chart_footer("Upload secretaria"), unsafe_allow_html=True)
 
     # Tabela
@@ -338,7 +338,7 @@ def _secao_eventos(consultas: Consultas):
     with st.expander("Ver tabela detalhada"):
         st.dataframe(
             filtrado[colunas].rename(columns=nomes),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -393,7 +393,7 @@ def _secao_patrimonio(consultas: Consultas):
             cores=cores_lista,
             altura=320,
         )
-        st.plotly_chart(fig_donut, use_container_width=True, config=_PLOTLY_CFG)
+        st.plotly_chart(fig_donut, width="stretch", config=_PLOTLY_CFG)
 
     with col_g2:
         top_custo = pat[pat["custo_estimado_restauro"] > 0].nlargest(8, "custo_estimado_restauro")[
@@ -415,7 +415,7 @@ def _secao_patrimonio(consultas: Consultas):
                 cores=[VERMELHO],
                 altura=320,
             )
-            st.plotly_chart(fig_custo, use_container_width=True, config=_PLOTLY_CFG)
+            st.plotly_chart(fig_custo, width="stretch", config=_PLOTLY_CFG)
             st.markdown(chart_footer("Upload secretaria"), unsafe_allow_html=True)
         else:
             st.info("Nenhum bem com custo de restauro informado.")
@@ -443,7 +443,7 @@ def _secao_patrimonio(consultas: Consultas):
         exibir["estado_conservacao"] = exibir["estado_conservacao"].map(
             lambda x: f"{icone.get(x, '')} {x}"
         )
-        st.dataframe(exibir.rename(columns=nomes), use_container_width=True, hide_index=True)
+        st.dataframe(exibir.rename(columns=nomes), width="stretch", hide_index=True)
 
 
 # ---------------------------------------------------------------------------
@@ -499,7 +499,7 @@ def _secao_visitacao(consultas: Consultas):
             unsafe_allow_html=True,
         )
         fig_linha = grafico_linha(mensal, "periodo", "visitantes", area=True, altura=320)
-        st.plotly_chart(fig_linha, use_container_width=True, config=_PLOTLY_CFG)
+        st.plotly_chart(fig_linha, width="stretch", config=_PLOTLY_CFG)
         st.markdown(chart_footer("Upload secretaria"), unsafe_allow_html=True)
 
     with col_g2:
@@ -519,7 +519,7 @@ def _secao_visitacao(consultas: Consultas):
         fig_top = grafico_barra_h(
             por_ponto, "nome", ["visitantes"], ["Visitantes"], cores=[AZUL_CLARO], altura=320
         )
-        st.plotly_chart(fig_top, use_container_width=True, config=_PLOTLY_CFG)
+        st.plotly_chart(fig_top, width="stretch", config=_PLOTLY_CFG)
 
     with st.expander("Ver tabela detalhada"):
         st.dataframe(
@@ -544,7 +544,7 @@ def _secao_visitacao(consultas: Consultas):
                     "necessita_manutencao": "Manutencao?",
                 }
             ),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -602,7 +602,7 @@ def _secao_contratos(consultas: Consultas):
             por_tipo_df["valor"].tolist(),
             altura=300,
         )
-        st.plotly_chart(fig_donut, use_container_width=True, config=_PLOTLY_CFG)
+        st.plotly_chart(fig_donut, width="stretch", config=_PLOTLY_CFG)
 
     with col_g2:
         por_forn = (
@@ -618,7 +618,7 @@ def _secao_contratos(consultas: Consultas):
         fig_forn = grafico_barra_h(
             por_forn, "fornecedor", ["valor"], ["Valor (R$)"], cores=[AZUL], altura=300
         )
-        st.plotly_chart(fig_forn, use_container_width=True, config=_PLOTLY_CFG)
+        st.plotly_chart(fig_forn, width="stretch", config=_PLOTLY_CFG)
         st.markdown(chart_footer("Upload secretaria"), unsafe_allow_html=True)
 
     with st.expander("Ver tabela detalhada"):
@@ -646,7 +646,7 @@ def _secao_contratos(consultas: Consultas):
                     "dias_restantes": "Dias Restantes",
                 }
             ),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -707,7 +707,7 @@ def _secao_editais(consultas: Consultas):
             cor=AZUL,
             altura=300,
         )
-        st.plotly_chart(fig_lei, use_container_width=True, config=_PLOTLY_CFG)
+        st.plotly_chart(fig_lei, width="stretch", config=_PLOTLY_CFG)
         st.markdown(chart_footer("Upload secretaria"), unsafe_allow_html=True)
 
     with col_g2:
@@ -722,7 +722,7 @@ def _secao_editais(consultas: Consultas):
             cores=[AZUL, AZUL_CLARO, VERDE],
             altura=300,
         )
-        st.plotly_chart(fig_funil, use_container_width=True, config=_PLOTLY_CFG)
+        st.plotly_chart(fig_funil, width="stretch", config=_PLOTLY_CFG)
 
     with st.expander("Ver tabela detalhada"):
         st.dataframe(
@@ -749,7 +749,7 @@ def _secao_editais(consultas: Consultas):
                     "status": "Status",
                 }
             ),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -804,7 +804,7 @@ def _secao_pessoal(consultas: Consultas):
                 por_vinc["qtd"].tolist(),
                 altura=300,
             )
-            st.plotly_chart(fig_vinc, use_container_width=True, config=_PLOTLY_CFG)
+            st.plotly_chart(fig_vinc, width="stretch", config=_PLOTLY_CFG)
 
     with col_g2:
         if not ativos.empty:
@@ -820,7 +820,7 @@ def _secao_pessoal(consultas: Consultas):
             fig_lot = grafico_barra_h(
                 por_lot, "lotacao", ["salario_bruto"], ["Folha (R$)"], cores=[AZUL], altura=300
             )
-            st.plotly_chart(fig_lot, use_container_width=True, config=_PLOTLY_CFG)
+            st.plotly_chart(fig_lot, width="stretch", config=_PLOTLY_CFG)
             st.markdown(chart_footer("Upload secretaria"), unsafe_allow_html=True)
 
     # Histograma salarios
@@ -830,7 +830,7 @@ def _secao_pessoal(consultas: Consultas):
             unsafe_allow_html=True,
         )
         fig_hist = grafico_histograma(ativos["salario_bruto"].dropna().tolist(), altura=260)
-        st.plotly_chart(fig_hist, use_container_width=True, config=_PLOTLY_CFG)
+        st.plotly_chart(fig_hist, width="stretch", config=_PLOTLY_CFG)
 
     with st.expander("Ver tabela detalhada"):
         st.dataframe(
@@ -857,7 +857,7 @@ def _secao_pessoal(consultas: Consultas):
                     "anos_servico": "Anos Servico",
                 }
             ),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -902,7 +902,7 @@ def _secao_fiscal(consultas: Consultas):
                 cores=[AZUL, AZUL_CLARO],
                 altura=360,
             )
-            st.plotly_chart(fig_desp, use_container_width=True, config=_PLOTLY_CFG)
+            st.plotly_chart(fig_desp, width="stretch", config=_PLOTLY_CFG)
             st.markdown(chart_footer("SICONFI", f"Exercicio {exercicio}"), unsafe_allow_html=True)
 
         with col2:
@@ -949,7 +949,7 @@ def _secao_fiscal(consultas: Consultas):
                                 max_val=row["limite_maximo"] * 1.2,
                                 altura=200,
                             )
-                            st.plotly_chart(fig_g, use_container_width=True, config=_PLOTLY_CFG)
+                            st.plotly_chart(fig_g, width="stretch", config=_PLOTLY_CFG)
 
                 st.markdown(
                     chart_footer("SICONFI", f"Exercicio {exercicio}"),

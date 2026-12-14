@@ -560,7 +560,7 @@ def mostrar(consultas, usuario: dict):
                     import pandas as pd
 
                     df = pd.DataFrame(dados[:10])
-                    st.dataframe(df, use_container_width=True, hide_index=True)
+                    st.dataframe(df, width="stretch", hide_index=True)
                     st.caption(f"Mostrando {min(10, len(dados))} de {len(dados)} linha(s)")
 
                     regras = carregar_regras()

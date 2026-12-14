@@ -2,7 +2,7 @@
 Funcoes de grafico Plotly com tema escuro VerGov.
 
 Todas as funcoes retornam um plotly.graph_objects.Figure
-pronto para st.plotly_chart(fig, use_container_width=True).
+pronto para st.plotly_chart(fig, width="stretch").
 
 Paleta oficial:
     azul       = #0B74E5
