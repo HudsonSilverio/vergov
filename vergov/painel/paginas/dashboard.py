@@ -8,6 +8,7 @@ Leitura via vergov/consultas/ (Regra 4).
 """
 
 import pandas as pd
+import plotly.graph_objects as go
 import streamlit as st
 
 from vergov.consultas.consultas import Consultas
@@ -23,8 +24,10 @@ from vergov.painel.graficos import (
     AMBAR,
     AZUL,
     AZUL_CLARO,
+    ROXO,
     VERDE,
     VERMELHO,
+    _layout_base,
     config_plotly,
     grafico_barra_h,
     grafico_barra_v,
@@ -103,6 +106,26 @@ def _cached_pessoal_rcl(
     exercicio: int | None = None,
 ) -> pd.DataFrame:
     return Consultas(secretaria).indicador_pessoal_rcl(exercicio=exercicio)
+
+
+@st.cache_data(ttl=_TTL, show_spinner=False)
+def _cached_anos_repasse(secretaria: str) -> list[int]:
+    return Consultas(secretaria).anos_repasse_disponiveis()
+
+
+@st.cache_data(ttl=_TTL, show_spinner=False)
+def _cached_repasse_acumulado(secretaria: str, ano: int) -> pd.DataFrame:
+    return Consultas(secretaria).repasse_icms_acumulado_ano(ano)
+
+
+@st.cache_data(ttl=_TTL, show_spinner=False)
+def _cached_repasse_total(secretaria: str, ano: int) -> float:
+    return Consultas(secretaria).repasse_icms_total_ano(ano)
+
+
+@st.cache_data(ttl=_TTL, show_spinner=False)
+def _cached_repasse_mensal(secretaria: str, ano: int) -> pd.DataFrame:
+    return Consultas(secretaria).repasse_icms_mensal(ano)
 
 
 def _card_vazio(titulo: str, instrucao: str) -> None:
@@ -928,7 +951,7 @@ def _secao_fiscal(consultas: Consultas):
 
                     st.markdown(
                         kpi_card(
-                            label=f'{row["indicador"]} (Q{row["quadrimestre"]})',
+                            label=f"{row['indicador']} (Q{row['quadrimestre']})",
                             value=f"{pct:.1f}%",
                             pill_html=pill,
                             sub=f"Limite: {limite:.1f}%",
@@ -945,7 +968,7 @@ def _secao_fiscal(consultas: Consultas):
                         with gauge_cols[idx % len(gauge_cols)]:
                             fig_g = grafico_gauge(
                                 row["percentual_rcl"],
-                                titulo=f'Q{row["quadrimestre"]}',
+                                titulo=f"Q{row['quadrimestre']}",
                                 max_val=row["limite_maximo"] * 1.2,
                                 altura=200,
                             )
@@ -962,6 +985,138 @@ def _secao_fiscal(consultas: Consultas):
 # ---------------------------------------------------------------------------
 # ENTRADA PRINCIPAL
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# DINHEIRO (ICMS — Lei Robin Hood)
+# ---------------------------------------------------------------------------
+def _secao_dinheiro(consultas: Consultas):
+    sec = consultas.secretaria
+    anos = _cached_anos_repasse(sec)
+    if not anos:
+        _card_vazio(
+            "Sem dados de ICMS",
+            "Execute o coletor Robin Hood para carregar os repasses.",
+        )
+        return
+
+    ano_sel = st.selectbox("Ano", anos, key="dash_icms_ano")
+
+    # Dados
+    acumulado = _cached_repasse_acumulado(sec, ano_sel)
+    total_area = _cached_repasse_total(sec, ano_sel)
+    mensal = _cached_repasse_mensal(sec, ano_sel)
+
+    # Variacao YoY
+    ano_ant = ano_sel - 1
+    total_ant = _cached_repasse_total(sec, ano_ant) if ano_ant in anos else 0.0
+    variacao = ((total_area - total_ant) / total_ant * 100) if total_ant > 0 else 0.0
+
+    # KPIs
+    pill_var = ""
+    if total_ant > 0:
+        if variacao >= 0:
+            pill_var = status_pill("ok", f"+{variacao:.0f}%")
+        elif variacao > -25:
+            pill_var = status_pill("warn", f"{variacao:.0f}%")
+        else:
+            pill_var = status_pill("bad", f"{variacao:.0f}%")
+
+    col1, col2, col3, col4 = st.columns(4)
+    _kpi(
+        col1,
+        f"ICMS da Area {ano_sel} (TUR01)",
+        fmt_reais(total_area),
+        pill=status_pill("info", "dado real"),
+    )
+
+    # Por criterio
+    for _, row in acumulado.iterrows():
+        criterio = row["criterio"]
+        if criterio == "Turismo":
+            _kpi(col2, "Turismo", fmt_reais(row["total_rs"]))
+        elif "Patrim" in criterio:
+            _kpi(col3, "Patrimonio Cultural", fmt_reais(row["total_rs"]))
+        elif criterio == "Esportes":
+            _kpi(
+                col4,
+                "Esportes",
+                fmt_reais(row["total_rs"]),
+                pill=pill_var,
+                sub=f"vs {ano_ant}" if total_ant > 0 else "",
+            )
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    # Grafico: repasse mensal por criterio (linhas empilhadas)
+    if not mensal.empty:
+        st.markdown(
+            chart_header(
+                "Repasse mensal por criterio",
+                f"Tres criterios somaram {fmt_reais(total_area)} em {ano_sel}",
+            ),
+            unsafe_allow_html=True,
+        )
+
+        cores_criterio = {
+            "Turismo": AZUL_CLARO,
+            "Patrimônio Cultural": VERDE,
+            "Esportes": AMBAR,
+        }
+
+        fig = go.Figure()
+        for criterio in mensal["criterio"].unique():
+            df_c = mensal[mensal["criterio"] == criterio].sort_values("mes")
+            cor = cores_criterio.get(criterio, ROXO)
+            fig.add_trace(
+                go.Scatter(
+                    x=df_c["mes"],
+                    y=df_c["valor_rs"],
+                    name=criterio,
+                    mode="lines+markers",
+                    line=dict(color=cor, width=2.5),
+                    marker=dict(size=6, color=cor),
+                    hovertemplate=(f"{criterio}<br>Mes %{{x}}<br>R$ %{{y:,.2f}}<extra></extra>"),
+                )
+            )
+
+        layout = _layout_base(300)
+        layout["xaxis"]["title"] = dict(text="Mes")
+        layout["yaxis"]["title"] = dict(text="R$")
+        layout["xaxis"]["dtick"] = 1
+        fig.update_layout(**layout)
+        st.plotly_chart(fig, width="stretch", config=_PLOTLY_CFG)
+        st.markdown(
+            chart_footer(
+                "Fundacao Joao Pinheiro — Lei Robin Hood",
+                f"Jan-Dez/{ano_sel}",
+            ),
+            unsafe_allow_html=True,
+        )
+
+    # Tabela de acumulado
+    if not acumulado.empty:
+        st.markdown("<br>", unsafe_allow_html=True)
+        st.markdown(
+            chart_header("Acumulado por criterio"),
+            unsafe_allow_html=True,
+        )
+        exibir = acumulado.copy()
+        exibir.columns = ["Criterio", "Total (R$)", "Indice Medio", "Meses"]
+        exibir["Total (R$)"] = exibir["Total (R$)"].apply(
+            lambda v: f"R$ {v:,.2f}" if pd.notna(v) else ""
+        )
+        exibir["Indice Medio"] = exibir["Indice Medio"].apply(
+            lambda v: f"{v:.6f}" if pd.notna(v) else ""
+        )
+        st.dataframe(exibir, width="stretch", hide_index=True)
+        st.markdown(
+            chart_footer(
+                "Fundacao Joao Pinheiro — Lei Robin Hood",
+                f"Acumulado {ano_sel}",
+            ),
+            unsafe_allow_html=True,
+        )
+
+
 def mostrar(consultas: Consultas, usuario: dict):
     """Renderiza o dashboard completo da secretaria."""
     st.markdown(
@@ -972,6 +1127,7 @@ def mostrar(consultas: Consultas, usuario: dict):
     )
 
     (
+        tab_din,
         tab_orc,
         tab_evt,
         tab_pat,
@@ -982,6 +1138,7 @@ def mostrar(consultas: Consultas, usuario: dict):
         tab_fiscal,
     ) = st.tabs(
         [
+            "Dinheiro (ICMS)",
             "Orcamento",
             "Eventos",
             "Patrimonio",
@@ -993,6 +1150,8 @@ def mostrar(consultas: Consultas, usuario: dict):
         ]
     )
 
+    with tab_din:
+        _secao_dinheiro(consultas)
     with tab_orc:
         _secao_orcamento(consultas)
     with tab_evt:

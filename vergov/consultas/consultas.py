@@ -43,8 +43,7 @@ class Consultas:
     def municipio(self) -> pd.DataFrame:
         """Retorna dados do municipio da secretaria."""
         return self._consultar(
-            f"SELECT cod_ibge, nome, uf, populacao, microrregiao "
-            f"FROM {self.schema}.v_municipio;"
+            f"SELECT cod_ibge, nome, uf, populacao, microrregiao FROM {self.schema}.v_municipio;"
         )
 
     def despesas_por_funcao(
@@ -371,6 +370,93 @@ class Consultas:
             f"ORDER BY exercicio DESC;"
         )
         return df["exercicio"].tolist() if not df.empty else []
+
+    # === REPASSES ICMS (Lei Robin Hood / FJP) ===
+
+    def repasse_icms(
+        self,
+        criterio: str | None = None,
+        ano: int | None = None,
+        mes: int | None = None,
+    ) -> pd.DataFrame:
+        """Repasses mensais de ICMS por criterio (Turismo, Patrimonio Cultural, Esportes).
+
+        Args:
+            criterio: Filtrar por criterio. Se None, retorna todos.
+            ano: Filtrar por ano. Se None, retorna todos.
+            mes: Filtrar por mes. Se None, retorna todos.
+
+        Returns:
+            DataFrame com ano, mes, criterio, indice, valor_rs, fonte.
+        """
+        sql = (
+            f"SELECT repasse_id, cod_ibge, ano, mes, criterio, "
+            f"indice, valor_rs, fonte "
+            f"FROM {self.schema}.v_repasse_icms WHERE 1=1 "
+        )
+        params = []
+
+        if criterio is not None:
+            sql += "AND criterio = %s "
+            params.append(criterio)
+        if ano is not None:
+            sql += "AND ano = %s "
+            params.append(ano)
+        if mes is not None:
+            sql += "AND mes = %s "
+            params.append(mes)
+
+        sql += "ORDER BY ano, mes, criterio;"
+        return self._consultar(sql, tuple(params))
+
+    def repasse_icms_acumulado_ano(self, ano: int) -> pd.DataFrame:
+        """Soma acumulada de repasses por criterio no ano.
+
+        Returns:
+            DataFrame com criterio, total_rs, indice_medio.
+        """
+        return self._consultar(
+            f"SELECT criterio, "
+            f"SUM(valor_rs) AS total_rs, "
+            f"AVG(indice) AS indice_medio, "
+            f"COUNT(*) AS meses "
+            f"FROM {self.schema}.v_repasse_icms "
+            f"WHERE ano = %s "
+            f"GROUP BY criterio "
+            f"ORDER BY total_rs DESC;",
+            (ano,),
+        )
+
+    def repasse_icms_total_ano(self, ano: int) -> float:
+        """Soma total dos criterios de interesse no ano (TUR01)."""
+        df = self._consultar(
+            f"SELECT COALESCE(SUM(valor_rs), 0) AS total "
+            f"FROM {self.schema}.v_repasse_icms "
+            f"WHERE ano = %s;",
+            (ano,),
+        )
+        return float(df["total"].iloc[0]) if not df.empty else 0.0
+
+    def repasse_icms_mensal(self, ano: int) -> pd.DataFrame:
+        """Repasses mensais empilhados (para grafico de linhas por criterio).
+
+        Returns:
+            DataFrame com mes, criterio, valor_rs.
+        """
+        return self._consultar(
+            f"SELECT mes, criterio, valor_rs "
+            f"FROM {self.schema}.v_repasse_icms "
+            f"WHERE ano = %s "
+            f"ORDER BY mes, criterio;",
+            (ano,),
+        )
+
+    def anos_repasse_disponiveis(self) -> list[int]:
+        """Lista anos com dados de repasse ICMS."""
+        df = self._consultar(
+            f"SELECT DISTINCT ano FROM {self.schema}.v_repasse_icms ORDER BY ano DESC;"
+        )
+        return df["ano"].tolist() if not df.empty else []
 
     # === HISTORICO DE ENVIOS ===
 

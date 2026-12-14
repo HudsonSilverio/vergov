@@ -1,0 +1,66 @@
+# Regra de leitura: Lei Robin Hood — Fundacao Joao Pinheiro
+# Fonte: API JSON nao documentada (conferida em 14/12/2026)
+# Dados reais de qualquer municipio de MG
+#
+# API: GET robin-hood-config.fjp.mg.gov.br/api/valores/mes/{mes}/ano/{ano}/municipio/{id}/ordenado
+# Tiradentes: municipio_id=808, ibge6=316880, ibge7=3168804
+# Cuidados: max 1 req/s, cache local, guardar JSON bruto como evidencia
+
+id: fjp_robin_hood_valores_mes
+versao: 1
+tipo_dado: repasse_icms
+
+# Como reconhecer esse arquivo
+assinatura:
+  formato: json
+  estrutura:
+    raiz: valores
+    secoes:
+      - indices
+      - transferencias
+      - dados_basicos
+
+# Mapeamento: campo da API → campo do contrato Pydantic
+mapeamento:
+  transferencias:
+    nome: criterio
+    valor: valor_rs
+    municipio: municipio
+  indices:
+    nome: criterio
+    valor: indice
+  periodo:
+    mes_id: mes
+    ano: ano
+
+# Criterios de interesse para a secretaria de Turismo
+filtro_criterios:
+  - "Turismo"
+  - "Patrimônio Cultural"
+  - "Esportes"
+
+# Conversao de numeros no formato brasileiro
+conversao:
+  tipo: numero_br
+  descricao: "Trocar ponto por nada, virgula por ponto (13.633,27 → 13633.27)"
+
+# Como carregar no banco
+carga:
+  tabela_destino: tratada.repasse_icms
+  modo: upsert
+  chave_unica:
+    - cod_ibge
+    - ano
+    - mes
+    - criterio
+
+# Validacao
+validacao:
+  valor_rs:
+    min: 0
+  indice:
+    min: 0
+    max: 100
+
+conciliacao:
+  descricao: "Soma dos criterios filtrados bate com soma dos mesmos na API"
