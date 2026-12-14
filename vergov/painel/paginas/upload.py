@@ -61,6 +61,16 @@ _TIPOS_DADO = {
         "icone": "👥",
         "colunas": "matricula, cargo, vinculo, lotacao, salario_bruto...",
     },
+    "manual_cat_atendimentos": {
+        "nome": "Atendimento CAT",
+        "icone": "🏢",
+        "colunas": "data, ponto_atendimento, tipo_publico, uf_pais_origem, quantidade",
+    },
+    "manual_boh": {
+        "nome": "Ocupacao Hoteleira (BOH)",
+        "icone": "🏨",
+        "colunas": "pousada, uh_disponiveis, uh_ocupadas_uteis, hospedes, receita...",
+    },
 }
 
 
@@ -591,12 +601,27 @@ def mostrar(consultas, usuario: dict):
             ),
         )
 
-        # Botao
-        if st.button(
-            "Enviar para o pipeline",
-            type="primary",
-            use_container_width=True,
-        ):
+        # Botoes: Enviar e Cancelar lado a lado
+        col_enviar, col_cancelar = st.columns([3, 1])
+        with col_enviar:
+            enviar = st.button(
+                "Enviar para o pipeline",
+                type="primary",
+                use_container_width=True,
+            )
+        with col_cancelar:
+            cancelar = st.button(
+                "Cancelar",
+                use_container_width=True,
+                help="Remove o arquivo selecionado sem enviar.",
+            )
+
+        if cancelar:
+            st.session_state.pop("uploaded_file_uploader", None)
+            st.info("Upload cancelado. O arquivo foi descartado.")
+            st.rerun()
+
+        if enviar:
             with st.spinner("Registrando envio..."):
                 envio_id, situacao = _registrar_envio(
                     nome_arquivo=arquivo.name,
