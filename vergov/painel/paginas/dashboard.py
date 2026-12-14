@@ -1093,7 +1093,7 @@ def _secao_dinheiro(consultas: Consultas):
         layout["yaxis"]["title"] = dict(text="R$")
         layout["xaxis"]["dtick"] = 1
         fig.update_layout(**layout)
-        st.plotly_chart(fig, width="stretch", config=_PLOTLY_CFG)
+        st.plotly_chart(fig, width="stretch", config=_PLOTLY_CFG, key="chart_dinheiro_mensal")
         st.markdown(
             chart_footer(
                 "Fundacao Joao Pinheiro — Lei Robin Hood",
@@ -1210,7 +1210,7 @@ def _secao_visao_geral(consultas: Consultas):
             layout["yaxis"]["title"] = dict(text="R$")
             layout["xaxis"]["dtick"] = 1
             fig.update_layout(**layout)
-            st.plotly_chart(fig, width="stretch", config=_PLOTLY_CFG)
+            st.plotly_chart(fig, width="stretch", config=_PLOTLY_CFG, key="chart_visao_mensal")
             st.markdown(
                 chart_footer("Fundacao Joao Pinheiro — Lei Robin Hood", str(ano_atual)),
                 unsafe_allow_html=True,

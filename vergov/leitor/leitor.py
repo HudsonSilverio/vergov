@@ -89,30 +89,39 @@ def _deve_ignorar(registro: dict, regra: dict) -> bool:
 
 
 def _ler_csv_auto(caminho: Path) -> pd.DataFrame:
-    """Le CSV detectando o separador automaticamente.
+    """Le CSV detectando o separador e encoding automaticamente.
 
-    CSVs brasileiros costumam usar ponto-e-virgula (;) como separador.
-    Usa engine='python' do pandas com sep=None para deteccao automatica.
-    Se falhar, tenta ; e depois , explicitamente.
+    CSVs brasileiros costumam usar ponto-e-virgula (;) como separador
+    e encoding Latin-1 (com acentos como ç, ã, é).
+    Tenta UTF-8 primeiro, depois Latin-1.
     """
-    # Abordagem 1: pandas com deteccao automatica (engine python)
-    try:
-        df = pd.read_csv(caminho, sep=None, engine="python", encoding="utf-8-sig")
-        if len(df.columns) > 1:
-            return df
-    except Exception:
-        pass
+    for enc in ("utf-8-sig", "latin-1"):
+        # Abordagem 1: deteccao automatica de separador
+        try:
+            df = pd.read_csv(caminho, sep=None, engine="python", encoding=enc)
+            if len(df.columns) > 1:
+                return df
+        except Exception:
+            pass
 
-    # Abordagem 2: tenta ponto-e-virgula (padrao brasileiro)
-    try:
-        df = pd.read_csv(caminho, sep=";", encoding="utf-8-sig")
-        if len(df.columns) > 1:
-            return df
-    except Exception:
-        pass
+        # Abordagem 2: ponto-e-virgula (padrao brasileiro)
+        try:
+            df = pd.read_csv(caminho, sep=";", encoding=enc)
+            if len(df.columns) > 1:
+                return df
+        except Exception:
+            pass
 
-    # Abordagem 3: tenta virgula (padrao internacional)
-    return pd.read_csv(caminho, sep=",", encoding="utf-8-sig")
+        # Abordagem 3: virgula (padrao internacional)
+        try:
+            df = pd.read_csv(caminho, sep=",", encoding=enc)
+            if len(df.columns) > 1:
+                return df
+        except Exception:
+            pass
+
+    # Ultimo recurso: latin-1 com virgula (latin-1 nunca falha na decodificacao)
+    return pd.read_csv(caminho, sep=",", encoding="latin-1")
 
 
 def _df_para_lista(df: pd.DataFrame) -> list[dict]:

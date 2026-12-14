@@ -27,10 +27,25 @@ from vergov.contratos.evento import Evento
 from vergov.contratos.orcamento_secretaria import OrcamentoSecretaria
 from vergov.contratos.patrimonio import Patrimonio
 from vergov.contratos.pessoal import Pessoal
+from vergov.contratos.repasse_icms import RepasseICMS
 from vergov.contratos.visitacao import Visitacao
 
 # Mapeamento: regra_id → (contrato Pydantic, tabela destino, campos da tabela)
 CONTRATOS = {
+    "fjp_robin_hood_valores_mes": {
+        "modelo": RepasseICMS,
+        "tabela": "tratada.repasse_icms",
+        "campos": [
+            "envio_id",
+            "cod_ibge",
+            "ano",
+            "mes",
+            "criterio",
+            "indice",
+            "valor_rs",
+            "fonte",
+        ],
+    },
     "siconfi_rreo_anexo_02": {
         "modelo": DespesaFuncao,
         "tabela": "tratada.despesa_funcao",
