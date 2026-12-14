@@ -990,7 +990,11 @@ def _secao_fiscal(consultas: Consultas):
 # ---------------------------------------------------------------------------
 def _secao_dinheiro(consultas: Consultas):
     sec = consultas.secretaria
-    anos = _cached_anos_repasse(sec)
+    try:
+        anos = _cached_anos_repasse(sec)
+    except Exception:
+        # Migracao 010 ainda nao aplicada — view nao existe
+        anos = []
     if not anos:
         _card_vazio(
             "Sem dados de ICMS",
