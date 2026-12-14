@@ -41,14 +41,14 @@ def config_plotly() -> dict:
     return {"displayModeBar": False}
 
 
-def _layout_base(altura: int = 360, showlegend: bool = True) -> dict:
+def _layout_base(altura: int = 260, showlegend: bool = True) -> dict:
     """Retorna kwargs de layout comuns a todos os graficos."""
     return dict(
         height=altura,
-        paper_bgcolor=FUNDO_CARD,
-        plot_bgcolor=FUNDO_CARD,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
         font=dict(family="Inter, sans-serif", color=TEXTO_SUB, size=12),
-        margin=dict(l=16, r=16, t=32, b=16),
+        margin=dict(l=12, r=12, t=24, b=12),
         showlegend=showlegend,
         legend=dict(
             bgcolor="rgba(0,0,0,0)",
@@ -69,8 +69,8 @@ def _layout_base(altura: int = 360, showlegend: bool = True) -> dict:
             separatethousands=True,
         ),
         hoverlabel=dict(
-            bgcolor="#1A212B",
-            bordercolor="#4C9BF5",
+            bgcolor="#141A23",
+            bordercolor="#263040",
             font=dict(color=TEXTO, family="Inter, sans-serif", size=13),
         ),
     )
@@ -304,9 +304,163 @@ def grafico_histograma(
             x=valores,
             nbinsx=nbins,
             marker_color=cor,
-            marker_line_color=FUNDO_CARD,
+            marker_line_color="#0E1218",
             marker_line_width=1,
         )
     )
     fig.update_layout(**_layout_base(altura, showlegend=False))
     return fig
+
+
+# ---------------------------------------------------------------------------
+# Novos graficos (spec layout profissional)
+# ---------------------------------------------------------------------------
+
+# Cores adicionais da spec
+GREY_SERIES = "#5B6676"
+PREV_LINE = "#6B7686"
+OK = "#4ADE80"
+WARN = "#FACC15"
+BAD = "#F87171"
+
+
+def grafico_linha_limite(
+    df: pd.DataFrame,
+    col_x: str,
+    col_y: str,
+    limite: float,
+    nome_limite: str = "Limite",
+    cor: str | None = None,
+    cor_limite: str | None = None,
+    altura: int = 260,
+) -> go.Figure:
+    """Linha temporal com threshold horizontal (ex: minimo legal 15%).
+
+    Chart B da spec: serie em cor ok, limite tracejado em cor bad,
+    faixa abaixo do limite em vermelho a 8% de opacidade.
+    """
+    cor = cor or OK
+    cor_limite = cor_limite or BAD
+
+    fig = go.Figure()
+
+    # Faixa de risco (abaixo do limite)
+    fig.add_hrect(
+        y0=0,
+        y1=limite,
+        fillcolor="rgba(248,113,113,0.08)",
+        line_width=0,
+    )
+
+    # Linha do limite
+    fig.add_hline(
+        y=limite,
+        line=dict(color=cor_limite, width=1.5, dash="dash"),
+        annotation_text=f"{nome_limite} {limite}%",
+        annotation_position="top left",
+        annotation_font=dict(color=cor_limite, size=11),
+    )
+
+    # Serie principal
+    fig.add_trace(
+        go.Scatter(
+            x=df[col_x],
+            y=df[col_y],
+            mode="lines+markers",
+            line=dict(color=cor, width=2.5),
+            marker=dict(size=7, color=cor),
+            fill="tozeroy",
+            fillcolor="rgba(74,222,128,0.08)",
+            hovertemplate="%{x}<br>%{y:.1f}%<extra></extra>",
+        )
+    )
+
+    layout = _layout_base(altura, showlegend=False)
+    layout["yaxis"]["rangemode"] = "tozero"
+    fig.update_layout(**layout)
+    return fig
+
+
+def grafico_barra_media(
+    df: pd.DataFrame,
+    col_x: str,
+    col_y: str,
+    cor: str | None = None,
+    cor_destaque: str | None = None,
+    altura: int = 260,
+) -> go.Figure:
+    """Barras com linha de media — destaca barras anomalas (>25% acima da media).
+
+    Chart C da spec: barras normais em cinza, anomalas em ambar,
+    linha de media tracejada.
+    """
+    cor = cor or GREY_SERIES
+    cor_destaque = cor_destaque or WARN
+
+    valores = df[col_y].tolist()
+    media = sum(valores) / len(valores) if valores else 0
+
+    cores_barra = [cor_destaque if v > media * 1.25 else cor for v in valores]
+
+    fig = go.Figure()
+    fig.add_trace(
+        go.Bar(
+            x=df[col_x],
+            y=df[col_y],
+            marker_color=cores_barra,
+            marker_line_width=0,
+            hovertemplate="%{x}<br>R$ %{y:,.0f}<extra></extra>",
+        )
+    )
+
+    # Linha de media
+    fig.add_hline(
+        y=media,
+        line=dict(color=TEXTO, width=1.5, dash="dash"),
+        annotation_text=f"Media R$ {media:,.0f}",
+        annotation_position="top right",
+        annotation_font=dict(color=TEXTO_SUB, size=11),
+    )
+
+    layout = _layout_base(altura, showlegend=False)
+    layout["yaxis"]["rangemode"] = "tozero"
+    fig.update_layout(**layout)
+    return fig
+
+
+def sparkline_svg(
+    values: list[float],
+    width: int = 60,
+    height: int = 20,
+    cor: str | None = None,
+) -> str:
+    """Retorna SVG inline de um minisgrafico (sparkline) para usar em HTML.
+
+    Sem eixos, sem labels — apenas a linha com ponto no ultimo valor.
+    """
+    cor = cor or AZUL_CLARO
+    if not values or len(values) < 2:
+        return ""
+
+    v_min = min(values)
+    v_max = max(values)
+    v_range = v_max - v_min if v_max != v_min else 1
+    padding = 2
+
+    points = []
+    for i, v in enumerate(values):
+        x = padding + (i / (len(values) - 1)) * (width - 2 * padding)
+        y = height - padding - ((v - v_min) / v_range) * (height - 2 * padding)
+        points.append(f"{x:.1f},{y:.1f}")
+
+    polyline = " ".join(points)
+    last_x, last_y = points[-1].split(",")
+
+    return (
+        f'<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
+        f'xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:middle;">'
+        f'<polyline points="{polyline}" fill="none" stroke="{cor}" stroke-width="1.8" '
+        f'stroke-linecap="round" stroke-linejoin="round"/>'
+        f'<circle cx="{last_x}" cy="{last_y}" r="2.5" fill="{cor}"/>'
+        f"</svg>"
+    )

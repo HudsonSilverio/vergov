@@ -520,6 +520,227 @@ div[data-baseweb="popover"] li:hover {
     background-color: rgba(76, 155, 245, 0.1) !important;
 }
 
+/* === VG-CARD (card generico) === */
+.vg-card {
+    background: linear-gradient(135deg, #0E1218 0%, #111820 100%);
+    border: 1px solid #1A212B;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.vg-card:hover {
+    border-color: #4C9BF5;
+    box-shadow: 0 0 16px rgba(76, 155, 245, 0.08);
+}
+
+/* === VG-MUTED (texto fonte/rodape) === */
+.vg-muted {
+    color: #9AA4B2 !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 11.5px !important;
+    line-height: 1.4;
+}
+
+/* === VG-KPI (card de indicador) === */
+.vg-kpi-label {
+    color: #9AA4B2 !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 11px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+}
+.vg-kpi-value {
+    color: #F2F5F9 !important;
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 26px !important;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.vg-kpi-sub {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 12px !important;
+    margin-top: 6px;
+    line-height: 1.3;
+}
+.vg-kpi-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+/* === VG-PILL (pilula de status) === */
+.vg-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.vg-pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+.vg-pill--ok { background: rgba(74, 222, 128, 0.10); color: #4ADE80; }
+.vg-pill--ok .vg-pill-dot { background: #4ADE80; }
+.vg-pill--warn { background: rgba(250, 204, 21, 0.10); color: #FACC15; }
+.vg-pill--warn .vg-pill-dot { background: #FACC15; }
+.vg-pill--bad { background: rgba(248, 113, 113, 0.10); color: #F87171; }
+.vg-pill--bad .vg-pill-dot { background: #F87171; }
+.vg-pill--info { background: rgba(76, 155, 245, 0.10); color: #4C9BF5; }
+.vg-pill--info .vg-pill-dot { background: #4C9BF5; }
+.vg-pill--iso { background: rgba(251, 191, 36, 0.10); color: #FBBF24; }
+.vg-pill--iso .vg-pill-dot { background: #FBBF24; }
+
+/* === VG-CHART (titulo e rodape de grafico) === */
+.vg-chart-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #F2F5F9;
+    margin-bottom: 2px;
+}
+.vg-chart-conclusion {
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    color: #9AA4B2;
+    margin-bottom: 8px;
+}
+.vg-chart-footer {
+    font-family: 'Inter', sans-serif;
+    font-size: 11.5px;
+    color: #9AA4B2;
+    margin-top: 4px;
+    padding-top: 4px;
+}
+
+/* === VG-ALERT (card de alerta 5 partes) === */
+.vg-alert-card {
+    background: linear-gradient(135deg, #0E1218 0%, #111820 100%);
+    border: 1px solid #1A212B;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    border-left: 4px solid #4C9BF5;
+}
+.vg-alert-card--critico {
+    border-left-color: #F87171;
+    background: linear-gradient(135deg, rgba(248,113,113,0.06) 0%, #111820 100%);
+}
+.vg-alert-card--alto {
+    border-left-color: #FACC15;
+    background: linear-gradient(135deg, rgba(250,204,21,0.06) 0%, #111820 100%);
+}
+.vg-alert-card--medio {
+    border-left-color: #4C9BF5;
+    background: linear-gradient(135deg, rgba(76,155,245,0.06) 0%, #111820 100%);
+}
+.vg-alert-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #F2F5F9;
+    margin-bottom: 6px;
+}
+.vg-alert-detail {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #C3CBD6;
+    margin-bottom: 8px;
+}
+.vg-alert-meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.vg-alert-meta-item {
+    font-family: 'Inter', sans-serif;
+    font-size: 11.5px;
+    color: #9AA4B2;
+}
+.vg-alert-meta-item strong {
+    color: #C3CBD6;
+}
+
+/* === VG-HEADER BAR === */
+.vg-header-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0 16px 0;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #1A212B;
+}
+.vg-header-municipio {
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 600;
+    color: #F2F5F9 !important;
+}
+.vg-header-sep {
+    color: #1A212B;
+    font-size: 18px;
+}
+.vg-header-secretaria {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px !important;
+    color: #9AA4B2 !important;
+}
+
+/* === VG-SIDEBAR USER === */
+.vg-sidebar-user {
+    text-align: center;
+    padding: 12px 0 8px 0;
+}
+.vg-sidebar-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0B74E5 0%, #4C9BF5 100%);
+    color: #FFFFFF;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+.vg-sidebar-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #F2F5F9;
+    margin-bottom: 2px;
+}
+.vg-sidebar-role {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: #9AA4B2;
+    margin-bottom: 2px;
+}
+.vg-sidebar-muni {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: #9AA4B2;
+    opacity: 0.7;
+}
+
+/* === BLOCK CONTAINER MAX WIDTH === */
+.block-container {
+    max-width: 1360px;
+}
+
 /* === MOBILE RESPONSIVE === */
 @media (max-width: 768px) {
     /* Layout geral */
@@ -607,6 +828,16 @@ div[data-baseweb="popover"] li:hover {
     section[data-testid="stFileUploader"] {
         padding: 12px !important;
     }
+
+    /* VG components mobile */
+    .vg-kpi-value { font-size: 20px !important; }
+    .vg-kpi-label { font-size: 10px !important; }
+    .vg-card { padding: 14px !important; }
+    .vg-chart-title { font-size: 13px !important; }
+    .vg-header-bar { flex-wrap: wrap; gap: 6px; }
+    .vg-header-municipio { font-size: 14px !important; }
+    .vg-alert-card { padding: 12px 14px !important; }
+    .vg-alert-meta { gap: 8px; }
 }
 
 /* Telas muito pequenas (celular em retrato) */

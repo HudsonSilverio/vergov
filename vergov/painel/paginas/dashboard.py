@@ -11,6 +11,14 @@ import pandas as pd
 import streamlit as st
 
 from vergov.consultas.consultas import Consultas
+from vergov.painel.componentes import (
+    chart_footer,
+    chart_header,
+    fmt_numero,
+    fmt_reais,
+    kpi_card,
+    status_pill,
+)
 from vergov.painel.graficos import (
     AMBAR,
     AZUL,
@@ -97,29 +105,24 @@ def _cached_pessoal_rcl(
     return Consultas(secretaria).indicador_pessoal_rcl(exercicio=exercicio)
 
 
-def _fmt_reais(valor: float) -> str:
-    """Formata valor em reais brasileiro."""
-    if abs(valor) >= 1_000_000:
-        return f"R$ {valor/1_000_000:,.1f}M".replace(",", "X").replace(".", ",").replace("X", ".")
-    if abs(valor) >= 1_000:
-        return f"R$ {valor/1_000:,.1f}mil".replace(",", "X").replace(".", ",").replace("X", ".")
-    return f"R$ {valor:,.0f}".replace(",", ".")
-
-
-def _fmt_numero(valor: float) -> str:
-    """Formata numero com separador de milhar."""
-    return f"{valor:,.0f}".replace(",", ".")
-
-
 def _card_vazio(titulo: str, instrucao: str) -> None:
     """Card padrao quando nao ha dados carregados."""
     st.markdown(
-        f'<div class="iso-card">'
-        f'<div class="iso-nome">{titulo}</div>'
-        f'<div class="iso-meta">{instrucao}</div>'
+        f'<div class="vg-card">'
+        f'<div class="vg-kpi-label">{titulo}</div>'
+        f'<div class="vg-muted">{instrucao}</div>'
         f"</div>",
         unsafe_allow_html=True,
     )
+
+
+def _kpi(col, label: str, value: str, pill: str = "", sub: str = "", sub_color: str = ""):
+    """Renderiza um kpi_card dentro de uma coluna st."""
+    with col:
+        st.markdown(
+            kpi_card(label=label, value=value, pill_html=pill, sub=sub, sub_color=sub_color),
+            unsafe_allow_html=True,
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -144,26 +147,37 @@ def _secao_orcamento(consultas: Consultas):
     pct = empenhado / dotacao * 100 if dotacao > 0 else 0
 
     # KPIs
+    pill_exec = status_pill(
+        "ok" if pct >= 70 else "warn" if pct >= 40 else "bad",
+        "No ritmo" if pct >= 70 else "Atencao" if pct >= 40 else "Baixa",
+    )
     col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Dotacao Atualizada", _fmt_reais(dotacao))
-    col2.metric("Empenhado", _fmt_reais(empenhado))
-    col3.metric("Pago", _fmt_reais(pago))
-    col4.metric("Execucao", f"{pct:.1f}%")
+    _kpi(col1, "Dotacao Atualizada", fmt_reais(dotacao))
+    _kpi(col2, "Empenhado", fmt_reais(empenhado))
+    _kpi(col3, "Pago", fmt_reais(pago))
+    _kpi(col4, "Execucao", f"{pct:.1f}%", pill=pill_exec)
 
     st.markdown("<br>", unsafe_allow_html=True)
 
     # Graficos: barra horizontal + gauge
     col_g1, col_g2 = st.columns([2, 1])
     with col_g1:
-        st.markdown(
-            '<div class="section-header">Orcamento por subfuncao</div>',
-            unsafe_allow_html=True,
-        )
         agrup = (
             orc.groupby("subfuncao")[["dotacao_atualizada", "empenhado", "pago"]]
             .sum()
             .reset_index()
             .sort_values("dotacao_atualizada", ascending=True)
+        )
+        # Titulo-conclusao
+        if not agrup.empty:
+            top_sub = agrup.iloc[-1]
+            pct_top = top_sub["dotacao_atualizada"] / dotacao * 100 if dotacao > 0 else 0
+            conclusao = f"{top_sub['subfuncao']} concentra {pct_top:.0f}% da dotacao"
+        else:
+            conclusao = ""
+        st.markdown(
+            chart_header("Orcamento por subfuncao", conclusao),
+            unsafe_allow_html=True,
         )
         fig = grafico_barra_h(
             agrup,
@@ -174,10 +188,14 @@ def _secao_orcamento(consultas: Consultas):
             altura=max(280, len(agrup) * 50),
         )
         st.plotly_chart(fig, use_container_width=True, config=_PLOTLY_CFG)
+        st.markdown(
+            chart_footer("Upload secretaria", f"Exercicio {exercicio}"),
+            unsafe_allow_html=True,
+        )
 
     with col_g2:
         st.markdown(
-            '<div class="section-header">Execucao Orcamentaria</div>',
+            chart_header("Execucao Orcamentaria"),
             unsafe_allow_html=True,
         )
         fig_gauge = grafico_gauge(pct, titulo="% Executado", altura=260)
@@ -229,14 +247,18 @@ def _secao_eventos(consultas: Consultas):
     realizados = filtrado[filtrado["status"] == "realizado"]
 
     # KPIs
+    n_realizados = len(realizados)
+    publico = realizados["publico_real"].sum() if not realizados.empty else 0
     col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Total de Eventos", len(filtrado))
-    col2.metric(
+    _kpi(col1, "Total de Eventos", fmt_numero(len(filtrado)))
+    _kpi(
+        col2,
         "Publico Total",
-        _fmt_numero(realizados["publico_real"].sum()) if not realizados.empty else "0",
+        fmt_numero(publico),
+        sub=f"{n_realizados} eventos realizados" if n_realizados else "",
     )
-    col3.metric("Orcamento Total", _fmt_reais(filtrado["orcamento_previsto"].sum()))
-    col4.metric("Patrocinio", _fmt_reais(filtrado["patrocinio_captado"].sum()))
+    _kpi(col3, "Orcamento Total", fmt_reais(filtrado["orcamento_previsto"].sum()))
+    _kpi(col4, "Patrocinio", fmt_reais(filtrado["patrocinio_captado"].sum()))
 
     st.markdown("<br>", unsafe_allow_html=True)
 
@@ -244,11 +266,14 @@ def _secao_eventos(consultas: Consultas):
     col_g1, col_g2 = st.columns(2)
     with col_g1:
         if not realizados.empty:
+            chart_df = realizados[["nome", "orcamento_previsto", "despesa_realizada"]].copy()
             st.markdown(
-                '<div class="section-header">Previsto vs Realizado (R$)</div>',
+                chart_header(
+                    "Previsto vs Realizado (R$)",
+                    f"{n_realizados} eventos com dados de execucao",
+                ),
                 unsafe_allow_html=True,
             )
-            chart_df = realizados[["nome", "orcamento_previsto", "despesa_realizada"]].copy()
             fig = grafico_barra_h(
                 chart_df,
                 "nome",
@@ -258,13 +283,14 @@ def _secao_eventos(consultas: Consultas):
                 altura=max(280, len(chart_df) * 45),
             )
             st.plotly_chart(fig, use_container_width=True, config=_PLOTLY_CFG)
+            st.markdown(chart_footer("Upload secretaria"), unsafe_allow_html=True)
 
     with col_g2:
+        por_status = evt.groupby("status").size().reset_index(name="qtd")
         st.markdown(
-            '<div class="section-header">Eventos por Status</div>',
+            chart_header("Eventos por Status"),
             unsafe_allow_html=True,
         )
-        por_status = evt.groupby("status").size().reset_index(name="qtd")
         cores_status = {
             "realizado": VERDE,
             "planejado": AZUL_CLARO,
@@ -287,13 +313,17 @@ def _secao_eventos(consultas: Consultas):
         ]
         if not scatter_df.empty and len(scatter_df) > 1:
             st.markdown(
-                '<div class="section-header">Publico: Estimado vs Real</div>',
+                chart_header(
+                    "Publico: Estimado vs Real",
+                    "Pontos acima da diagonal = publico superou expectativa",
+                ),
                 unsafe_allow_html=True,
             )
             fig_sc = grafico_scatter(
                 scatter_df, "publico_estimado", "publico_real", "nome", altura=320
             )
             st.plotly_chart(fig_sc, use_container_width=True, config=_PLOTLY_CFG)
+            st.markdown(chart_footer("Upload secretaria"), unsafe_allow_html=True)
 
     # Tabela
     colunas = ["nome", "tipo", "data_inicio", "status", "orcamento_previsto", "publico_real"]
@@ -325,26 +355,38 @@ def _secao_patrimonio(consultas: Consultas):
     # KPIs
     custo = pat["custo_estimado_restauro"].sum()
     precarios = len(pat[pat["estado_conservacao"].isin(["precario", "ruinas"])])
+    total = len(pat)
+    pill_prec = status_pill("bad", f"{precarios} em risco") if precarios > 0 else ""
 
     col1, col2, col3, col4, col5 = st.columns(5)
-    col1.metric("Total de Bens", len(pat))
-    col2.metric("Bom", len(pat[pat["estado_conservacao"] == "bom"]))
-    col3.metric("Regular", len(pat[pat["estado_conservacao"] == "regular"]))
-    col4.metric("Precario/Ruinas", precarios)
-    col5.metric("Custo Restauro", _fmt_reais(custo) if custo > 0 else "—")
+    _kpi(col1, "Total de Bens", fmt_numero(total))
+    _kpi(
+        col2,
+        "Bom",
+        fmt_numero(len(pat[pat["estado_conservacao"] == "bom"])),
+        pill=status_pill("ok", "Conservado"),
+    )
+    _kpi(
+        col3,
+        "Regular",
+        fmt_numero(len(pat[pat["estado_conservacao"] == "regular"])),
+        pill=status_pill("warn", "Atencao"),
+    )
+    _kpi(col4, "Precario / Ruinas", fmt_numero(precarios), pill=pill_prec)
+    _kpi(col5, "Custo Restauro", fmt_reais(custo) if custo > 0 else "—")
 
     st.markdown("<br>", unsafe_allow_html=True)
 
     # Graficos: donut por estado + barra top custos
     col_g1, col_g2 = st.columns(2)
     with col_g1:
-        st.markdown(
-            '<div class="section-header">Bens por Estado de Conservacao</div>',
-            unsafe_allow_html=True,
-        )
         por_estado = pat.groupby("estado_conservacao").size().reset_index(name="qtd")
         cores_estado = {"bom": VERDE, "regular": AMBAR, "precario": "#F97316", "ruinas": VERMELHO}
         cores_lista = [cores_estado.get(e, AZUL) for e in por_estado["estado_conservacao"]]
+        st.markdown(
+            chart_header("Bens por Estado de Conservacao"),
+            unsafe_allow_html=True,
+        )
         fig_donut = grafico_donut(
             por_estado["estado_conservacao"].tolist(),
             por_estado["qtd"].tolist(),
@@ -354,14 +396,17 @@ def _secao_patrimonio(consultas: Consultas):
         st.plotly_chart(fig_donut, use_container_width=True, config=_PLOTLY_CFG)
 
     with col_g2:
-        st.markdown(
-            '<div class="section-header">Maiores Custos de Restauro</div>',
-            unsafe_allow_html=True,
-        )
         top_custo = pat[pat["custo_estimado_restauro"] > 0].nlargest(8, "custo_estimado_restauro")[
             ["nome", "custo_estimado_restauro"]
         ]
         if not top_custo.empty:
+            st.markdown(
+                chart_header(
+                    "Maiores Custos de Restauro",
+                    f"Top {len(top_custo)} bens com maior investimento necessario",
+                ),
+                unsafe_allow_html=True,
+            )
             fig_custo = grafico_barra_h(
                 top_custo,
                 "nome",
@@ -371,6 +416,7 @@ def _secao_patrimonio(consultas: Consultas):
                 altura=320,
             )
             st.plotly_chart(fig_custo, use_container_width=True, config=_PLOTLY_CFG)
+            st.markdown(chart_footer("Upload secretaria"), unsafe_allow_html=True)
         else:
             st.info("Nenhum bem com custo de restauro informado.")
 
@@ -424,23 +470,22 @@ def _secao_visitacao(consultas: Consultas):
         filtrado = filtrado[filtrado["tipo"] == tipo_sel]
 
     pontos_manut = filtrado[filtrado["necessita_manutencao"] == True]["nome"].nunique()  # noqa: E712
+    total_visitantes = filtrado["visitantes"].sum()
+    n_pontos = filtrado["nome"].nunique()
 
     # KPIs
+    pill_manut = status_pill("warn", f"{pontos_manut} pontos") if pontos_manut > 0 else ""
     col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Total de Visitantes", _fmt_numero(filtrado["visitantes"].sum()))
-    col2.metric("Receita Ingressos", _fmt_reais(filtrado["receita_ingresso"].sum()))
-    col3.metric("Pontos Turisticos", filtrado["nome"].nunique())
-    col4.metric("Precisam Manutencao", pontos_manut)
+    _kpi(col1, "Total de Visitantes", fmt_numero(total_visitantes))
+    _kpi(col2, "Receita Ingressos", fmt_reais(filtrado["receita_ingresso"].sum()))
+    _kpi(col3, "Pontos Turisticos", fmt_numero(n_pontos))
+    _kpi(col4, "Precisam Manutencao", fmt_numero(pontos_manut), pill=pill_manut)
 
     st.markdown("<br>", unsafe_allow_html=True)
 
     # Graficos: linha temporal + top pontos
     col_g1, col_g2 = st.columns(2)
     with col_g1:
-        st.markdown(
-            '<div class="section-header">Visitantes por mes</div>',
-            unsafe_allow_html=True,
-        )
         mensal = (
             filtrado.assign(
                 periodo=filtrado["ano"].astype(str) + "-" + filtrado["mes"].astype(str).str.zfill(2)
@@ -449,19 +494,27 @@ def _secao_visitacao(consultas: Consultas):
             .sum()
             .sort_values("periodo")
         )
-        fig_linha = grafico_linha(mensal, "periodo", "visitantes", area=True, altura=320)
-        st.plotly_chart(fig_linha, use_container_width=True, config=_PLOTLY_CFG)
-
-    with col_g2:
         st.markdown(
-            '<div class="section-header">Top pontos por visitacao</div>',
+            chart_header("Visitantes por mes"),
             unsafe_allow_html=True,
         )
+        fig_linha = grafico_linha(mensal, "periodo", "visitantes", area=True, altura=320)
+        st.plotly_chart(fig_linha, use_container_width=True, config=_PLOTLY_CFG)
+        st.markdown(chart_footer("Upload secretaria"), unsafe_allow_html=True)
+
+    with col_g2:
         por_ponto = (
             filtrado.groupby("nome", as_index=False)["visitantes"]
             .sum()
             .sort_values("visitantes", ascending=True)
             .tail(10)
+        )
+        st.markdown(
+            chart_header(
+                "Top pontos por visitacao",
+                f"{n_pontos} pontos registrados",
+            ),
+            unsafe_allow_html=True,
         )
         fig_top = grafico_barra_h(
             por_ponto, "nome", ["visitantes"], ["Visitantes"], cores=[AZUL_CLARO], altura=320
@@ -527,22 +580,23 @@ def _secao_contratos(consultas: Consultas):
     ]
 
     # KPIs
+    pill_venc = status_pill("warn", f"{len(vencendo)} em 90 dias") if len(vencendo) > 0 else ""
     col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Contratos", len(filtrado))
-    col2.metric("Valor Total", _fmt_reais(filtrado["valor"].sum()))
-    col3.metric("Vigentes", len(vigentes))
-    col4.metric("Vencendo em 90d", len(vencendo))
+    _kpi(col1, "Contratos", fmt_numero(len(filtrado)))
+    _kpi(col2, "Valor Total", fmt_reais(filtrado["valor"].sum()))
+    _kpi(col3, "Vigentes", fmt_numero(len(vigentes)), pill=status_pill("ok", "Ativos"))
+    _kpi(col4, "Vencendo em 90d", fmt_numero(len(vencendo)), pill=pill_venc)
 
     st.markdown("<br>", unsafe_allow_html=True)
 
     # Graficos: donut por tipo + barra fornecedores
     col_g1, col_g2 = st.columns(2)
     with col_g1:
+        por_tipo_df = filtrado.groupby("tipo", as_index=False)["valor"].sum()
         st.markdown(
-            '<div class="section-header">Valor por tipo de contrato</div>',
+            chart_header("Valor por tipo de contrato"),
             unsafe_allow_html=True,
         )
-        por_tipo_df = filtrado.groupby("tipo", as_index=False)["valor"].sum()
         fig_donut = grafico_donut(
             por_tipo_df["tipo"].tolist(),
             por_tipo_df["valor"].tolist(),
@@ -551,20 +605,21 @@ def _secao_contratos(consultas: Consultas):
         st.plotly_chart(fig_donut, use_container_width=True, config=_PLOTLY_CFG)
 
     with col_g2:
-        st.markdown(
-            '<div class="section-header">Maiores fornecedores</div>',
-            unsafe_allow_html=True,
-        )
         por_forn = (
             filtrado.groupby("fornecedor", as_index=False)["valor"]
             .sum()
             .sort_values("valor", ascending=True)
             .tail(8)
         )
+        st.markdown(
+            chart_header("Maiores fornecedores"),
+            unsafe_allow_html=True,
+        )
         fig_forn = grafico_barra_h(
             por_forn, "fornecedor", ["valor"], ["Valor (R$)"], cores=[AZUL], altura=300
         )
         st.plotly_chart(fig_forn, use_container_width=True, config=_PLOTLY_CFG)
+        st.markdown(chart_footer("Upload secretaria"), unsafe_allow_html=True)
 
     with st.expander("Ver tabela detalhada"):
         st.dataframe(
@@ -619,23 +674,33 @@ def _secao_editais(consultas: Consultas):
     if status_sel != "Todos":
         filtrado = filtrado[filtrado["status"] == status_sel]
 
+    total_inscritos = int(filtrado["inscritos"].sum())
+    total_aprovados = int(filtrado["aprovados"].sum())
+    taxa = total_aprovados / total_inscritos * 100 if total_inscritos > 0 else 0
+
     # KPIs
     col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Editais", len(filtrado))
-    col2.metric("Valor Total", _fmt_reais(filtrado["valor_total"].sum()))
-    col3.metric("Inscritos", _fmt_numero(filtrado["inscritos"].sum()))
-    col4.metric("Aprovados", _fmt_numero(filtrado["aprovados"].sum()))
+    _kpi(col1, "Editais", fmt_numero(len(filtrado)))
+    _kpi(col2, "Valor Total", fmt_reais(filtrado["valor_total"].sum()))
+    _kpi(col3, "Inscritos", fmt_numero(total_inscritos))
+    _kpi(
+        col4,
+        "Aprovados",
+        fmt_numero(total_aprovados),
+        sub=f"Taxa de aprovacao: {taxa:.0f}%",
+        sub_color="#4ADE80" if taxa > 50 else "#FACC15",
+    )
 
     st.markdown("<br>", unsafe_allow_html=True)
 
     # Graficos: barra por lei + funil
     col_g1, col_g2 = st.columns(2)
     with col_g1:
+        por_lei = filtrado.groupby("lei_base", as_index=False)["valor_total"].sum()
         st.markdown(
-            '<div class="section-header">Recursos por lei base</div>',
+            chart_header("Recursos por lei base"),
             unsafe_allow_html=True,
         )
-        por_lei = filtrado.groupby("lei_base", as_index=False)["valor_total"].sum()
         fig_lei = grafico_barra_v(
             por_lei["lei_base"].tolist(),
             por_lei["valor_total"].tolist(),
@@ -643,15 +708,14 @@ def _secao_editais(consultas: Consultas):
             altura=300,
         )
         st.plotly_chart(fig_lei, use_container_width=True, config=_PLOTLY_CFG)
+        st.markdown(chart_footer("Upload secretaria"), unsafe_allow_html=True)
 
     with col_g2:
+        total_vagas = int(filtrado["vagas"].sum())
         st.markdown(
-            '<div class="section-header">Funil de selecao</div>',
+            chart_header("Funil de selecao"),
             unsafe_allow_html=True,
         )
-        total_vagas = int(filtrado["vagas"].sum())
-        total_inscritos = int(filtrado["inscritos"].sum())
-        total_aprovados = int(filtrado["aprovados"].sum())
         fig_funil = grafico_funil(
             ["Vagas", "Inscritos", "Aprovados"],
             [total_vagas, total_inscritos, total_aprovados],
@@ -716,24 +780,25 @@ def _secao_pessoal(consultas: Consultas):
     ativos = filtrado[filtrado["ativo"] == True]  # noqa: E712
 
     # KPIs
-    col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Servidores Ativos", len(ativos))
-    col2.metric("Folha Mensal (Ativos)", _fmt_reais(ativos["salario_bruto"].sum()))
-    col3.metric("Efetivos (Ativos)", len(ativos[ativos["vinculo"] == "efetivo"]))
+    n_efetivos = len(ativos[ativos["vinculo"] == "efetivo"])
     media_anos = ativos["anos_servico"].dropna().mean() if not ativos.empty else 0
-    col4.metric("Media Anos Servico", f"{media_anos:.1f}" if media_anos else "0")
+    col1, col2, col3, col4 = st.columns(4)
+    _kpi(col1, "Servidores Ativos", fmt_numero(len(ativos)))
+    _kpi(col2, "Folha Mensal", fmt_reais(ativos["salario_bruto"].sum()))
+    _kpi(col3, "Efetivos", fmt_numero(n_efetivos))
+    _kpi(col4, "Media Anos Servico", f"{media_anos:.1f}" if media_anos else "0")
 
     st.markdown("<br>", unsafe_allow_html=True)
 
     # Graficos: donut vinculo + barra lotacao
     col_g1, col_g2 = st.columns(2)
     with col_g1:
-        st.markdown(
-            '<div class="section-header">Servidores ativos por vinculo</div>',
-            unsafe_allow_html=True,
-        )
         if not ativos.empty:
             por_vinc = ativos.groupby("vinculo").size().reset_index(name="qtd")
+            st.markdown(
+                chart_header("Servidores ativos por vinculo"),
+                unsafe_allow_html=True,
+            )
             fig_vinc = grafico_donut(
                 por_vinc["vinculo"].tolist(),
                 por_vinc["qtd"].tolist(),
@@ -742,25 +807,26 @@ def _secao_pessoal(consultas: Consultas):
             st.plotly_chart(fig_vinc, use_container_width=True, config=_PLOTLY_CFG)
 
     with col_g2:
-        st.markdown(
-            '<div class="section-header">Folha ativa por lotacao</div>',
-            unsafe_allow_html=True,
-        )
         if not ativos.empty:
             por_lot = (
                 ativos.groupby("lotacao", as_index=False)["salario_bruto"]
                 .sum()
                 .sort_values("salario_bruto", ascending=True)
             )
+            st.markdown(
+                chart_header("Folha ativa por lotacao"),
+                unsafe_allow_html=True,
+            )
             fig_lot = grafico_barra_h(
                 por_lot, "lotacao", ["salario_bruto"], ["Folha (R$)"], cores=[AZUL], altura=300
             )
             st.plotly_chart(fig_lot, use_container_width=True, config=_PLOTLY_CFG)
+            st.markdown(chart_footer("Upload secretaria"), unsafe_allow_html=True)
 
     # Histograma salarios
     if not ativos.empty:
         st.markdown(
-            '<div class="section-header">Distribuicao de Salarios (Ativos)</div>',
+            chart_header("Distribuicao de Salarios (Ativos)"),
             unsafe_allow_html=True,
         )
         fig_hist = grafico_histograma(ativos["salario_bruto"].dropna().tolist(), altura=260)
@@ -818,15 +884,15 @@ def _secao_fiscal(consultas: Consultas):
     if not despesas.empty:
         col1, col2 = st.columns(2)
         with col1:
-            st.markdown(
-                '<div class="section-header">Despesa por Funcao</div>',
-                unsafe_allow_html=True,
-            )
             resumo = (
                 despesas[["funcao_subfuncao", "dotacao_atualizada", "empenhado"]]
                 .copy()
                 .sort_values("dotacao_atualizada", ascending=True)
                 .tail(10)
+            )
+            st.markdown(
+                chart_header("Despesa por Funcao", f"Top 10 funcoes — Exercicio {exercicio}"),
+                unsafe_allow_html=True,
             )
             fig_desp = grafico_barra_h(
                 resumo,
@@ -837,37 +903,37 @@ def _secao_fiscal(consultas: Consultas):
                 altura=360,
             )
             st.plotly_chart(fig_desp, use_container_width=True, config=_PLOTLY_CFG)
+            st.markdown(chart_footer("SICONFI", f"Exercicio {exercicio}"), unsafe_allow_html=True)
 
         with col2:
             pessoal_rcl = _cached_pessoal_rcl(sec, exercicio=exercicio)
             if not pessoal_rcl.empty:
                 st.markdown(
-                    '<div class="section-header">Pessoal sobre RCL</div>',
+                    chart_header("Pessoal sobre RCL"),
                     unsafe_allow_html=True,
                 )
-                # Cards com info
+                # Cards com info usando novos componentes
                 for _, row in pessoal_rcl.iterrows():
                     pct = row["percentual_rcl"]
                     limite = row["limite_maximo"]
                     situacao = row["situacao"]
                     if situacao in ("DENTRO_LIMITE", "normal"):
-                        badge = '<span class="badge badge-verde">Dentro do limite</span>'
+                        pill = status_pill("ok", "Dentro do limite")
                     elif situacao in ("ALERTA", "atencao"):
-                        badge = '<span class="badge badge-ambar">Alerta</span>'
+                        pill = status_pill("warn", "Alerta")
                     elif situacao == "PRUDENCIAL":
-                        badge = '<span class="badge badge-ambar">Prudencial</span>'
+                        pill = status_pill("warn", "Prudencial")
                     else:
-                        badge = '<span class="badge badge-vermelho">Acima do limite</span>'
+                        pill = status_pill("bad", "Acima do limite")
 
                     st.markdown(
-                        f'<div class="iso-card">'
-                        f'<div class="iso-nome">{row["indicador"]} '
-                        f'(Q{row["quadrimestre"]})</div>'
-                        f'<div style="font-size: 24px; font-weight: 700; '
-                        f'color: #F2F5F9; font-family: Space Grotesk, sans-serif;">'
-                        f"{pct:.1f}%</div>"
-                        f'<div class="iso-meta">Limite: {limite:.1f}% {badge}</div>'
-                        f"</div>",
+                        kpi_card(
+                            label=f'{row["indicador"]} (Q{row["quadrimestre"]})',
+                            value=f"{pct:.1f}%",
+                            pill_html=pill,
+                            sub=f"Limite: {limite:.1f}%",
+                            sub_color="#9AA4B2",
+                        ),
                         unsafe_allow_html=True,
                     )
 
@@ -884,6 +950,11 @@ def _secao_fiscal(consultas: Consultas):
                                 altura=200,
                             )
                             st.plotly_chart(fig_g, use_container_width=True, config=_PLOTLY_CFG)
+
+                st.markdown(
+                    chart_footer("SICONFI", f"Exercicio {exercicio}"),
+                    unsafe_allow_html=True,
+                )
     else:
         st.info("Sem dados de despesa para este exercicio.")
 

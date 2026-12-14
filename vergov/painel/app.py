@@ -35,6 +35,7 @@ def _recarregar_modulos() -> None:
         "vergov.consultas.consultas",
         "vergov.acesso.autenticacao",
         "vergov.painel.estilo",
+        "vergov.painel.componentes",
         "vergov.painel.graficos",
         "vergov.painel.paginas.alertas",
         "vergov.painel.paginas.certificacao_iso",
@@ -165,16 +166,16 @@ def _painel_secretaria():
     with st.sidebar:
         logo_sidebar()
 
-        # Info do usuario
+        # Info do usuario — avatar + nome + cargo + municipio
+        inicial = usuario["nome"][0].upper() if usuario["nome"] else "U"
+        secretaria_label = usuario["secretaria"].replace("_", " ").title()
         st.markdown(
-            f'<div style="text-align: center; padding: 4px 0 0 0;">'
-            f'<span style="color: #F2F5F9; font-weight: 600; font-size: 14px;">'
-            f'{usuario["nome"]}</span><br>'
-            f'<span style="color: #9AA4B2; font-size: 12px;">'
-            f'{usuario["secretaria"].replace("_", " ").title()}</span><br>'
-            f'<span style="color: #9AA4B2; font-size: 12px;">'
-            f'{nome_municipio}</span>'
-            f'</div>',
+            f'<div class="vg-sidebar-user">'
+            f'<div class="vg-sidebar-avatar">{inicial}</div>'
+            f'<div class="vg-sidebar-name">{usuario["nome"]}</div>'
+            f'<div class="vg-sidebar-role">{secretaria_label}</div>'
+            f'<div class="vg-sidebar-muni">{nome_municipio}</div>'
+            f"</div>",
             unsafe_allow_html=True,
         )
 
@@ -206,6 +207,16 @@ def _painel_secretaria():
             "</span></div>",
             unsafe_allow_html=True,
         )
+
+    # === HEADER BAR ===
+    st.markdown(
+        f'<div class="vg-header-bar">'
+        f'<span class="vg-header-municipio">{nome_municipio}</span>'
+        f'<span class="vg-header-sep">·</span>'
+        f'<span class="vg-header-secretaria">{secretaria_label}</span>'
+        f"</div>",
+        unsafe_allow_html=True,
+    )
 
     # === CONTEUDO ===
     if pagina == "Dashboard":
