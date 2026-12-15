@@ -33,6 +33,18 @@ models:
       +materialized: table
       +schema: pronta
 
+seeds:
+  vergov:
+    municipios_mg:
+      +column_types:
+        cod_ibge: text
+    cnae_turismo:
+      +column_types:
+        classe_cnae: text
+    municipios_apelidos:
+      +column_types:
+        cod_ibge: text
+
 # Variaveis de negocio (limites legais e thresholds)
 # Padrao: lvgalvao/data-engineering-roadmap (variaveis no dbt_project.yml)
 # Nunca hardcode esses valores nos SQLs — use {{ var('nome') }}
@@ -48,3 +60,29 @@ vars:
 
   # Thresholds de alerta
   dotacao_minima_alerta: 1000000  # so alerta funcoes com dotacao > R$ 1M
+
+  # Alertas da secretaria (dias ate o vencimento do contrato)
+  contrato_dias_critico: 30
+  contrato_dias_alto: 60
+  contrato_dias_aviso: 90
+
+  # ICMS (Lei Robin Hood): criterios que formam a area de turismo (TUR01)
+  criterios_area_turismo: ["Turismo", "Patrimônio Cultural", "Esportes"]
+
+  # SICONFI DCA: contas que formam o gasto da area (TUR05)
+  gasto_area_turismo:
+    cultura: "13"
+    desporto_lazer: "27"
+    turismo: "23.695"
+
+  # Alertas da area de turismo (demo, secao 8; textos em config/alertas_turismo.yaml)
+  alerta_queda_repasse_pct: 25         # queda no acumulado do ano (R1)
+  alerta_prazo_dias_atencao: 30        # prazo de conformidade: atencao
+  alerta_prazo_dias_critico: 7         # prazo de conformidade: critico
+  alerta_dia_limite_envio: 10          # BOH/CAT do mes anterior ate o dia 10 (T3)
+  alerta_ocupacao_variacao_pct: 25     # ocupacao fora do normal (T4)
+  alerta_custo_evento_fator_mediana: 2 # custo por participante > 2x mediana (T5)
+
+  # Data de "hoje" para prazos e alertas (vazio = current_date).
+  # Os testes fixam: dbt build --vars '{data_referencia: "2026-12-15"}'
+  data_referencia: null

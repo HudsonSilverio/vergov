@@ -68,7 +68,7 @@ class TestLerCSV:
 
     def test_ler_bytes_csv(self, leitor):
         """Testa ler_bytes com conteudo CSV em memoria."""
-        conteudo = b"nome;tipo;valor\n" b"Item A;servico;100.00\n" b"Item B;material;200.00\n"
+        conteudo = b"nome;tipo;valor\nItem A;servico;100.00\nItem B;material;200.00\n"
         dados = leitor.ler_bytes("teste.csv", conteudo)
         assert len(dados) == 2
         assert dados[0]["nome"] == "Item A"

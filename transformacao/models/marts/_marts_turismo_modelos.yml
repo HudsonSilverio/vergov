@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: fato_repasse_icms
+    description: "ICMS repassado ao municipio por criterio e mes (real, FJP). Grao: municipio x mes x criterio."
+    tests:
+      - combinacao_unica:
+          arguments:
+            columns: [cod_ibge, ano, mes, criterio]
+    columns:
+      - name: repasse_id
+        tests: [unique, not_null]
+      - name: envio_id
+        description: "Origem (regra 3)."
+        tests: [not_null]
+      - name: cod_ibge
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_municipio')
+                field: cod_ibge
+
+  - name: fato_pontuacao_patrimonio
+    description: "Pontuacao no ICMS Patrimonio Cultural (real, IEPHA-MG) - TUR04. Grao: municipio x exercicio."
+    columns:
+      - name: pontuacao_id
+        tests: [unique, not_null]
+      - name: cod_ibge
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_municipio')
+                field: cod_ibge
+      - name: pontuacao_total
+        tests: [not_null]
+
+  - name: fato_oferta_cadastur
+    description: "Oferta cadastrada no Cadastur (real) - TUR14. So contagens. Grao: municipio x trimestre x atividade."
+    columns:
+      - name: cod_ibge
+        tests: [not_null]
+      - name: quantidade
+        tests: [not_null]
+
+  - name: fato_emprego_turismo
+    description: "Empregos formais no turismo (real, Novo CAGED) - TUR13. Grao: municipio x mes x grupo."
+    columns:
+      - name: cod_ibge
+        tests: [not_null]
+      - name: grupo
+        tests: [not_null]
+
+  - name: dim_prazo_conformidade
+    description: "Prazos da secretaria: estaduais (planilha manual com fonte) e de prestacao de contas de editais (kit)."
+    columns:
+      - name: prazo_chave
+        tests: [unique, not_null]
+      - name: fonte
+        tests: [not_null]
+
+  - name: fato_ocupacao
+    description: "Ocupacao das pousadas (SIMULADO) - base do TUR07/TUR08. Grao: pousada x mes. Fim de semana = sexta a domingo (decisao 019)."
+    columns:
+      - name: ocupacao_id
+        tests: [unique, not_null]
+      - name: simulado
+        tests:
+          - accepted_values:
+              arguments:
+                values: [true]
+                quote: false
+
+  - name: fato_atendimento_cat
+    description: "Atendimentos no CAT (SIMULADO) - TUR10. Grao: dia x ponto x publico x origem."
+    columns:
+      - name: data
+        tests: [not_null]
+      - name: quantidade
+        tests: [not_null]

@@ -1,12 +1,18 @@
--- Staging: visitacao em pontos turisticos.
--- Le da tabela Silver (tratada.visitacao).
--- Padroniza tipos de ponto.
+-- Staging: visitacao mensal em pontos turisticos.
+-- Um arquivo corrigido substitui os meses que ele traz (decisao 013).
 
 {{ config(materialized='view', schema='tratada') }}
+
+with base as (
+    {{ com_envio(source('tratada', 'visitacao'), 'cod_ibge_envio, t.ano, t.mes') }}
+)
 
 select
     id                      as visitacao_id,
     envio_id,
+    linha_id,
+    cod_ibge_envio          as cod_ibge,
+    secretaria,
     ponto_id_externo,
     nome,
     lower(tipo)             as tipo,
@@ -18,4 +24,5 @@ select
     necessita_manutencao,
     criado_em
 
-from {{ source('tratada', 'visitacao') }}
+from base
+where envio_id = ultimo_envio_id

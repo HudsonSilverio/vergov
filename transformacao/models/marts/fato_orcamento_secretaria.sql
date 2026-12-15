@@ -1,10 +1,14 @@
--- fato_orcamento_secretaria: orcamento da secretaria de cultura e turismo.
--- Camada Gold — consolida orcamento por funcao/subfuncao/programa/acao.
+-- fato_orcamento_secretaria: orcamento da secretaria por acao.
+-- Camada Gold. Grao: municipio x exercicio x funcao/subfuncao/programa/acao.
 
 {{ config(materialized='table') }}
 
 select
     orcamento_id,
+    envio_id,
+    linha_id,
+    cod_ibge,
+    secretaria,
     exercicio,
     funcao,
     subfuncao,
@@ -19,4 +23,4 @@ select
     pct_execucao
 
 from {{ ref('stg_orcamento_secretaria') }}
-order by exercicio, funcao, subfuncao
+order by cod_ibge, exercicio, funcao, subfuncao

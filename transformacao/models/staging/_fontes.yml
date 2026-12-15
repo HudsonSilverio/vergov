@@ -9,6 +9,15 @@ sources:
         description: "Registro de cada arquivo que entrou no sistema"
       - name: linhas_extraidas
         description: "Linhas extraidas dos arquivos, com origem exata"
+      - name: envios_repetidos
+        description: "Reenvios identicos (mesmo hash): registrados, nunca reprocessados"
+
+  - name: operacao
+    description: "Cadastro operacional"
+    schema: operacao
+    tables:
+      - name: secretarias
+        description: "Cada secretaria com o seu municipio e papel de banco (migracao 013)"
 
   - name: tratada
     description: "Dados limpos e validados (camada Silver)"
@@ -22,6 +31,8 @@ sources:
         description: "Despesa anual por funcao/subfuncao (SICONFI DCA Anexo I-E) validada"
       - name: despesa_pessoal
         description: "Despesa com pessoal e RCL (RGF Anexo 01) validada"
+      - name: repasse_icms
+        description: "Repasse mensal de ICMS por criterio (Lei Robin Hood / FJP)"
       - name: orcamento_secretaria
         description: "Orcamento da secretaria por funcao/subfuncao/programa/acao"
       - name: evento
@@ -36,3 +47,15 @@ sources:
         description: "Contratos da secretaria com fornecedores"
       - name: pessoal
         description: "Servidores da secretaria"
+      - name: atendimento_cat
+        description: "Atendimentos diarios do CAT por tipo de publico e origem"
+      - name: ocupacao_hoteleira
+        description: "Boletim de Ocupacao Hoteleira (BOH) mensal por pousada"
+      - name: pontuacao_patrimonio
+        description: "Pontuacao do ICMS Patrimonio Cultural (IEPHA-MG, PDF)"
+      - name: oferta_cadastur
+        description: "Prestadores PJ do Cadastur em MG (sem nome nem contato)"
+      - name: emprego_caged
+        description: "Movimentacoes do Novo CAGED dos municipios da demo"
+      - name: prazo_conformidade
+        description: "Prazos de conformidade mantidos a mao, com fonte de cada data"

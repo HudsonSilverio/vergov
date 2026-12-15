@@ -1,0 +1,30 @@
+# Regra de leitura: prazos de conformidade (ICMS Turismo, ICMS Patrimonio Cultural)
+# Fonte: planilha mantida a mao, cada linha com o link de onde veio a data
+# (demo, secao 6: dim_prazo_conformidade). Data nao conferida fica vazia com
+# situacao_fonte = a_confirmar: a VerGov nunca inventa prazo.
+# Prazos de prestacao de contas dos editais vem da planilha de editais.
+
+id: manual_prazos_conformidade
+versao: 1
+tipo_dado: prazo_conformidade
+
+assinatura:
+  formato: csv
+  campos_obrigatorios:
+    - programa
+    - etapa
+    - data_limite
+    - fonte
+
+mapeamento:
+  programa: programa
+  etapa: etapa
+  data_limite: data_limite
+  responsavel: responsavel
+  fonte: fonte
+  situacao_fonte: situacao_fonte
+  observacao: observacao
+
+carga:
+  tabela_destino: tratada.prazo_conformidade
+  modo: substituir_tudo   # a planilha inteira e a versao vigente

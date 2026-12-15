@@ -1,0 +1,121 @@
+data;ponto_atendimento;tipo_publico;uf_pais_origem;quantidade
+2024-12-01;CAT Centro;morador;MG;3
+2024-12-01;CAT Centro;turista_nacional;MG;33
+2024-12-01;CAT Centro;turista_nacional;SP;7
+01/12/2024;CAT Centro;turista_internacional;Argentina;3
+02.12.24;CAT Centro;turista_nacional;MG;20
+02.12.24;CAT Centro;turista_nacional;SP;8
+2024-12-02;CAT Centro;turista_internacional;Franca;2
+03/12/2024;CAT Centro;morador;MG;2
+03/12/2024;CAT Centro;turista_nacional;SP;19
+03/12/2024;CAT Centro;turista_nacional;SP;4
+03.12.24;CAT Centro;turista_internacional;Portugal;2
+2024-12-04;CAT Centro;morador;MG;3
+2024-12-04;CAT Centro;turista_nacional;MG;9
+2024-12-04;CAT Centro;turista_nacional;SP;4
+04/12/2024;CAT Centro;turista_internacional;Argentina;3
+05.12.24;CAT Centro;morador;MG;2
+05.12.24;CAT Centro;turista_nacional;DF;11
+05.12.24;CAT Centro;turista_nacional;SP;5
+06/12/2024;CAT Centro;morador;MG;8
+06/12/2024;CAT Centro;turista_nacional;DF;29
+06/12/2024;CAT Centro;turista_nacional;SP;17
+06.12.24;CAT Centro;turista_internacional;Portugal;2
+2024-12-07;CAT Centro;morador;MG; 8 
+2024-12-07;CAT Centro;turista_nacional;MG; 31 
+2024-12-07;CAT Centro;turista_nacional;SP; 8 
+07/12/2024;CAT Centro;turista_internacional;Argentina; 2 
+08.12.24;CAT Centro;morador;MG;5
+08.12.24;CAT Centro;turista_nacional;PR;28
+08.12.24;CAT Centro;turista_nacional;SP;10
+2024-12-08;CAT Centro;turista_internacional;Franca;2
+09/12/2024;CAT Centro;morador;MG;1
+09/12/2024;CAT Centro;turista_nacional;SP;19
+09/12/2024;CAT Centro;turista_nacional;SP;5
+09.12.24;CAT Centro;turista_internacional;Portugal;4
+2024-12-10;CAT Centro;turista_nacional;SP;15
+2024-12-10;CAT Centro;turista_nacional;SP;7
+11.12.24;CAT Centro;morador;MG;3
+11.12.24;CAT Centro;turista_nacional;SP;28
+11.12.24;CAT Centro;turista_nacional;SP;6
+2024-12-11;CAT Centro;turista_internacional;Franca;2
+12/12/2024;CAT Centro;morador;MG;3
+12/12/2024;CAT Centro;turista_nacional;MG;11
+12/12/2024;CAT Centro;turista_nacional;SP;8
+12.12.24;CAT Centro;turista_internacional;Portugal;1
+2024-12-13;CAT Centro;morador;MG;7
+2024-12-13;CAT Centro;turista_nacional;MG;51
+2024-12-13;CAT Centro;turista_nacional;SP;19
+13/12/2024;CAT Centro;turista_internacional;Argentina;8
+14.12.24;CAT Centro;morador;MG; 5 
+14.12.24;CAT Centro;turista_nacional;RJ; 25 
+14.12.24;CAT Centro;turista_nacional;SP; 7 
+2024-12-14;CAT Centro;turista_internacional;Franca; 1 
+15/12/2024;CAT Centro;morador;MG;4
+15/12/2024;CAT Centro;turista_nacional;SP;25
+15/12/2024;CAT Centro;turista_nacional;SP;11
+15.12.24;CAT Centro;turista_internacional;Portugal;3
+2024-12-16;CAT Centro;morador;MG;5
+2024-12-16;CAT Centro;turista_nacional;MG;24
+2024-12-16;CAT Centro;turista_nacional;SP;8
+16/12/2024;CAT Centro;turista_internacional;Argentina;2
+17.12.24;CAT Centro;morador;MG;2
+17.12.24;CAT Centro;turista_nacional;PR;19
+17.12.24;CAT Centro;turista_nacional;SP;7
+2024-12-17;CAT Centro;turista_internacional;Franca;1
+18/12/2024;CAT Centro;morador;MG;2
+18/12/2024;CAT Centro;turista_nacional;PR;11
+18/12/2024;CAT Centro;turista_nacional;SP;5
+18.12.24;CAT Centro;turista_internacional;Portugal;1
+2024-12-19;CAT Centro;morador;MG;2
+2024-12-19;CAT Centro;turista_nacional;SP;16
+2024-12-19;CAT Centro;turista_nacional;SP;8
+19/12/2024;CAT Centro;turista_internacional;Argentina;1
+20.12.24;CAT Centro;morador;MG;3
+20.12.24;CAT Centro;turista_nacional;PR;23
+20.12.24;CAT Centro;turista_nacional;SP;9
+2024-12-20;CAT Centro;turista_internacional;Franca;3
+21/12/2024;CAT Centro;morador;MG; 4 
+21/12/2024;CAT Centro;turista_nacional;ES; 39 
+21/12/2024;CAT Centro;turista_nacional;SP; 9 
+21.12.24;CAT Centro;turista_internacional;Portugal; 1 
+2024-12-22;CAT Centro;morador;MG;6
+2024-12-22;CAT Centro;turista_nacional;PR;29
+2024-12-22;CAT Centro;turista_nacional;SP;19
+22/12/2024;CAT Centro;turista_internacional;Argentina;1
+23.12.24;CAT Centro;morador;MG;2
+23.12.24;CAT Centro;turista_nacional;MG;16
+23.12.24;CAT Centro;turista_nacional;SP;8
+2024-12-23;CAT Centro;turista_internacional;Franca;3
+24/12/2024;CAT Centro;morador;MG;1
+24/12/2024;CAT Centro;turista_nacional;SP;11
+24/12/2024;CAT Centro;turista_nacional;SP;5
+24.12.24;CAT Centro;turista_internacional;Portugal;3
+2024-12-25;CAT Centro;morador;MG;3
+2024-12-25;CAT Centro;turista_nacional;PR;17
+2024-12-25;CAT Centro;turista_nacional;SP;6
+25/12/2024;CAT Centro;turista_internacional;Argentina;4
+26.12.24;CAT Centro;morador;MG;1
+26.12.24;CAT Centro;turista_nacional;PR;10
+26.12.24;CAT Centro;turista_nacional;SP;2
+2024-12-26;CAT Centro;turista_internacional;Franca;3
+27/12/2024;CAT Centro;morador;MG;3
+27/12/2024;CAT Centro;turista_nacional;ES;28
+27/12/2024;CAT Centro;turista_nacional;SP;13
+27.12.24;CAT Centro;turista_internacional;Portugal;2
+2024-12-28;CAT Centro;morador;MG; 3 
+2024-12-28;CAT Centro;turista_nacional;ES; 27 
+2024-12-28;CAT Centro;turista_nacional;SP; 10 
+28/12/2024;CAT Centro;turista_internacional;Argentina; 2 
+29.12.24;CAT Centro;morador;MG;5
+29.12.24;CAT Centro;turista_nacional;DF;25
+29.12.24;CAT Centro;turista_nacional;SP;14
+2024-12-29;CAT Centro;turista_internacional;Franca;2
+30/12/2024;CAT Centro;morador;MG;4
+30/12/2024;CAT Centro;turista_nacional;ES;13
+30/12/2024;CAT Centro;turista_nacional;SP;6
+30.12.24;CAT Centro;turista_internacional;Portugal;2
+2024-12-31;CAT Centro;morador;MG;2
+2024-12-31;CAT Centro;turista_nacional;SP;14
+2024-12-31;CAT Centro;turista_nacional;SP;5
+31/12/2024;CAT Centro;turista_internacional;Argentina;3

@@ -38,29 +38,24 @@ Rode `hostname` e `git branch --show-current`. Informe a maquina e o branch.
   como administrador e reiniciar).
 
 ## 4. Dependencias Python
-`uv sync --all-extras`. Informe se instalou, atualizou ou removeu pacotes.
+`uv sync --all-extras` e `uv run --extra dev pre-commit install` (o hook do ruff
+fica ativo nesta maquina). Informe se instalou, atualizou ou removeu pacotes.
 
 ## 5. Banco de dados
 `docker compose up -d db` e espere o status `healthy` (`docker inspect -f '{{.State.Health.Status}}' vergov_db`).
 Diga se o banco ja tinha dados (`select count(*) from bruta.envios`) ou se e um banco novo.
 
-## 6. Migracoes (PARE se falhar por outro motivo)
-`uv run python -m vergov.banco.migrar`.
-- "Nenhuma migracao pendente" ou migracoes aplicadas: siga.
-- Banco novo e erro `relation "pronta.... does not exist"` na 007 ou na 009: e a dependencia
-  circular conhecida (ver "Dividas conhecidas" em `docs/handoff.md`). Siga a sequencia de
-  "Como rodar do zero" do handoff (dbt seed, dbt run parcial, migrar de novo).
-- Qualquer outro erro: PARE.
-Depois confira se o banco bate com o git: o numero de linhas em `migracoes_aplicadas` deve ser
-igual ao numero de arquivos em `vergov/banco/migracoes/`. Se for diferente, PARE e mostre a diferenca.
+## 6. Banco: migracoes + dbt + views (PARE se falhar)
+`uv run task preparar` (migracoes numeradas -> dbt build -> views das secretarias, num
+comando so; funciona em banco novo ou existente, decisao 012).
+- Confira se o banco bate com o git: o numero de linhas em `migracoes_aplicadas` deve ser
+  igual ao numero de arquivos em `vergov/banco/migracoes/`. Se for diferente, PARE.
+- Se o dbt build tiver falha, mostre o resumo e PARE.
 
-## 7. dbt e views da secretaria
-Se a etapa 2 trouxe mudancas em `transformacao/` ou em migracoes, ou se `pronta` estiver vazio:
-rode `dbt build` (em `transformacao/`, com `DBT_PROFILES_DIR` apontando para essa pasta).
-Depois do `dbt build`, reaplique `vergov/banco/migracoes/009_atualizar_views_cultura_turismo.sql`
-(o build derruba as views `sec_*`, decisao 005) e confira quantas views existem em
-`sec_cultura_turismo`. Sem mudancas: apenas conte as views; se faltar alguma, reaplique a 009.
-
+## 7. Dados da demo (so se o banco estiver vazio)
+Se `select count(*) from bruta.envios` for 0, pergunte se pode rodar `uv run task demo`
+(coleta as fontes publicas e carrega o kit simulado; o 1o download do CAGED leva ~15 min).
+Nao rode sem o ok do fundador.
 ## 8. Testes
 `uv run --extra dev pytest -q`. Compare com os numeros da secao "Numeros atuais" de
 `docs/handoff.md`. Destaque so o que mudou: teste novo falhando ou falha antiga resolvida.

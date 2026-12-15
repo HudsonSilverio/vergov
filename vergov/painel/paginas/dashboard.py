@@ -1,5 +1,5 @@
 """
-Pagina: Dashboard da Secretaria de Cultura e Turismo.
+Pagina: Gestao interna da Secretaria de Turismo, Cultura, Esporte e Lazer.
 
 Integra todas as visoes num unico painel: orcamento, eventos,
 patrimonio, visitacao, contratos, editais, pessoal e dados fiscais.
@@ -8,12 +8,10 @@ Leitura via vergov/consultas/ (Regra 4).
 """
 
 import pandas as pd
-import plotly.graph_objects as go
 import streamlit as st
 
 from vergov.consultas.consultas import Consultas
 from vergov.painel.componentes import (
-    alert_card,
     chart_footer,
     chart_header,
     fmt_numero,
@@ -25,10 +23,8 @@ from vergov.painel.graficos import (
     AMBAR,
     AZUL,
     AZUL_CLARO,
-    ROXO,
     VERDE,
     VERMELHO,
-    _layout_base,
     config_plotly,
     grafico_barra_h,
     grafico_barra_v,
@@ -36,8 +32,6 @@ from vergov.painel.graficos import (
     grafico_funil,
     grafico_gauge,
     grafico_histograma,
-    grafico_linha,
-    grafico_scatter,
 )
 
 _PLOTLY_CFG = config_plotly()
@@ -59,18 +53,8 @@ def _cached_orcamento(secretaria: str, exercicio: int | None = None) -> pd.DataF
 
 
 @st.cache_data(ttl=_TTL, show_spinner=False)
-def _cached_eventos(secretaria: str) -> pd.DataFrame:
-    return Consultas(secretaria).eventos()
-
-
-@st.cache_data(ttl=_TTL, show_spinner=False)
 def _cached_patrimonio(secretaria: str) -> pd.DataFrame:
     return Consultas(secretaria).patrimonio()
-
-
-@st.cache_data(ttl=_TTL, show_spinner=False)
-def _cached_visitacao(secretaria: str) -> pd.DataFrame:
-    return Consultas(secretaria).visitacao()
 
 
 @st.cache_data(ttl=_TTL, show_spinner=False)
@@ -107,31 +91,6 @@ def _cached_pessoal_rcl(
     exercicio: int | None = None,
 ) -> pd.DataFrame:
     return Consultas(secretaria).indicador_pessoal_rcl(exercicio=exercicio)
-
-
-@st.cache_data(ttl=_TTL, show_spinner=False)
-def _cached_anos_repasse(secretaria: str) -> list[int]:
-    return Consultas(secretaria).anos_repasse_disponiveis()
-
-
-@st.cache_data(ttl=_TTL, show_spinner=False)
-def _cached_repasse_acumulado(secretaria: str, ano: int) -> pd.DataFrame:
-    return Consultas(secretaria).repasse_icms_acumulado_ano(ano)
-
-
-@st.cache_data(ttl=_TTL, show_spinner=False)
-def _cached_repasse_total(secretaria: str, ano: int) -> float:
-    return Consultas(secretaria).repasse_icms_total_ano(ano)
-
-
-@st.cache_data(ttl=_TTL, show_spinner=False)
-def _cached_repasse_mensal(secretaria: str, ano: int) -> pd.DataFrame:
-    return Consultas(secretaria).repasse_icms_mensal(ano)
-
-
-@st.cache_data(ttl=_TTL, show_spinner=False)
-def _cached_alertas_turismo(secretaria: str) -> list[dict]:
-    return Consultas(secretaria).alertas_turismo()
 
 
 def _card_vazio(titulo: str, instrucao: str) -> None:
@@ -252,124 +211,6 @@ def _secao_orcamento(consultas: Consultas):
 # ---------------------------------------------------------------------------
 # EVENTOS
 # ---------------------------------------------------------------------------
-def _secao_eventos(consultas: Consultas):
-    evt = _cached_eventos(consultas.secretaria)
-    if evt.empty:
-        _card_vazio("Sem dados de eventos", "Envie o CSV de eventos culturais na aba Upload.")
-        return
-
-    # Filtros
-    col_f1, col_f2 = st.columns(2)
-    with col_f1:
-        tipos = ["Todos"] + sorted(evt["tipo"].unique().tolist())
-        tipo_sel = st.selectbox("Tipo", tipos, key="dash_evt_tipo")
-    with col_f2:
-        status_list = ["Todos"] + sorted(evt["status"].unique().tolist())
-        status_sel = st.selectbox("Status", status_list, key="dash_evt_status")
-
-    filtrado = evt.copy()
-    if tipo_sel != "Todos":
-        filtrado = filtrado[filtrado["tipo"] == tipo_sel]
-    if status_sel != "Todos":
-        filtrado = filtrado[filtrado["status"] == status_sel]
-
-    realizados = filtrado[filtrado["status"] == "realizado"]
-
-    # KPIs
-    n_realizados = len(realizados)
-    publico = realizados["publico_real"].sum() if not realizados.empty else 0
-    col1, col2, col3, col4 = st.columns(4)
-    _kpi(col1, "Total de Eventos", fmt_numero(len(filtrado)))
-    _kpi(
-        col2,
-        "Publico Total",
-        fmt_numero(publico),
-        sub=f"{n_realizados} eventos realizados" if n_realizados else "",
-    )
-    _kpi(col3, "Orcamento Total", fmt_reais(filtrado["orcamento_previsto"].sum()))
-    _kpi(col4, "Patrocinio", fmt_reais(filtrado["patrocinio_captado"].sum()))
-
-    st.markdown("<br>", unsafe_allow_html=True)
-
-    # Graficos: barra previsto vs realizado + donut status
-    col_g1, col_g2 = st.columns(2)
-    with col_g1:
-        if not realizados.empty:
-            chart_df = realizados[["nome", "orcamento_previsto", "despesa_realizada"]].copy()
-            st.markdown(
-                chart_header(
-                    "Previsto vs Realizado (R$)",
-                    f"{n_realizados} eventos com dados de execucao",
-                ),
-                unsafe_allow_html=True,
-            )
-            fig = grafico_barra_h(
-                chart_df,
-                "nome",
-                ["orcamento_previsto", "despesa_realizada"],
-                ["Previsto", "Realizado"],
-                cores=[AZUL, VERDE],
-                altura=max(280, len(chart_df) * 45),
-            )
-            st.plotly_chart(fig, width="stretch", config=_PLOTLY_CFG)
-            st.markdown(chart_footer("Upload secretaria"), unsafe_allow_html=True)
-
-    with col_g2:
-        por_status = evt.groupby("status").size().reset_index(name="qtd")
-        st.markdown(
-            chart_header("Eventos por Status"),
-            unsafe_allow_html=True,
-        )
-        cores_status = {
-            "realizado": VERDE,
-            "planejado": AZUL_CLARO,
-            "cancelado": VERMELHO,
-            "em_andamento": AMBAR,
-        }
-        cores_lista = [cores_status.get(s, AZUL) for s in por_status["status"]]
-        fig_d = grafico_donut(
-            por_status["status"].tolist(),
-            por_status["qtd"].tolist(),
-            cores=cores_lista,
-            altura=300,
-        )
-        st.plotly_chart(fig_d, width="stretch", config=_PLOTLY_CFG)
-
-    # Scatter publico estimado vs real
-    if not realizados.empty:
-        scatter_df = realizados[
-            realizados["publico_estimado"].notna() & realizados["publico_real"].notna()
-        ]
-        if not scatter_df.empty and len(scatter_df) > 1:
-            st.markdown(
-                chart_header(
-                    "Publico: Estimado vs Real",
-                    "Pontos acima da diagonal = publico superou expectativa",
-                ),
-                unsafe_allow_html=True,
-            )
-            fig_sc = grafico_scatter(
-                scatter_df, "publico_estimado", "publico_real", "nome", altura=320
-            )
-            st.plotly_chart(fig_sc, width="stretch", config=_PLOTLY_CFG)
-            st.markdown(chart_footer("Upload secretaria"), unsafe_allow_html=True)
-
-    # Tabela
-    colunas = ["nome", "tipo", "data_inicio", "status", "orcamento_previsto", "publico_real"]
-    nomes = {
-        "nome": "Evento",
-        "tipo": "Tipo",
-        "data_inicio": "Data",
-        "status": "Status",
-        "orcamento_previsto": "Orcamento",
-        "publico_real": "Publico",
-    }
-    with st.expander("Ver tabela detalhada"):
-        st.dataframe(
-            filtrado[colunas].rename(columns=nomes),
-            width="stretch",
-            hide_index=True,
-        )
 
 
 # ---------------------------------------------------------------------------
@@ -478,104 +319,6 @@ def _secao_patrimonio(consultas: Consultas):
 # ---------------------------------------------------------------------------
 # VISITACAO
 # ---------------------------------------------------------------------------
-def _secao_visitacao(consultas: Consultas):
-    vis = _cached_visitacao(consultas.secretaria)
-    if vis.empty:
-        _card_vazio("Sem dados de visitacao", "Envie o CSV de visitacao turistica na aba Upload.")
-        return
-
-    col_f1, col_f2 = st.columns(2)
-    with col_f1:
-        anos = ["Todos"] + sorted(vis["ano"].unique().tolist(), reverse=True)
-        ano_sel = st.selectbox("Ano", anos, key="dash_vis_ano")
-    with col_f2:
-        tipos = ["Todos"] + sorted(vis["tipo"].unique().tolist())
-        tipo_sel = st.selectbox("Tipo de Ponto", tipos, key="dash_vis_tipo")
-
-    filtrado = vis.copy()
-    if ano_sel != "Todos":
-        filtrado = filtrado[filtrado["ano"] == ano_sel]
-    if tipo_sel != "Todos":
-        filtrado = filtrado[filtrado["tipo"] == tipo_sel]
-
-    pontos_manut = filtrado[filtrado["necessita_manutencao"] == True]["nome"].nunique()  # noqa: E712
-    total_visitantes = filtrado["visitantes"].sum()
-    n_pontos = filtrado["nome"].nunique()
-
-    # KPIs
-    pill_manut = status_pill("warn", f"{pontos_manut} pontos") if pontos_manut > 0 else ""
-    col1, col2, col3, col4 = st.columns(4)
-    _kpi(col1, "Total de Visitantes", fmt_numero(total_visitantes))
-    _kpi(col2, "Receita Ingressos", fmt_reais(filtrado["receita_ingresso"].sum()))
-    _kpi(col3, "Pontos Turisticos", fmt_numero(n_pontos))
-    _kpi(col4, "Precisam Manutencao", fmt_numero(pontos_manut), pill=pill_manut)
-
-    st.markdown("<br>", unsafe_allow_html=True)
-
-    # Graficos: linha temporal + top pontos
-    col_g1, col_g2 = st.columns(2)
-    with col_g1:
-        mensal = (
-            filtrado.assign(
-                periodo=filtrado["ano"].astype(str) + "-" + filtrado["mes"].astype(str).str.zfill(2)
-            )
-            .groupby("periodo", as_index=False)["visitantes"]
-            .sum()
-            .sort_values("periodo")
-        )
-        st.markdown(
-            chart_header("Visitantes por mes"),
-            unsafe_allow_html=True,
-        )
-        fig_linha = grafico_linha(mensal, "periodo", "visitantes", area=True, altura=320)
-        st.plotly_chart(fig_linha, width="stretch", config=_PLOTLY_CFG)
-        st.markdown(chart_footer("Upload secretaria"), unsafe_allow_html=True)
-
-    with col_g2:
-        por_ponto = (
-            filtrado.groupby("nome", as_index=False)["visitantes"]
-            .sum()
-            .sort_values("visitantes", ascending=True)
-            .tail(10)
-        )
-        st.markdown(
-            chart_header(
-                "Top pontos por visitacao",
-                f"{n_pontos} pontos registrados",
-            ),
-            unsafe_allow_html=True,
-        )
-        fig_top = grafico_barra_h(
-            por_ponto, "nome", ["visitantes"], ["Visitantes"], cores=[AZUL_CLARO], altura=320
-        )
-        st.plotly_chart(fig_top, width="stretch", config=_PLOTLY_CFG)
-
-    with st.expander("Ver tabela detalhada"):
-        st.dataframe(
-            filtrado[
-                [
-                    "nome",
-                    "tipo",
-                    "ano",
-                    "mes",
-                    "visitantes",
-                    "receita_ingresso",
-                    "necessita_manutencao",
-                ]
-            ].rename(
-                columns={
-                    "nome": "Ponto",
-                    "tipo": "Tipo",
-                    "ano": "Ano",
-                    "mes": "Mes",
-                    "visitantes": "Visitantes",
-                    "receita_ingresso": "Receita",
-                    "necessita_manutencao": "Manutencao?",
-                }
-            ),
-            width="stretch",
-            hide_index=True,
-        )
 
 
 # ---------------------------------------------------------------------------
@@ -994,390 +737,25 @@ def _secao_fiscal(consultas: Consultas):
 # ---------------------------------------------------------------------------
 # DINHEIRO (ICMS — Lei Robin Hood)
 # ---------------------------------------------------------------------------
-def _secao_dinheiro(consultas: Consultas):
-    sec = consultas.secretaria
-    try:
-        anos = _cached_anos_repasse(sec)
-    except Exception:
-        # Migracao 010 ainda nao aplicada — view nao existe
-        anos = []
-    if not anos:
-        _card_vazio(
-            "Sem dados de ICMS",
-            "Execute o coletor Robin Hood para carregar os repasses.",
-        )
-        return
-
-    ano_sel = st.selectbox("Ano", anos, key="dash_icms_ano")
-
-    # Dados
-    acumulado = _cached_repasse_acumulado(sec, ano_sel)
-    total_area = _cached_repasse_total(sec, ano_sel)
-    mensal = _cached_repasse_mensal(sec, ano_sel)
-
-    # Variacao YoY
-    ano_ant = ano_sel - 1
-    total_ant = _cached_repasse_total(sec, ano_ant) if ano_ant in anos else 0.0
-    variacao = ((total_area - total_ant) / total_ant * 100) if total_ant > 0 else 0.0
-
-    # KPIs
-    pill_var = ""
-    if total_ant > 0:
-        if variacao >= 0:
-            pill_var = status_pill("ok", f"+{variacao:.0f}%")
-        elif variacao > -25:
-            pill_var = status_pill("warn", f"{variacao:.0f}%")
-        else:
-            pill_var = status_pill("bad", f"{variacao:.0f}%")
-
-    col1, col2, col3, col4 = st.columns(4)
-    _kpi(
-        col1,
-        f"ICMS da Area {ano_sel} (TUR01)",
-        fmt_reais(total_area),
-        pill=status_pill("info", "dado real"),
-    )
-
-    # Por criterio
-    for _, row in acumulado.iterrows():
-        criterio = row["criterio"]
-        if criterio == "Turismo":
-            _kpi(col2, "Turismo", fmt_reais(row["total_rs"]))
-        elif "Patrim" in criterio:
-            _kpi(col3, "Patrimonio Cultural", fmt_reais(row["total_rs"]))
-        elif criterio == "Esportes":
-            _kpi(
-                col4,
-                "Esportes",
-                fmt_reais(row["total_rs"]),
-                pill=pill_var,
-                sub=f"vs {ano_ant}" if total_ant > 0 else "",
-            )
-
-    st.markdown("<br>", unsafe_allow_html=True)
-
-    # Grafico: repasse mensal por criterio (linhas empilhadas)
-    if not mensal.empty:
-        st.markdown(
-            chart_header(
-                "Repasse mensal por criterio",
-                f"Tres criterios somaram {fmt_reais(total_area)} em {ano_sel}",
-            ),
-            unsafe_allow_html=True,
-        )
-
-        cores_criterio = {
-            "Turismo": AZUL_CLARO,
-            "Patrimônio Cultural": VERDE,
-            "Esportes": AMBAR,
-        }
-
-        fig = go.Figure()
-        for criterio in mensal["criterio"].unique():
-            df_c = mensal[mensal["criterio"] == criterio].sort_values("mes")
-            cor = cores_criterio.get(criterio, ROXO)
-            fig.add_trace(
-                go.Scatter(
-                    x=df_c["mes"],
-                    y=df_c["valor_rs"],
-                    name=criterio,
-                    mode="lines+markers",
-                    line=dict(color=cor, width=2.5),
-                    marker=dict(size=6, color=cor),
-                    hovertemplate=(f"{criterio}<br>Mes %{{x}}<br>R$ %{{y:,.2f}}<extra></extra>"),
-                )
-            )
-
-        layout = _layout_base(300)
-        layout["xaxis"]["title"] = dict(text="Mes")
-        layout["yaxis"]["title"] = dict(text="R$")
-        layout["xaxis"]["dtick"] = 1
-        fig.update_layout(**layout)
-        st.plotly_chart(fig, width="stretch", config=_PLOTLY_CFG, key="chart_dinheiro_mensal")
-        st.markdown(
-            chart_footer(
-                "Fundacao Joao Pinheiro — Lei Robin Hood",
-                f"Jan-Dez/{ano_sel}",
-            ),
-            unsafe_allow_html=True,
-        )
-
-    # Tabela de acumulado
-    if not acumulado.empty:
-        st.markdown("<br>", unsafe_allow_html=True)
-        st.markdown(
-            chart_header("Acumulado por criterio"),
-            unsafe_allow_html=True,
-        )
-        exibir = acumulado.copy()
-        exibir.columns = ["Criterio", "Total (R$)", "Indice Medio", "Meses"]
-        exibir["Total (R$)"] = exibir["Total (R$)"].apply(
-            lambda v: f"R$ {v:,.2f}" if pd.notna(v) else ""
-        )
-        exibir["Indice Medio"] = exibir["Indice Medio"].apply(
-            lambda v: f"{v:.6f}" if pd.notna(v) else ""
-        )
-        st.dataframe(exibir, width="stretch", hide_index=True)
-        st.markdown(
-            chart_footer(
-                "Fundacao Joao Pinheiro — Lei Robin Hood",
-                f"Acumulado {ano_sel}",
-            ),
-            unsafe_allow_html=True,
-        )
-
-
-# ---------------------------------------------------------------------------
-# VISAO GERAL (aba 1 da demo)
-# ---------------------------------------------------------------------------
-def _secao_visao_geral(consultas: Consultas):
-    sec = consultas.secretaria
-
-    # --- KPIs ---
-    try:
-        anos = _cached_anos_repasse(sec)
-    except Exception:
-        anos = []
-
-    ano_atual = anos[0] if anos else 2026
-
-    total_icms = 0.0
-    if anos:
-        try:
-            total_icms = _cached_repasse_total(sec, ano_atual)
-        except Exception:
-            pass
-
-    col1, col2, col3, col4 = st.columns(4)
-    _kpi(
-        col1,
-        f"ICMS da Area {ano_atual}",
-        fmt_reais(total_icms) if total_icms > 0 else "—",
-        pill=status_pill("info", "dado real") if total_icms > 0 else "",
-    )
-
-    # Visitantes e CAT mostram placeholder ate D3
-    _kpi(col2, "Ocupacao (ultimo mes)", "—", pill=status_pill("iso", "aguardando dados"))
-    _kpi(col3, "Atendimentos CAT (mes)", "—", pill=status_pill("iso", "aguardando dados"))
-
-    # Empregos placeholder
-    _kpi(col4, "Empregos Turismo (12m)", "—", pill=status_pill("iso", "aguardando dados"))
-
-    st.markdown("<br>", unsafe_allow_html=True)
-
-    # --- Grafico de repasse mensal ---
-    if anos:
-        try:
-            mensal = _cached_repasse_mensal(sec, ano_atual)
-        except Exception:
-            mensal = pd.DataFrame()
-
-        if not mensal.empty:
-            st.markdown(
-                chart_header(
-                    "Repasse mensal de ICMS por criterio",
-                    f"Turismo + Patrimonio Cultural + Esportes em {ano_atual}",
-                ),
-                unsafe_allow_html=True,
-            )
-
-            cores_criterio = {
-                "Turismo": AZUL_CLARO,
-                "Patrimônio Cultural": VERDE,
-                "Esportes": AMBAR,
-            }
-
-            fig = go.Figure()
-            for criterio in mensal["criterio"].unique():
-                df_c = mensal[mensal["criterio"] == criterio].sort_values("mes")
-                cor = cores_criterio.get(criterio, ROXO)
-                fig.add_trace(
-                    go.Scatter(
-                        x=df_c["mes"],
-                        y=df_c["valor_rs"],
-                        name=criterio,
-                        mode="lines+markers",
-                        line=dict(color=cor, width=2.5),
-                        marker=dict(size=6, color=cor),
-                        hovertemplate=(
-                            f"{criterio}<br>Mes %{{x}}<br>R$ %{{y:,.2f}}<extra></extra>"
-                        ),
-                    )
-                )
-
-            layout = _layout_base(300)
-            layout["xaxis"]["title"] = dict(text="Mes")
-            layout["yaxis"]["title"] = dict(text="R$")
-            layout["xaxis"]["dtick"] = 1
-            fig.update_layout(**layout)
-            st.plotly_chart(fig, width="stretch", config=_PLOTLY_CFG, key="chart_visao_mensal")
-            st.markdown(
-                chart_footer("Fundacao Joao Pinheiro — Lei Robin Hood", str(ano_atual)),
-                unsafe_allow_html=True,
-            )
-
-    st.markdown("<br>", unsafe_allow_html=True)
-
-    # --- Alertas ---
-    try:
-        alertas = _cached_alertas_turismo(sec)
-    except Exception:
-        alertas = []
-
-    if alertas:
-        st.markdown(
-            '<div class="section-header">Alertas</div>',
-            unsafe_allow_html=True,
-        )
-        for a in alertas[:5]:
-            st.markdown(
-                alert_card(
-                    level=a["nivel"],
-                    title=a["titulo"],
-                    detail=a["detalhe"],
-                    owner=a["responsavel"],
-                    action_label=a["proximo_passo"],
-                ),
-                unsafe_allow_html=True,
-            )
-        if len(alertas) > 5:
-            with st.expander(f"Ver todos ({len(alertas)} alertas)"):
-                for a in alertas[5:]:
-                    st.markdown(
-                        alert_card(
-                            level=a["nivel"],
-                            title=a["titulo"],
-                            detail=a["detalhe"],
-                            owner=a["responsavel"],
-                            action_label=a["proximo_passo"],
-                        ),
-                        unsafe_allow_html=True,
-                    )
-    else:
-        st.info("Nenhum alerta ativo no momento.")
-
-
-# ---------------------------------------------------------------------------
-# OFERTA E EMPREGOS (aba 5 da demo)
-# ---------------------------------------------------------------------------
-def _secao_oferta_empregos(consultas: Consultas):
-    _card_vazio(
-        "Oferta turistica e empregos",
-        "Dados do Cadastur e CAGED serao carregados nas proximas etapas (D2).",
-    )
-
-
-# ---------------------------------------------------------------------------
-# PRAZOS (aba 6 da demo)
-# ---------------------------------------------------------------------------
-def _secao_prazos(consultas: Consultas):
-    st.markdown(
-        '<div class="section-header">Prazos de conformidade</div>',
-        unsafe_allow_html=True,
-    )
-
-    # Prazos conhecidos (fontes publicas, conferidas)
-    prazos = [
-        {
-            "programa": "ICMS Turismo",
-            "etapa": "Envio do relatorio anual a Secult-MG",
-            "responsavel": "Secretaria de Turismo",
-            "fonte": "icmsturismo.mg.gov.br",
-        },
-        {
-            "programa": "ICMS Patrimonio Cultural",
-            "etapa": "Entrega de documentacao ao IEPHA",
-            "responsavel": "Secretaria de Turismo / Patrimonio",
-            "fonte": "IEPHA-MG (mg.gov.br/iepha)",
-        },
-    ]
-
-    for p in prazos:
-        st.markdown(
-            f'<div class="vg-card">'
-            f'<div style="display:flex;justify-content:space-between;align-items:start;">'
-            f"<div>"
-            f'<div class="vg-kpi-label">{p["programa"]}</div>'
-            f'<div style="color:#F2F5F9;font-size:14px;margin-top:4px;">{p["etapa"]}</div>'
-            f"</div>"
-            f"<div>{status_pill('info', 'a confirmar')}</div>"
-            f"</div>"
-            f'<div class="vg-muted" style="margin-top:8px;">'
-            f"Responsavel: {p['responsavel']} · Fonte: {p['fonte']}"
-            f"</div>"
-            f"</div>",
-            unsafe_allow_html=True,
-        )
-
-    st.markdown("<br>", unsafe_allow_html=True)
-    st.caption(
-        "Datas exatas serao adicionadas apos conferencia com a secretaria. "
-        "Os prazos de prestacao de contas de editais aparecerao quando "
-        "os dados simulados forem carregados."
-    )
-
-
 def mostrar(consultas: Consultas, usuario: dict):
-    """Renderiza o dashboard completo da secretaria."""
+    """Gestao interna da secretaria: orcamento, patrimonio, contratos, editais,
+    pessoal e dados fiscais. A pagina Turismo tem as 7 abas da demo."""
     st.markdown(
-        '<h1 style="margin-bottom: 4px;">Dashboard</h1>'
+        '<h1 style="margin-bottom: 4px;">Gestao interna</h1>'
         '<p style="color: #9AA4B2; font-size: 14px; margin-bottom: 24px;">'
-        "Secretaria de Turismo, Cultura, Esporte e Lazer — Tiradentes</p>",
+        "Rotina administrativa da secretaria (dados enviados pela secretaria; "
+        "no kit de demonstracao, simulados)</p>",
         unsafe_allow_html=True,
     )
-
-    # Abas da demo (spec secao 9) + abas internas da secretaria
-    (
-        tab_geral,
-        tab_din,
-        tab_vis,
-        tab_evt,
-        tab_oferta,
-        tab_prazos,
-        tab_orc,
-        tab_pat,
-        tab_ctr,
-        tab_edt,
-        tab_pes,
-        tab_fiscal,
-    ) = st.tabs(
-        [
-            "Visao Geral",
-            "Dinheiro",
-            "Visitantes",
-            "Eventos",
-            "Oferta e Empregos",
-            "Prazos",
-            "Orcamento",
-            "Patrimonio",
-            "Contratos",
-            "Editais",
-            "Pessoal",
-            "Dados Fiscais",
-        ]
-    )
-
-    with tab_geral:
-        _secao_visao_geral(consultas)
-    with tab_din:
-        _secao_dinheiro(consultas)
-    with tab_vis:
-        _secao_visitacao(consultas)
-    with tab_evt:
-        _secao_eventos(consultas)
-    with tab_oferta:
-        _secao_oferta_empregos(consultas)
-    with tab_prazos:
-        _secao_prazos(consultas)
-    with tab_orc:
-        _secao_orcamento(consultas)
-    with tab_pat:
-        _secao_patrimonio(consultas)
-    with tab_ctr:
-        _secao_contratos(consultas)
-    with tab_edt:
-        _secao_editais(consultas)
-    with tab_pes:
-        _secao_pessoal(consultas)
-    with tab_fiscal:
-        _secao_fiscal(consultas)
+    abas = st.tabs(["Orcamento", "Patrimonio", "Contratos", "Editais", "Pessoal", "Dados Fiscais"])
+    secoes = [
+        _secao_orcamento,
+        _secao_patrimonio,
+        _secao_contratos,
+        _secao_editais,
+        _secao_pessoal,
+        _secao_fiscal,
+    ]
+    for aba, secao in zip(abas, secoes, strict=True):
+        with aba:
+            secao(consultas)

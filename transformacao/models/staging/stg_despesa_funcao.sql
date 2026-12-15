@@ -1,12 +1,17 @@
--- Staging: despesa por funcao/subfuncao (RREO Anexo 02).
--- Le da tabela Silver (tratada.despesa_funcao) ja validada pelo Pydantic.
--- Padroniza nomes e tipos para a camada Gold.
+-- Staging: despesa por funcao/subfuncao (SICONFI RREO Anexo 02).
+-- Um RREO retificado chega como outro envio: vale o mais recente de cada
+-- municipio x exercicio x bimestre (decisoes 010 e 013).
 
 {{ config(materialized='view', schema='tratada') }}
+
+with base as (
+    {{ com_envio(source('tratada', 'despesa_funcao'), 't.cod_ibge, t.exercicio, t.periodo') }}
+)
 
 select
     id                              as despesa_funcao_id,
     envio_id,
+    linha_id,
     exercicio,
     periodo                         as bimestre,
     cod_ibge,
@@ -18,4 +23,5 @@ select
     populacao,
     criado_em
 
-from {{ source('tratada', 'despesa_funcao') }}
+from base
+where envio_id = ultimo_envio_id

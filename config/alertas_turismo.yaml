@@ -1,70 +1,72 @@
-# Regras de alerta para a secretaria de Turismo, Cultura e Esporte.
-# Cada alerta segue a anatomia de 5 partes do layout-plataforma-streamlit.md:
-# o que, quanto, onde, quem age, proximo passo.
-# Regra 8 do CLAUDE.md: regras de negocio nunca no codigo.
+# Textos dos alertas da area de turismo (demo, secao 8).
+#
+# Cada alerta tem 5 partes: o que, quanto, onde, quem age, proximo passo.
+# Os numeros vem do modelo dbt pronta.alertas_turismo (coluna 'parametros');
+# {campo} e trocado pelo valor. Os LIMITES (25%, 30 dias...) ficam em
+# transformacao/dbt_project.yml (vars alerta_*), nunca aqui nem no codigo.
+#
+# A VerGov nao afirma a causa de uma queda: o proximo passo e verificar
+# com o orgao responsavel (demo, secao 8).
 
 alertas:
-  - id: queda_repasse
-    nivel: atencao
-    gatilho: "criterio com queda acima de 25% no acumulado do ano contra mesmo periodo do ano anterior"
-    anatomia:
-      o_que: "Queda no repasse de ICMS {criterio}"
-      quanto: "R$ {valor_atual} contra R$ {valor_anterior} no mesmo periodo ({variacao}%)"
-      onde: "ICMS {criterio} — Lei Robin Hood / FJP"
-      quem_age: "Secretaria de Turismo"
-      proximo_passo: "Verificar com a {orgao_responsavel} o motivo da mudanca do indice"
-    orgaos:
-      Turismo: "Secult-MG"
-      Esportes: "SEDESE"
-      "Patrimônio Cultural": "IEPHA-MG"
+  queda_repasse:
+    titulo: "Queda no repasse de ICMS {criterio}"
+    o_que: "O ICMS {criterio} de {ano} caiu {variacao}% contra o mesmo periodo de {ano_anterior}"
+    quanto: "R$ {valor_atual} de janeiro ate o mes {ate_mes}, contra R$ {valor_anterior} no mesmo periodo do ano anterior"
+    onde: "ICMS {criterio} - Lei Robin Hood / FJP"
+    quem_age: "Secretaria de Turismo, Cultura, Esporte e Lazer"
+    proximo_passo: "Verificar com a {orgao} o motivo da mudanca do indice"
 
-  - id: criterio_zerado
-    nivel: critico
-    gatilho: "indice igual a 0 em criterio que o municipio recebia no ano anterior"
-    anatomia:
-      o_que: "ICMS {criterio} zerado em {ano}"
-      quanto: "Indice = 0 (ano anterior: {indice_anterior})"
-      onde: "ICMS {criterio} — Lei Robin Hood / FJP"
-      quem_age: "Secretaria de Turismo"
-      proximo_passo: "Verificar habilitacao no programa e prazos de envio"
+  criterio_zerado:
+    titulo: "ICMS {criterio} zerado em {ano}"
+    o_que: "O municipio nao recebeu ICMS {criterio} durante todo o ano de {ano}"
+    quanto: "R$ 0,00 em {ano}, contra R$ {total_comparado} em {ano_comparado}"
+    onde: "ICMS {criterio} - Lei Robin Hood / FJP"
+    quem_age: "Secretaria de Turismo, Cultura, Esporte e Lazer"
+    proximo_passo: "Verificar a habilitacao no programa e cumprir os prazos de envio (ver aba Prazos)"
 
-  - id: prazo_conformidade
-    nivel_30d: atencao
-    nivel_7d: critico
-    gatilho: "datas de dim_prazo_conformidade"
-    anatomia:
-      o_que: "Prazo de {programa} vence em {dias} dias"
-      quanto: "Data limite: {data_limite}"
-      onde: "{programa} — {etapa}"
-      quem_age: "{responsavel}"
-      proximo_passo: "Preparar documentacao e enviar antes de {data_limite}"
+  prazo_conformidade:
+    titulo: "{programa}: prazo vence em {dias} dias"
+    o_que: "{etapa}"
+    quanto: "Data limite: {data_limite}"
+    onde: "{programa}"
+    quem_age: "{responsavel}"
+    proximo_passo: "Preparar a documentacao e enviar antes de {data_limite}"
 
-  - id: arquivo_nao_enviado
-    nivel: atencao
-    gatilho: "BOH ou CAT do mes anterior ausente ate o dia 10"
-    anatomia:
-      o_que: "{tipo_arquivo} de {mes_referencia} nao enviado"
-      quanto: "Prazo expirado em {dias} dias"
-      onde: "Envios da secretaria"
-      quem_age: "Secretaria de Turismo"
-      proximo_passo: "Enviar o arquivo na aba Upload"
+  arquivo_nao_enviado:
+    titulo: "{tipo_arquivo} de {mes_referencia} nao enviado"
+    o_que: "Nao chegou o {tipo_arquivo} de {mes_referencia}"
+    quanto: "Prazo vencido ha {dias} dia(s)"
+    onde: "Envios da secretaria"
+    quem_age: "Secretaria de Turismo, Cultura, Esporte e Lazer"
+    proximo_passo: "Enviar o arquivo na pagina Upload"
 
-  - id: ocupacao_fora_normal
-    nivel: informativo
-    gatilho: "mes mais de 25% acima ou abaixo da media do mesmo mes nos anos anteriores"
-    anatomia:
-      o_que: "Ocupacao {direcao} do normal em {mes}"
-      quanto: "{valor}% contra media de {media}% ({variacao}%)"
-      onde: "Boletim de Ocupacao Hoteleira"
-      quem_age: "Secretaria de Turismo"
-      proximo_passo: "Avaliar se houve evento especial ou queda de demanda"
+  ocupacao_fora_normal:
+    titulo: "Ocupacao {direcao} do normal em {mes}"
+    o_que: "A ocupacao das pousadas em {mes} ficou {direcao} da media do mesmo mes nos anos anteriores"
+    quanto: "{valor}% contra media de {media}% ({variacao}%)"
+    onde: "Boletim de Ocupacao Hoteleira"
+    quem_age: "Secretaria de Turismo, Cultura, Esporte e Lazer"
+    proximo_passo: "Avaliar se houve evento especial ou queda de demanda"
 
-  - id: custo_evento
-    nivel: atencao
-    gatilho: "custo por participante acima de 2x a mediana dos eventos"
-    anatomia:
-      o_que: "Custo elevado no evento {evento}"
-      quanto: "R$ {custo_pp}/participante (mediana: R$ {mediana_pp})"
-      onde: "Eventos da secretaria"
-      quem_age: "Secretaria de Turismo"
-      proximo_passo: "Revisar orcamento e justificativa do evento"
+  custo_evento:
+    titulo: "Custo elevado no evento {evento}"
+    o_que: "O custo por participante do evento {evento} ficou {fator} vezes a mediana dos eventos"
+    quanto: "R$ {custo_pp} por participante (mediana: R$ {mediana_pp})"
+    onde: "Calendario de eventos"
+    quem_age: "Secretaria de Turismo, Cultura, Esporte e Lazer"
+    proximo_passo: "Revisar o orcamento e a justificativa do evento"
+
+  qualidade_dado:
+    titulo: "{pousada}: fins de semana vazios no BOH de {mes}"
+    o_que: "O boletim da {pousada} de {mes} veio sem as UHs ocupadas no fim de semana"
+    quanto: "A ocupacao do mes usou so os dias uteis dessa pousada"
+    onde: "Boletim de Ocupacao Hoteleira (envio {envio_id})"
+    quem_age: "Pousada informante, com apoio da Secretaria"
+    proximo_passo: "Pedir a pousada o dado do fim de semana e reenviar o BOH corrigido"
+
+# Orgao responsavel por criterio do ICMS (usado no proximo passo da queda).
+orgaos:
+  Turismo: "Secult-MG"
+  Esportes: "SEDESE"
+  "Patrimônio Cultural": "IEPHA-MG"

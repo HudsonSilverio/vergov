@@ -42,14 +42,4 @@ CREATE TABLE IF NOT EXISTS tratada.ocupacao_hoteleira (
 CREATE INDEX IF NOT EXISTS idx_ocupacao_hoteleira_pousada
     ON tratada.ocupacao_hoteleira (pousada);
 
--- === VIEWS para secretaria de Cultura e Turismo ===
-
-CREATE OR REPLACE VIEW sec_cultura_turismo.v_atendimento_cat AS
-SELECT * FROM tratada.atendimento_cat;
-
-CREATE OR REPLACE VIEW sec_cultura_turismo.v_ocupacao_hoteleira AS
-SELECT * FROM tratada.ocupacao_hoteleira;
-
--- Permissoes
-GRANT SELECT ON sec_cultura_turismo.v_atendimento_cat TO sec_cultura_turismo_ro;
-GRANT SELECT ON sec_cultura_turismo.v_ocupacao_hoteleira TO sec_cultura_turismo_ro;
+-- As views da secretaria ficam em vergov/banco/views/ (decisao 012).

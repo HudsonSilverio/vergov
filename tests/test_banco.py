@@ -83,15 +83,21 @@ class TestDbtDimMunicipio:
         cursor = conexao.cursor()
         cursor.execute("SELECT count(*) FROM pronta.dim_municipio;")
         total = cursor.fetchone()[0]
-        assert total == 36
+        assert total == 853  # todos os municipios de MG (IBGE, decisao 018)
 
     def test_sjdr_presente(self, conexao):
-        """Sao Joao del-Rei (piloto) deve estar na dimensao."""
+        """Sao Joao del-Rei (piloto) deve estar na dimensao, com o nome oficial do IBGE."""
         cursor = conexao.cursor()
         cursor.execute("SELECT nome FROM pronta.dim_municipio WHERE cod_ibge = '3162500';")
         resultado = cursor.fetchone()
         assert resultado is not None
-        assert "Sao Joao del-Rei" in resultado[0]
+        assert resultado[0] == "São João del Rei"
+
+    def test_populacao_censo_2022(self, conexao):
+        """Tiradentes: 7.744 habitantes no Censo 2022 (demo, secao 1)."""
+        cursor = conexao.cursor()
+        cursor.execute("SELECT populacao FROM pronta.dim_municipio WHERE cod_ibge = '3168804';")
+        assert cursor.fetchone()[0] == 7744
 
 
 class TestMigracoes:

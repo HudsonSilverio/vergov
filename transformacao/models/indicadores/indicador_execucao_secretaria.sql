@@ -5,6 +5,8 @@
 
 select
     orcamento_id,
+    envio_id,
+    cod_ibge,
     exercicio,
     funcao,
     subfuncao,

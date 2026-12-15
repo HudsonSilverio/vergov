@@ -5,6 +5,8 @@
 
 select
     evento_id,
+    envio_id,
+    cod_ibge,
     nome,
     tipo,
     exercicio,

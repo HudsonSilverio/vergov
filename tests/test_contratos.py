@@ -166,9 +166,14 @@ class TestTabelasSilver:
         total = cursor.fetchone()[0]
         assert total > 0
 
-    def test_zero_rejeicoes(self, conexao):
+    def test_zero_rejeicoes_nas_fontes_publicas(self, conexao):
+        """Fonte publica nao pode ter linha rejeitada (o kit simulado planta rejeicoes
+        de proposito, como a ocupacao acima de 100% do T1)."""
         cursor = conexao.cursor()
-        cursor.execute("SELECT COUNT(*) FROM tratada.rejeicoes;")
+        cursor.execute(
+            "SELECT COUNT(*) FROM tratada.rejeicoes r "
+            "JOIN bruta.envios e ON e.envio_id = r.envio_id WHERE e.origem = 'publica';"
+        )
         total = cursor.fetchone()[0]
         assert total == 0
 

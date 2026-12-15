@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: stg_repasse_icms
+    description: "Repasse mensal de ICMS por criterio (Lei Robin Hood / FJP), todos os criterios; area_turismo marca os tres da area (var criterios_area_turismo)."
+    columns:
+      - name: repasse_id
+        tests: [unique, not_null]
+      - name: cod_ibge
+        tests: [not_null]
+      - name: criterio
+        tests: [not_null]
+      - name: valor_rs
+        tests: [not_null]
+
+  - name: stg_pontuacao_patrimonio
+    description: "Pontuacao do ICMS Patrimonio Cultural (IEPHA-MG) por municipio e exercicio; nome do PDF casado com o seed (chave_nome)."
+    columns:
+      - name: pontuacao_id
+        tests: [unique, not_null]
+      - name: cod_ibge
+        description: "Todo municipio do PDF precisa casar com o seed de MG."
+        tests: [not_null]
+
+  - name: stg_oferta_cadastur
+    description: "Prestadores PJ do Cadastur em MG (sem nome, endereco ou contato); municipio + UF casados com o seed."
+    columns:
+      - name: oferta_id
+        tests: [unique, not_null]
+      - name: cnpj
+        tests: [not_null]
+
+  - name: stg_emprego_caged
+    description: "Movimentacoes do Novo CAGED dos municipios da demo, com a atividade classificada pelo seed cnae_turismo."
+    columns:
+      - name: movimentacao_id
+        tests: [unique, not_null]
+      - name: cod_ibge
+        tests: [not_null]
+      - name: saldo
+        tests:
+          - accepted_values:
+              arguments:
+                values: [1, -1]
+                quote: false
+
+  - name: stg_prazo_conformidade
+    description: "Prazos de conformidade mantidos a mao, com fonte de cada data (planilha mais recente)."
+    columns:
+      - name: prazo_id
+        tests: [unique, not_null]
+      - name: fonte
+        tests: [not_null]
+      - name: situacao_fonte
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["confirmada", "a_confirmar"]
+
+  - name: stg_ocupacao_hoteleira
+    description: "Boletim de Ocupacao Hoteleira (BOH) por pousada e mes; arquivo corrigido substitui o mes (T2)."
+    columns:
+      - name: ocupacao_id
+        tests: [unique, not_null]
+      - name: ano_mes
+        tests: [not_null]
+
+  - name: stg_atendimento_cat
+    description: "Atendimentos diarios do CAT por tipo de publico e origem."
+    columns:
+      - name: atendimento_id
+        tests: [unique, not_null]
+      - name: data
+        tests: [not_null]

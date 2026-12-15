@@ -1,37 +1,854 @@
 cod_ibge,nome,uf,populacao,microrregiao
-3101631,Alfredo Vasconcelos,MG,6584,Barbacena
-3102902,Antonio Carlos,MG,11287,Barbacena
+3100104,Abadia dos Dourados,MG,6272,Patrocínio
+3100203,Abaeté,MG,22675,Três Marias
+3100302,Abre Campo,MG,13927,Manhuaçu
+3100401,Acaiaca,MG,3909,Ponte Nova
+3100500,Açucena,MG,8943,Ipatinga
+3100609,Água Boa,MG,12589,Peçanha
+3100708,Água Comprida,MG,2108,Uberaba
+3100807,Aguanil,MG,4357,Campo Belo
+3100906,Águas Formosas,MG,18448,Nanuque
+3101003,Águas Vermelhas,MG,14037,Salinas
+3101102,Aimorés,MG,25269,Aimorés
+3101201,Aiuruoca,MG,6233,Andrelândia
+3101300,Alagoa,MG,2749,São Lourenço
+3101409,Albertina,MG,2952,Poços de Caldas
+3101508,Além Paraíba,MG,30717,Cataguases
+3101607,Alfenas,MG,78970,Alfenas
+3101631,Alfredo Vasconcelos,MG,6931,Barbacena
+3101706,Almenara,MG,40364,Almenara
+3101805,Alpercata,MG,6903,Governador Valadares
+3101904,Alpinópolis,MG,18300,Passos
+3102001,Alterosa,MG,13915,Alfenas
+3102050,Alto Caparaó,MG,5795,Manhuaçu
+3102100,Alto Rio Doce,MG,10891,Viçosa
+3102209,Alvarenga,MG,3975,Aimorés
+3102308,Alvinópolis,MG,15059,Itabira
+3102407,Alvorada de Minas,MG,4159,Conceição do Mato Dentro
+3102506,Amparo do Serra,MG,4541,Viçosa
+3102605,Andradas,MG,40553,Poços de Caldas
+3102704,Cachoeira de Pajeú,MG,9110,Pedra Azul
+3102803,Andrelândia,MG,11927,Andrelândia
+3102852,Angelândia,MG,7718,Capelinha
+3102902,Antônio Carlos,MG,11095,Barbacena
+3103009,Antônio Dias,MG,9219,Ipatinga
+3103108,Antônio Prado de Minas,MG,1538,Muriaé
+3103207,Araçaí,MG,2181,Sete Lagoas
+3103306,Aracitaba,MG,2049,Juiz de Fora
+3103405,Araçuaí,MG,34297,Araçuaí
+3103504,Araguari,MG,117808,Uberlândia
+3103603,Arantina,MG,2915,Andrelândia
+3103702,Araponga,MG,8048,Viçosa
+3103751,Araporã,MG,8479,Uberlândia
+3103801,Arapuá,MG,2631,Patos de Minas
+3103900,Araújos,MG,9199,Bom Despacho
+3104007,Araxá,MG,111691,Araxá
+3104106,Arceburgo,MG,9177,São Sebastião do Paraíso
+3104205,Arcos,MG,41416,Formiga
+3104304,Areado,MG,13881,Alfenas
+3104403,Argirita,MG,2688,Cataguases
+3104452,Aricanduva,MG,4719,Capelinha
+3104502,Arinos,MG,17272,Unaí
+3104601,Astolfo Dutra,MG,14138,Ubá
+3104700,Ataléia,MG,13736,Teófilo Otoni
+3104809,Augusto de Lima,MG,4538,Curvelo
+3104908,Baependi,MG,18366,São Lourenço
+3105004,Baldim,MG,7492,Sete Lagoas
+3105103,Bambuí,MG,23546,Piuí
+3105202,Bandeira,MG,4741,Almenara
+3105301,Bandeira do Sul,MG,5943,Poços de Caldas
+3105400,Barão de Cocais,MG,30778,Itabira
+3105509,Barão do Monte Alto,MG,4964,Muriaé
 3105608,Barbacena,MG,125317,Barbacena
+3105707,Barra Longa,MG,5666,Ponte Nova
 3105905,Barroso,MG,20080,Barbacena
-3112208,Capela Nova,MG,4530,Barbacena
-3113107,Caranaiба,MG,3100,Barbacena
-3113206,Carandai,MG,24930,Barbacena
-3114600,Carrancas,MG,4019,Lavras
-3115201,Conceicao da Barra de Minas,MG,4100,Sao Joao del-Rei
-3119708,Coronel Xavier Chaves,MG,3400,Sao Joao del-Rei
-3121506,Desterro do Melo,MG,3155,Barbacena
-3123007,Dores de Campos,MG,10200,Sao Joao del-Rei
-3129400,Ibertioga,MG,5100,Barbacena
-3130408,Ijaci,MG,6572,Lavras
-3130804,Ingai,MG,2700,Lavras
-3134301,Itumirim,MG,5500,Lavras
-3134509,Itutinga,MG,3987,Lavras
-3137403,Lagoa Dourada,MG,13200,Sao Joao del-Rei
-3138203,Lavras,MG,98602,Lavras
-3138708,Luminarias,MG,5200,Lavras
-3139102,Madre de Deus de Minas,MG,5100,Sao Joao del-Rei
-3144508,Nazareno,MG,8000,Sao Joao del-Rei
-3144607,Nepomuceno,MG,25100,Lavras
-3150307,Piedade do Rio Grande,MG,4600,Sao Joao del-Rei
-3152709,Prados,MG,8800,Sao Joao del-Rei
-3154200,Resende Costa,MG,11400,Sao Joao del-Rei
-3154408,Ressaquinha,MG,5000,Barbacena
-3154705,Ribeirao Vermelho,MG,4100,Lavras
-3156106,Ritapolis,MG,5200,Sao Joao del-Rei
-3157302,Santa Barbara do Tugurio,MG,4800,Barbacena
-3157336,Santa Cruz de Minas,MG,8500,Sao Joao del-Rei
-3158706,Santana do Garambeu,MG,2200,Sao Joao del-Rei
-3162500,Sao Joao del-Rei,MG,90225,Sao Joao del-Rei
-3165008,Sao Tiago,MG,10800,Sao Joao del-Rei
-3166204,Senhora dos Remedios,MG,10600,Barbacena
-3168804,Tiradentes,MG,8012,Sao Joao del-Rei
+3106002,Bela Vista de Minas,MG,10167,Itabira
+3106101,Belmiro Braga,MG,3244,Juiz de Fora
+3106200,Belo Horizonte,MG,2315560,Belo Horizonte
+3106309,Belo Oriente,MG,23928,Ipatinga
+3106408,Belo Vale,MG,8627,Itaguara
+3106507,Berilo,MG,9826,Capelinha
+3106606,Bertópolis,MG,4451,Nanuque
+3106655,Berizal,MG,4201,Salinas
+3106705,Betim,MG,411846,Belo Horizonte
+3106804,Bias Fortes,MG,3361,Juiz de Fora
+3106903,Bicas,MG,13978,Juiz de Fora
+3107000,Biquinhas,MG,2383,Três Marias
+3107109,Boa Esperança,MG,39848,Varginha
+3107208,Bocaina de Minas,MG,5348,Andrelândia
+3107307,Bocaiúva,MG,48032,Bocaiúva
+3107406,Bom Despacho,MG,51737,Bom Despacho
+3107505,Bom Jardim de Minas,MG,6783,Andrelândia
+3107604,Bom Jesus da Penha,MG,4474,Passos
+3107703,Bom Jesus do Amparo,MG,5631,Itabira
+3107802,Bom Jesus do Galho,MG,14536,Caratinga
+3107901,Bom Repouso,MG,12649,Pouso Alegre
+3108008,Bom Sucesso,MG,17151,Oliveira
+3108107,Bonfim,MG,7434,Itaguara
+3108206,Bonfinópolis de Minas,MG,5528,Unaí
+3108255,Bonito de Minas,MG,10204,Januária
+3108305,Borda da Mata,MG,17404,Pouso Alegre
+3108404,Botelhos,MG,14828,Poços de Caldas
+3108503,Botumirim,MG,5790,Grão Mogol
+3108552,Brasilândia de Minas,MG,15020,Paracatu
+3108602,Brasília de Minas,MG,32025,Montes Claros
+3108701,Brás Pires,MG,4260,Viçosa
+3108800,Braúnas,MG,4441,Guanhães
+3108909,Brazópolis,MG,14246,Itajubá
+3109006,Brumadinho,MG,38915,Belo Horizonte
+3109105,Bueno Brandão,MG,10911,Pouso Alegre
+3109204,Buenópolis,MG,9150,Curvelo
+3109253,Bugre,MG,4041,Caratinga
+3109303,Buritis,MG,24030,Unaí
+3109402,Buritizeiro,MG,23910,Pirapora
+3109451,Cabeceira Grande,MG,6627,Unaí
+3109501,Cabo Verde,MG,11410,São Sebastião do Paraíso
+3109600,Cachoeira da Prata,MG,3693,Sete Lagoas
+3109709,Cachoeira de Minas,MG,11883,Santa Rita do Sapucaí
+3109808,Cachoeira Dourada,MG,2315,Ituiutaba
+3109907,Caetanópolis,MG,11435,Sete Lagoas
+3110004,Caeté,MG,38776,Belo Horizonte
+3110103,Caiana,MG,5304,Muriaé
+3110202,Cajuri,MG,4088,Viçosa
+3110301,Caldas,MG,14217,Poços de Caldas
+3110400,Camacho,MG,2838,Formiga
+3110509,Camanducaia,MG,26097,Pouso Alegre
+3110608,Cambuí,MG,29536,Pouso Alegre
+3110707,Cambuquira,MG,12313,São Lourenço
+3110806,Campanário,MG,2923,Governador Valadares
+3110905,Campanha,MG,15935,Varginha
+3111002,Campestre,MG,20696,Poços de Caldas
+3111101,Campina Verde,MG,18011,Frutal
+3111150,Campo Azul,MG,3714,Montes Claros
+3111200,Campo Belo,MG,52277,Campo Belo
+3111309,Campo do Meio,MG,11377,Varginha
+3111408,Campo Florido,MG,8466,Uberaba
+3111507,Campos Altos,MG,12979,Araxá
+3111606,Campos Gerais,MG,26105,Varginha
+3111705,Canaã,MG,4715,Viçosa
+3111804,Canápolis,MG,10608,Uberlândia
+3111903,Cana Verde,MG,5272,Campo Belo
+3112000,Candeias,MG,14001,Campo Belo
+3112059,Cantagalo,MG,3974,Peçanha
+3112109,Caparaó,MG,5048,Manhuaçu
+3112208,Capela Nova,MG,4362,Barbacena
+3112307,Capelinha,MG,39626,Capelinha
+3112406,Capetinga,MG,6562,Passos
+3112505,Capim Branco,MG,10663,Sete Lagoas
+3112604,Capinópolis,MG,14655,Ituiutaba
+3112653,Capitão Andrade,MG,4585,Governador Valadares
+3112703,Capitão Enéas,MG,14108,Montes Claros
+3112802,Capitólio,MG,10380,Passos
+3112901,Caputira,MG,8936,Manhuaçu
+3113008,Caraí,MG,19548,Araçuaí
+3113107,Caranaíba,MG,2933,Barbacena
+3113206,Carandaí,MG,23812,Barbacena
+3113305,Carangola,MG,31240,Muriaé
+3113404,Caratinga,MG,87360,Caratinga
+3113503,Carbonita,MG,8512,Capelinha
+3113602,Careaçu,MG,6816,Santa Rita do Sapucaí
+3113701,Carlos Chagas,MG,18615,Nanuque
+3113800,Carmésia,MG,2605,Guanhães
+3113909,Carmo da Cachoeira,MG,11547,Varginha
+3114006,Carmo da Mata,MG,11019,Oliveira
+3114105,Carmo de Minas,MG,13797,São Lourenço
+3114204,Carmo do Cajuru,MG,23479,Divinópolis
+3114303,Carmo do Paranaíba,MG,29011,Patos de Minas
+3114402,Carmo do Rio Claro,MG,20954,Alfenas
+3114501,Carmópolis de Minas,MG,18003,Oliveira
+3114550,Carneirinho,MG,9422,Frutal
+3114600,Carrancas,MG,4049,Lavras
+3114709,Carvalhópolis,MG,3341,Alfenas
+3114808,Carvalhos,MG,4422,Andrelândia
+3114907,Casa Grande,MG,2214,Conselheiro Lafaiete
+3115003,Cascalho Rico,MG,2712,Uberlândia
+3115102,Cássia,MG,17155,Passos
+3115201,Conceição da Barra de Minas,MG,3560,São João Del Rei
+3115300,Cataguases,MG,66261,Cataguases
+3115359,Catas Altas,MG,5473,Itabira
+3115409,Catas Altas da Noruega,MG,3110,Conselheiro Lafaiete
+3115458,Catuji,MG,7030,Teófilo Otoni
+3115474,Catuti,MG,4739,Janaúba
+3115508,Caxambu,MG,21056,São Lourenço
+3115607,Cedro do Abaeté,MG,1081,Três Marias
+3115706,Central de Minas,MG,6171,Mantena
+3115805,Centralina,MG,10207,Uberlândia
+3115904,Chácara,MG,3075,Juiz de Fora
+3116001,Chalé,MG,6075,Manhuaçu
+3116100,Chapada do Norte,MG,10337,Capelinha
+3116159,Chapada Gaúcha,MG,12355,Januária
+3116209,Chiador,MG,2800,Juiz de Fora
+3116308,Cipotânea,MG,5581,Viçosa
+3116407,Claraval,MG,4658,Passos
+3116506,Claro dos Poções,MG,7166,Montes Claros
+3116605,Cláudio,MG,30159,Divinópolis
+3116704,Coimbra,MG,7117,Viçosa
+3116803,Coluna,MG,8163,Guanhães
+3116902,Comendador Gomes,MG,2773,Frutal
+3117009,Comercinho,MG,6660,Pedra Azul
+3117108,Conceição da Aparecida,MG,10371,Alfenas
+3117207,Conceição das Pedras,MG,2772,Santa Rita do Sapucaí
+3117306,Conceição das Alagoas,MG,28381,Uberaba
+3117405,Conceição de Ipanema,MG,4409,Aimorés
+3117504,Conceição do Mato Dentro,MG,23163,Conceição do Mato Dentro
+3117603,Conceição do Pará,MG,5415,Divinópolis
+3117702,Conceição do Rio Verde,MG,12541,São Lourenço
+3117801,Conceição dos Ouros,MG,10880,Santa Rita do Sapucaí
+3117836,Cônego Marinho,MG,7237,Januária
+3117876,Confins,MG,7350,Belo Horizonte
+3117900,Congonhal,MG,11083,Pouso Alegre
+3118007,Congonhas,MG,52890,Conselheiro Lafaiete
+3118106,Congonhas do Norte,MG,4831,Conceição do Mato Dentro
+3118205,Conquista,MG,6694,Uberaba
+3118304,Conselheiro Lafaiete,MG,131621,Conselheiro Lafaiete
+3118403,Conselheiro Pena,MG,20824,Aimorés
+3118502,Consolação,MG,1563,Itajubá
+3118601,Contagem,MG,621863,Belo Horizonte
+3118700,Coqueiral,MG,9023,Varginha
+3118809,Coração de Jesus,MG,25377,Montes Claros
+3118908,Cordisburgo,MG,7547,Sete Lagoas
+3119005,Cordislândia,MG,3200,Santa Rita do Sapucaí
+3119104,Corinto,MG,23532,Curvelo
+3119203,Coroaci,MG,10884,Governador Valadares
+3119302,Coromandel,MG,28894,Patrocínio
+3119401,Coronel Fabriciano,MG,104736,Ipatinga
+3119500,Coronel Murta,MG,8200,Araçuaí
+3119609,Coronel Pacheco,MG,2762,Juiz de Fora
+3119708,Coronel Xavier Chaves,MG,3486,São João Del Rei
+3119807,Córrego Danta,MG,2960,Piuí
+3119906,Córrego do Bom Jesus,MG,4272,Pouso Alegre
+3119955,Córrego Fundo,MG,6133,Formiga
+3120003,Córrego Novo,MG,2875,Caratinga
+3120102,Couto de Magalhães de Minas,MG,4245,Diamantina
+3120151,Crisólita,MG,5265,Nanuque
+3120201,Cristais,MG,12197,Campo Belo
+3120300,Cristália,MG,5121,Grão Mogol
+3120409,Cristiano Otoni,MG,4667,Conselheiro Lafaiete
+3120508,Cristina,MG,10374,Itajubá
+3120607,Crucilândia,MG,5434,Itaguara
+3120706,Cruzeiro da Fortaleza,MG,3521,Patrocínio
+3120805,Cruzília,MG,15362,Andrelândia
+3120839,Cuparaque,MG,3983,Aimorés
+3120870,Curral de Dentro,MG,7406,Salinas
+3120904,Curvelo,MG,80665,Curvelo
+3121001,Datas,MG,5465,Diamantina
+3121100,Delfim Moreira,MG,7952,Itajubá
+3121209,Delfinópolis,MG,8393,Passos
+3121258,Delta,MG,10494,Uberaba
+3121308,Descoberto,MG,4928,Juiz de Fora
+3121407,Desterro de Entre Rios,MG,7653,Conselheiro Lafaiete
+3121506,Desterro do Melo,MG,2994,Barbacena
+3121605,Diamantina,MG,47702,Diamantina
+3121704,Diogo de Vasconcelos,MG,3549,Ouro Preto
+3121803,Dionísio,MG,6847,Itabira
+3121902,Divinésia,MG,4226,Ubá
+3122009,Divino,MG,20706,Muriaé
+3122108,Divino das Laranjeiras,MG,4178,Governador Valadares
+3122207,Divinolândia de Minas,MG,6516,Guanhães
+3122306,Divinópolis,MG,231091,Divinópolis
+3122355,Divisa Alegre,MG,6321,Salinas
+3122405,Divisa Nova,MG,5851,Alfenas
+3122454,Divisópolis,MG,10213,Almenara
+3122470,Dom Bosco,MG,3697,Unaí
+3122504,Dom Cavati,MG,4904,Caratinga
+3122603,Dom Joaquim,MG,4899,Conceição do Mato Dentro
+3122702,Dom Silvério,MG,5228,Ponte Nova
+3122801,Dom Viçoso,MG,3095,Itajubá
+3122900,Dona Euzébia,MG,6093,Cataguases
+3123007,Dores de Campos,MG,10007,São João Del Rei
+3123106,Dores de Guanhães,MG,5029,Guanhães
+3123205,Dores do Indaiá,MG,12630,Bom Despacho
+3123304,Dores do Turvo,MG,4987,Ubá
+3123403,Doresópolis,MG,1461,Piuí
+3123502,Douradoquara,MG,1829,Patrocínio
+3123528,Durandé,MG,7817,Manhuaçu
+3123601,Elói Mendes,MG,26336,Varginha
+3123700,Engenheiro Caldas,MG,13622,Governador Valadares
+3123809,Engenheiro Navarro,MG,6354,Bocaiúva
+3123858,Entre Folhas,MG,5179,Caratinga
+3123908,Entre Rios de Minas,MG,14746,Conselheiro Lafaiete
+3124005,Ervália,MG,20255,Viçosa
+3124104,Esmeraldas,MG,85598,Belo Horizonte
+3124203,Espera Feliz,MG,24102,Muriaé
+3124302,Espinosa,MG,30443,Janaúba
+3124401,Espírito Santo do Dourado,MG,6611,Pouso Alegre
+3124500,Estiva,MG,11502,Pouso Alegre
+3124609,Estrela Dalva,MG,2186,Cataguases
+3124708,Estrela do Indaiá,MG,2772,Bom Despacho
+3124807,Estrela do Sul,MG,6840,Patrocínio
+3124906,Eugenópolis,MG,10801,Muriaé
+3125002,Ewbank da Câmara,MG,3875,Juiz de Fora
+3125101,Extrema,MG,53482,Pouso Alegre
+3125200,Fama,MG,2578,Alfenas
+3125309,Faria Lemos,MG,3188,Muriaé
+3125408,Felício dos Santos,MG,5133,Diamantina
+3125507,São Gonçalo do Rio Preto,MG,3032,Diamantina
+3125606,Felisburgo,MG,6489,Almenara
+3125705,Felixlândia,MG,13978,Curvelo
+3125804,Fernandes Tourinho,MG,2789,Governador Valadares
+3125903,Ferros,MG,9590,Itabira
+3125952,Fervedouro,MG,10445,Muriaé
+3126000,Florestal,MG,8045,Pará de Minas
+3126109,Formiga,MG,68248,Formiga
+3126208,Formoso,MG,7949,Unaí
+3126307,Fortaleza de Minas,MG,3477,Passos
+3126406,Fortuna de Minas,MG,3093,Sete Lagoas
+3126505,Francisco Badaró,MG,7366,Capelinha
+3126604,Francisco Dumont,MG,4503,Bocaiúva
+3126703,Francisco Sá,MG,23476,Montes Claros
+3126752,Franciscópolis,MG,5034,Teófilo Otoni
+3126802,Frei Gaspar,MG,5640,Teófilo Otoni
+3126901,Frei Inocêncio,MG,8226,Governador Valadares
+3126950,Frei Lagonegro,MG,3391,Peçanha
+3127008,Fronteira,MG,14540,Frutal
+3127057,Fronteira dos Vales,MG,4345,Nanuque
+3127073,Fruta de Leite,MG,4647,Salinas
+3127107,Frutal,MG,58588,Frutal
+3127206,Funilândia,MG,4686,Sete Lagoas
+3127305,Galiléia,MG,6222,Governador Valadares
+3127339,Gameleiras,MG,4793,Janaúba
+3127354,Glaucilândia,MG,2928,Montes Claros
+3127370,Goiabeira,MG,2830,Aimorés
+3127388,Goianá,MG,4053,Juiz de Fora
+3127404,Gonçalves,MG,4727,Pouso Alegre
+3127503,Gonzaga,MG,5230,Guanhães
+3127602,Gouveia,MG,11331,Diamantina
+3127701,Governador Valadares,MG,257171,Governador Valadares
+3127800,Grão Mogol,MG,13901,Grão Mogol
+3127909,Grupiara,MG,1392,Patrocínio
+3128006,Guanhães,MG,32244,Guanhães
+3128105,Guapé,MG,13772,Varginha
+3128204,Guaraciaba,MG,9753,Ponte Nova
+3128253,Guaraciama,MG,5051,Bocaiúva
+3128303,Guaranésia,MG,19150,São Sebastião do Paraíso
+3128402,Guarani,MG,7714,Ubá
+3128501,Guarará,MG,3149,Juiz de Fora
+3128600,Guarda-Mor,MG,6539,Paracatu
+3128709,Guaxupé,MG,50911,São Sebastião do Paraíso
+3128808,Guidoval,MG,7131,Ubá
+3128907,Guimarânia,MG,8478,Patos de Minas
+3129004,Guiricema,MG,7778,Ubá
+3129103,Gurinhatã,MG,5192,Ituiutaba
+3129202,Heliodora,MG,6134,Santa Rita do Sapucaí
+3129301,Iapu,MG,12030,Caratinga
+3129400,Ibertioga,MG,5198,Barbacena
+3129509,Ibiá,MG,22229,Araxá
+3129608,Ibiaí,MG,6286,Pirapora
+3129657,Ibiracatu,MG,5081,Montes Claros
+3129707,Ibiraci,MG,10948,Passos
+3129806,Ibirité,MG,170537,Belo Horizonte
+3129905,Ibitiúra de Minas,MG,3365,Poços de Caldas
+3130002,Ibituruna,MG,2698,Oliveira
+3130051,Icaraí de Minas,MG,10677,Januária
+3130101,Igarapé,MG,45847,Belo Horizonte
+3130200,Igaratinga,MG,10830,Divinópolis
+3130309,Iguatama,MG,6826,Piuí
+3130408,Ijaci,MG,7003,Lavras
+3130507,Ilicínea,MG,12741,Varginha
+3130556,Imbé de Minas,MG,6986,Caratinga
+3130606,Inconfidentes,MG,7301,Poços de Caldas
+3130655,Indaiabira,MG,6346,Salinas
+3130705,Indianópolis,MG,6171,Uberlândia
+3130804,Ingaí,MG,2580,Lavras
+3130903,Inhapim,MG,22692,Caratinga
+3131000,Inhaúma,MG,6239,Sete Lagoas
+3131109,Inimutaba,MG,7371,Curvelo
+3131158,Ipaba,MG,17136,Caratinga
+3131208,Ipanema,MG,19522,Aimorés
+3131307,Ipatinga,MG,227731,Ipatinga
+3131406,Ipiaçu,MG,3775,Ituiutaba
+3131505,Ipuiúna,MG,9135,Pouso Alegre
+3131604,Iraí de Minas,MG,7180,Patrocínio
+3131703,Itabira,MG,113343,Itabira
+3131802,Itabirinha,MG,10362,Mantena
+3131901,Itabirito,MG,53365,Ouro Preto
+3132008,Itacambira,MG,4252,Grão Mogol
+3132107,Itacarambi,MG,17208,Januária
+3132206,Itaguara,MG,13846,Itaguara
+3132305,Itaipé,MG,10463,Teófilo Otoni
+3132404,Itajubá,MG,93073,Itajubá
+3132503,Itamarandiba,MG,32948,Capelinha
+3132602,Itamarati de Minas,MG,3690,Cataguases
+3132701,Itambacuri,MG,21042,Governador Valadares
+3132800,Itambé do Mato Dentro,MG,2142,Conceição do Mato Dentro
+3132909,Itamogi,MG,10770,São Sebastião do Paraíso
+3133006,Itamonte,MG,14786,São Lourenço
+3133105,Itanhandu,MG,15236,São Lourenço
+3133204,Itanhomi,MG,11128,Governador Valadares
+3133303,Itaobim,MG,19151,Pedra Azul
+3133402,Itapagipe,MG,13690,Frutal
+3133501,Itapecerica,MG,21046,Formiga
+3133600,Itapeva,MG,12692,Pouso Alegre
+3133709,Itatiaiuçu,MG,12966,Itaguara
+3133758,Itaú de Minas,MG,14406,Passos
+3133808,Itaúna,MG,97669,Divinópolis
+3133907,Itaverava,MG,5642,Conselheiro Lafaiete
+3134004,Itinga,MG,13745,Araçuaí
+3134103,Itueta,MG,6055,Aimorés
+3134202,Ituiutaba,MG,102217,Ituiutaba
+3134301,Itumirim,MG,6638,Lavras
+3134400,Iturama,MG,38295,Frutal
+3134509,Itutinga,MG,4217,Lavras
+3134608,Jaboticatubas,MG,20406,Sete Lagoas
+3134707,Jacinto,MG,11042,Almenara
+3134806,Jacuí,MG,7495,São Sebastião do Paraíso
+3134905,Jacutinga,MG,25525,Poços de Caldas
+3135001,Jaguaraçu,MG,3092,Ipatinga
+3135050,Jaíba,MG,37660,Janaúba
+3135076,Jampruca,MG,4296,Governador Valadares
+3135100,Janaúba,MG,70699,Janaúba
+3135209,Januária,MG,65150,Januária
+3135308,Japaraíba,MG,4506,Bom Despacho
+3135357,Japonvar,MG,8127,Montes Claros
+3135407,Jeceaba,MG,6197,Itaguara
+3135456,Jenipapo de Minas,MG,6100,Capelinha
+3135506,Jequeri,MG,12419,Ponte Nova
+3135605,Jequitaí,MG,6484,Pirapora
+3135704,Jequitibá,MG,5883,Sete Lagoas
+3135803,Jequitinhonha,MG,24007,Almenara
+3135902,Jesuânia,MG,5138,São Lourenço
+3136009,Joaíma,MG,13888,Almenara
+3136108,Joanésia,MG,4329,Ipatinga
+3136207,João Monlevade,MG,80187,Itabira
+3136306,João Pinheiro,MG,46801,Paracatu
+3136405,Joaquim Felício,MG,3854,Curvelo
+3136504,Jordânia,MG,10304,Almenara
+3136520,José Gonçalves de Minas,MG,3969,Capelinha
+3136553,José Raydan,MG,4268,Peçanha
+3136579,Josenópolis,MG,3630,Grão Mogol
+3136603,Nova União,MG,5909,Itabira
+3136652,Juatuba,MG,30716,Belo Horizonte
+3136702,Juiz de Fora,MG,540756,Juiz de Fora
+3136801,Juramento,MG,3768,Montes Claros
+3136900,Juruaia,MG,11084,São Sebastião do Paraíso
+3136959,Juvenília,MG,5789,Januária
+3137007,Ladainha,MG,14383,Teófilo Otoni
+3137106,Lagamar,MG,6631,Paracatu
+3137205,Lagoa da Prata,MG,51412,Bom Despacho
+3137304,Lagoa dos Patos,MG,3313,Pirapora
+3137403,Lagoa Dourada,MG,12769,São João Del Rei
+3137502,Lagoa Formosa,MG,18904,Patos de Minas
+3137536,Lagoa Grande,MG,8969,Paracatu
+3137601,Lagoa Santa,MG,75145,Belo Horizonte
+3137700,Lajinha,MG,20835,Manhuaçu
+3137809,Lambari,MG,20414,São Lourenço
+3137908,Lamim,MG,3184,Viçosa
+3138005,Laranjal,MG,5963,Cataguases
+3138104,Lassance,MG,7124,Pirapora
+3138203,Lavras,MG,104761,Lavras
+3138302,Leandro Ferreira,MG,3199,Bom Despacho
+3138351,Leme do Prado,MG,4341,Capelinha
+3138401,Leopoldina,MG,51145,Cataguases
+3138500,Liberdade,MG,4737,Andrelândia
+3138609,Lima Duarte,MG,17221,Juiz de Fora
+3138625,Limeira do Oeste,MG,8687,Frutal
+3138658,Lontra,MG,8790,Montes Claros
+3138674,Luisburgo,MG,6956,Manhuaçu
+3138682,Luislândia,MG,6210,Montes Claros
+3138708,Luminárias,MG,5586,Lavras
+3138807,Luz,MG,17875,Bom Despacho
+3138906,Machacalis,MG,6487,Nanuque
+3139003,Machado,MG,37684,Alfenas
+3139102,Madre de Deus de Minas,MG,5191,São João Del Rei
+3139201,Malacacheta,MG,17516,Teófilo Otoni
+3139250,Mamonas,MG,5997,Janaúba
+3139300,Manga,MG,18886,Januária
+3139409,Manhuaçu,MG,91886,Manhuaçu
+3139508,Manhumirim,MG,20613,Manhuaçu
+3139607,Mantena,MG,26535,Mantena
+3139706,Maravilhas,MG,7333,Sete Lagoas
+3139805,Mar de Espanha,MG,12721,Juiz de Fora
+3139904,Maria da Fé,MG,14247,Itajubá
+3140001,Mariana,MG,61387,Ouro Preto
+3140100,Marilac,MG,4224,Governador Valadares
+3140159,Mário Campos,MG,15900,Belo Horizonte
+3140209,Maripá de Minas,MG,3387,Juiz de Fora
+3140308,Marliéria,MG,4592,Ipatinga
+3140407,Marmelópolis,MG,3200,Itajubá
+3140506,Martinho Campos,MG,14003,Bom Despacho
+3140530,Martins Soares,MG,8396,Manhuaçu
+3140555,Mata Verde,MG,9112,Almenara
+3140605,Materlândia,MG,3963,Guanhães
+3140704,Mateus Leme,MG,37841,Belo Horizonte
+3140803,Matias Barbosa,MG,14121,Juiz de Fora
+3140852,Matias Cardoso,MG,8895,Januária
+3140902,Matipó,MG,18552,Manhuaçu
+3141009,Mato Verde,MG,12038,Janaúba
+3141108,Matozinhos,MG,37618,Sete Lagoas
+3141207,Matutina,MG,3814,Patos de Minas
+3141306,Medeiros,MG,3900,Piuí
+3141405,Medina,MG,20156,Pedra Azul
+3141504,Mendes Pimentel,MG,5606,Mantena
+3141603,Mercês,MG,10373,Ubá
+3141702,Mesquita,MG,5040,Ipatinga
+3141801,Minas Novas,MG,24405,Capelinha
+3141900,Minduri,MG,3741,Andrelândia
+3142007,Mirabela,MG,13651,Montes Claros
+3142106,Miradouro,MG,8968,Muriaé
+3142205,Miraí,MG,13633,Muriaé
+3142254,Miravânia,MG,3985,Januária
+3142304,Moeda,MG,5125,Itaguara
+3142403,Moema,MG,7548,Bom Despacho
+3142502,Monjolos,MG,2169,Curvelo
+3142601,Monsenhor Paulo,MG,8340,Varginha
+3142700,Montalvânia,MG,14060,Januária
+3142809,Monte Alegre de Minas,MG,20170,Uberlândia
+3142908,Monte Azul,MG,20328,Janaúba
+3143005,Monte Belo,MG,13046,São Sebastião do Paraíso
+3143104,Monte Carmelo,MG,47692,Patrocínio
+3143153,Monte Formoso,MG,4381,Almenara
+3143203,Monte Santo de Minas,MG,20890,São Sebastião do Paraíso
+3143302,Montes Claros,MG,414240,Montes Claros
+3143401,Monte Sião,MG,24089,Poços de Caldas
+3143450,Montezuma,MG,6888,Salinas
+3143500,Morada Nova de Minas,MG,9067,Três Marias
+3143609,Morro da Garça,MG,2411,Curvelo
+3143708,Morro do Pilar,MG,3133,Conceição do Mato Dentro
+3143807,Munhoz,MG,7451,Pouso Alegre
+3143906,Muriaé,MG,104108,Muriaé
+3144003,Mutum,MG,27635,Aimorés
+3144102,Muzambinho,MG,21891,São Sebastião do Paraíso
+3144201,Nacip Raydan,MG,2459,Governador Valadares
+3144300,Nanuque,MG,35038,Nanuque
+3144359,Naque,MG,6303,Ipatinga
+3144375,Natalândia,MG,3520,Unaí
+3144409,Natércia,MG,4691,Santa Rita do Sapucaí
+3144508,Nazareno,MG,8179,São João Del Rei
+3144607,Nepomuceno,MG,25018,Lavras
+3144656,Ninheira,MG,10588,Salinas
+3144672,Nova Belém,MG,3151,Mantena
+3144706,Nova Era,MG,17438,Itabira
+3144805,Nova Lima,MG,111697,Belo Horizonte
+3144904,Nova Módica,MG,3663,Governador Valadares
+3145000,Nova Ponte,MG,14598,Araxá
+3145059,Nova Porteirinha,MG,6706,Janaúba
+3145109,Nova Resende,MG,16387,São Sebastião do Paraíso
+3145208,Nova Serrana,MG,105552,Divinópolis
+3145307,Novo Cruzeiro,MG,26975,Araçuaí
+3145356,Novo Oriente de Minas,MG,10275,Teófilo Otoni
+3145372,Novorizonte,MG,4571,Salinas
+3145406,Olaria,MG,1945,Juiz de Fora
+3145455,Olhos-d'Água,MG,5385,Bocaiúva
+3145505,Olímpio Noronha,MG,2555,São Lourenço
+3145604,Oliveira,MG,39262,Oliveira
+3145703,Oliveira Fortes,MG,2027,Juiz de Fora
+3145802,Onça de Pitangui,MG,2969,Pará de Minas
+3145851,Oratórios,MG,4917,Ponte Nova
+3145877,Orizânia,MG,8437,Muriaé
+3145901,Ouro Branco,MG,38724,Conselheiro Lafaiete
+3146008,Ouro Fino,MG,32094,Poços de Caldas
+3146107,Ouro Preto,MG,74821,Ouro Preto
+3146206,Ouro Verde de Minas,MG,5757,Teófilo Otoni
+3146255,Padre Carvalho,MG,5058,Grão Mogol
+3146305,Padre Paraíso,MG,17334,Araçuaí
+3146404,Paineiras,MG,4224,Três Marias
+3146503,Pains,MG,8142,Formiga
+3146552,Pai Pedro,MG,5551,Janaúba
+3146602,Paiva,MG,1474,Juiz de Fora
+3146701,Palma,MG,5707,Cataguases
+3146750,Palmópolis,MG,6301,Almenara
+3146909,Papagaios,MG,13920,Sete Lagoas
+3147006,Paracatu,MG,94023,Paracatu
+3147105,Pará de Minas,MG,97139,Pará de Minas
+3147204,Paraguaçu,MG,21723,Alfenas
+3147303,Paraisópolis,MG,20445,Itajubá
+3147402,Paraopeba,MG,24107,Sete Lagoas
+3147501,Passabém,MG,1600,Conceição do Mato Dentro
+3147600,Passa Quatro,MG,15515,São Lourenço
+3147709,Passa Tempo,MG,8473,Oliveira
+3147808,Passa Vinte,MG,2233,Andrelândia
+3147907,Passos,MG,111939,Passos
+3147956,Patis,MG,4837,Montes Claros
+3148004,Patos de Minas,MG,159235,Patos de Minas
+3148103,Patrocínio,MG,89826,Patrocínio
+3148202,Patrocínio do Muriaé,MG,5576,Muriaé
+3148301,Paula Cândido,MG,8659,Viçosa
+3148400,Paulistas,MG,4389,Guanhães
+3148509,Pavão,MG,8047,Teófilo Otoni
+3148608,Peçanha,MG,17446,Peçanha
+3148707,Pedra Azul,MG,24410,Pedra Azul
+3148756,Pedra Bonita,MG,7320,Manhuaçu
+3148806,Pedra do Anta,MG,3311,Viçosa
+3148905,Pedra do Indaiá,MG,4112,Formiga
+3149002,Pedra Dourada,MG,2757,Muriaé
+3149101,Pedralva,MG,10760,Santa Rita do Sapucaí
+3149150,Pedras de Maria da Cruz,MG,10433,Januária
+3149200,Pedrinópolis,MG,3344,Araxá
+3149309,Pedro Leopoldo,MG,62580,Belo Horizonte
+3149408,Pedro Teixeira,MG,1810,Juiz de Fora
+3149507,Pequeri,MG,3351,Juiz de Fora
+3149606,Pequi,MG,4155,Sete Lagoas
+3149705,Perdigão,MG,12268,Divinópolis
+3149804,Perdizes,MG,17151,Araxá
+3149903,Perdões,MG,21384,Campo Belo
+3149952,Periquito,MG,6553,Ipatinga
+3150000,Pescador,MG,3570,Governador Valadares
+3150109,Piau,MG,2796,Juiz de Fora
+3150158,Piedade de Caratinga,MG,8529,Caratinga
+3150208,Piedade de Ponte Nova,MG,3976,Ponte Nova
+3150307,Piedade do Rio Grande,MG,4604,São João Del Rei
+3150406,Piedade dos Gerais,MG,5019,Itaguara
+3150505,Pimenta,MG,8563,Formiga
+3150539,Pingo-d'Água,MG,4706,Caratinga
+3150570,Pintópolis,MG,7084,Januária
+3150604,Piracema,MG,6700,Oliveira
+3150703,Pirajuba,MG,5537,Frutal
+3150802,Piranga,MG,17018,Viçosa
+3150901,Piranguçu,MG,6041,Itajubá
+3151008,Piranguinho,MG,9120,Itajubá
+3151107,Pirapetinga,MG,11077,Cataguases
+3151206,Pirapora,MG,55606,Pirapora
+3151305,Piraúba,MG,11610,Ubá
+3151404,Pitangui,MG,26685,Pará de Minas
+3151503,Piumhi,MG,36062,Piuí
+3151602,Planura,MG,11145,Frutal
+3151701,Poço Fundo,MG,16390,Alfenas
+3151800,Poços de Caldas,MG,163742,Poços de Caldas
+3151909,Pocrane,MG,8350,Aimorés
+3152006,Pompéu,MG,31047,Três Marias
+3152105,Ponte Nova,MG,57776,Ponte Nova
+3152131,Ponto Chique,MG,3747,Montes Claros
+3152170,Ponto dos Volantes,MG,10883,Araçuaí
+3152204,Porteirinha,MG,37438,Janaúba
+3152303,Porto Firme,MG,10569,Viçosa
+3152402,Poté,MG,13666,Teófilo Otoni
+3152501,Pouso Alegre,MG,152217,Pouso Alegre
+3152600,Pouso Alto,MG,6566,São Lourenço
+3152709,Prados,MG,9048,São João Del Rei
+3152808,Prata,MG,28342,Uberlândia
+3152907,Pratápolis,MG,8406,Passos
+3153004,Pratinha,MG,3559,Araxá
+3153103,Presidente Bernardes,MG,4850,Viçosa
+3153202,Presidente Juscelino,MG,3465,Curvelo
+3153301,Presidente Kubitschek,MG,3071,Diamantina
+3153400,Presidente Olegário,MG,18765,Paracatu
+3153509,Alto Jequitibá,MG,8397,Manhuaçu
+3153608,Prudente de Morais,MG,11466,Sete Lagoas
+3153707,Quartel Geral,MG,3179,Bom Despacho
+3153806,Queluzito,MG,1770,Conselheiro Lafaiete
+3153905,Raposos,MG,16279,Belo Horizonte
+3154002,Raul Soares,MG,23423,Ponte Nova
+3154101,Recreio,MG,11007,Cataguases
+3154150,Reduto,MG,7848,Manhuaçu
+3154200,Resende Costa,MG,11230,São João Del Rei
+3154309,Resplendor,MG,17226,Aimorés
+3154408,Ressaquinha,MG,4548,Barbacena
+3154457,Riachinho,MG,6863,Pirapora
+3154507,Riacho dos Machados,MG,8756,Janaúba
+3154606,Ribeirão das Neves,MG,329794,Belo Horizonte
+3154705,Ribeirão Vermelho,MG,4080,Lavras
+3154804,Rio Acima,MG,10261,Belo Horizonte
+3154903,Rio Casca,MG,12789,Ponte Nova
+3155009,Rio Doce,MG,2484,Ponte Nova
+3155108,Rio do Prado,MG,4639,Almenara
+3155207,Rio Espera,MG,5429,Viçosa
+3155306,Rio Manso,MG,5568,Itaguara
+3155405,Rio Novo,MG,8518,Juiz de Fora
+3155504,Rio Paranaíba,MG,14532,Patos de Minas
+3155603,Rio Pardo de Minas,MG,28271,Salinas
+3155702,Rio Piracicaba,MG,14631,Itabira
+3155801,Rio Pomba,MG,17443,Ubá
+3155900,Rio Preto,MG,5141,Juiz de Fora
+3156007,Rio Vermelho,MG,12641,Conceição do Mato Dentro
+3156106,Ritápolis,MG,4994,São João Del Rei
+3156205,Rochedo de Minas,MG,2291,Juiz de Fora
+3156304,Rodeiro,MG,8664,Ubá
+3156403,Romaria,MG,3386,Patrocínio
+3156452,Rosário da Limeira,MG,4734,Muriaé
+3156502,Rubelita,MG,5679,Salinas
+3156601,Rubim,MG,10298,Almenara
+3156700,Sabará,MG,129380,Belo Horizonte
+3156809,Sabinópolis,MG,14240,Guanhães
+3156908,Sacramento,MG,26670,Araxá
+3157005,Salinas,MG,40178,Salinas
+3157104,Salto da Divisa,MG,6110,Almenara
+3157203,Santa Bárbara,MG,30466,Itabira
+3157252,Santa Bárbara do Leste,MG,8458,Caratinga
+3157278,Santa Bárbara do Monte Verde,MG,3095,Juiz de Fora
+3157302,Santa Bárbara do Tugúrio,MG,4208,Barbacena
+3157336,Santa Cruz de Minas,MG,8109,São João Del Rei
+3157377,Santa Cruz de Salinas,MG,3910,Salinas
+3157401,Santa Cruz do Escalvado,MG,4673,Ponte Nova
+3157500,Santa Efigênia de Minas,MG,4039,Guanhães
+3157609,Santa Fé de Minas,MG,3522,Pirapora
+3157658,Santa Helena de Minas,MG,5938,Nanuque
+3157708,Santa Juliana,MG,15734,Araxá
+3157807,Santa Luzia,MG,219132,Belo Horizonte
+3157906,Santa Margarida,MG,16395,Manhuaçu
+3158003,Santa Maria de Itabira,MG,10485,Itabira
+3158102,Santa Maria do Salto,MG,4755,Almenara
+3158201,Santa Maria do Suaçuí,MG,12788,Peçanha
+3158300,Santana da Vargem,MG,6691,Varginha
+3158409,Santana de Cataguases,MG,3489,Cataguases
+3158508,Santana de Pirapama,MG,7030,Sete Lagoas
+3158607,Santana do Deserto,MG,3747,Juiz de Fora
+3158706,Santana do Garambéu,MG,2137,São João Del Rei
+3158805,Santana do Jacaré,MG,4214,Campo Belo
+3158904,Santana do Manhuaçu,MG,8987,Manhuaçu
+3158953,Santana do Paraíso,MG,44800,Ipatinga
+3159001,Santana do Riacho,MG,5313,Sete Lagoas
+3159100,Santana dos Montes,MG,3469,Conselheiro Lafaiete
+3159209,Santa Rita de Caldas,MG,8460,Poços de Caldas
+3159308,Santa Rita de Jacutinga,MG,4755,Juiz de Fora
+3159357,Santa Rita de Minas,MG,6773,Caratinga
+3159407,Santa Rita de Ibitipoca,MG,3301,Juiz de Fora
+3159506,Santa Rita do Itueto,MG,5826,Aimorés
+3159605,Santa Rita do Sapucaí,MG,40635,Santa Rita do Sapucaí
+3159704,Santa Rosa da Serra,MG,3382,Patos de Minas
+3159803,Santa Vitória,MG,20973,Ituiutaba
+3159902,Santo Antônio do Amparo,MG,17285,Oliveira
+3160009,Santo Antônio do Aventureiro,MG,3769,Cataguases
+3160108,Santo Antônio do Grama,MG,4229,Ponte Nova
+3160207,Santo Antônio do Itambé,MG,3915,Conceição do Mato Dentro
+3160306,Santo Antônio do Jacinto,MG,10327,Almenara
+3160405,Santo Antônio do Monte,MG,27295,Divinópolis
+3160454,Santo Antônio do Retiro,MG,6629,Salinas
+3160504,Santo Antônio do Rio Abaixo,MG,1808,Conceição do Mato Dentro
+3160603,Santo Hipólito,MG,2717,Curvelo
+3160702,Santos Dumont,MG,42406,Juiz de Fora
+3160801,São Bento Abade,MG,4713,Varginha
+3160900,São Brás do Suaçuí,MG,3989,Conselheiro Lafaiete
+3160959,São Domingos das Dores,MG,5626,Caratinga
+3161007,São Domingos do Prata,MG,17392,Itabira
+3161056,São Félix de Minas,MG,3200,Mantena
+3161106,São Francisco,MG,52762,Januária
+3161205,São Francisco de Paula,MG,6187,Oliveira
+3161304,São Francisco de Sales,MG,5732,Frutal
+3161403,São Francisco do Glória,MG,4800,Muriaé
+3161502,São Geraldo,MG,10282,Ubá
+3161601,São Geraldo da Piedade,MG,3305,Governador Valadares
+3161650,São Geraldo do Baixio,MG,3143,Governador Valadares
+3161700,São Gonçalo do Abaeté,MG,7375,Paracatu
+3161809,São Gonçalo do Pará,MG,11770,Divinópolis
+3161908,São Gonçalo do Rio Abaixo,MG,11850,Itabira
+3162005,São Gonçalo do Sapucaí,MG,23959,Santa Rita do Sapucaí
+3162104,São Gotardo,MG,40910,Patos de Minas
+3162203,São João Batista do Glória,MG,7652,Passos
+3162252,São João da Lagoa,MG,4822,Montes Claros
+3162302,São João da Mata,MG,2914,Santa Rita do Sapucaí
+3162401,São João da Ponte,MG,23930,Montes Claros
+3162450,São João das Missões,MG,13024,Januária
+3162500,São João del Rei,MG,90225,São João Del Rei
+3162559,São João do Manhuaçu,MG,11246,Manhuaçu
+3162575,São João do Manteninha,MG,5331,Mantena
+3162609,São João do Oriente,MG,7070,Caratinga
+3162658,São João do Pacuí,MG,3972,Montes Claros
+3162708,São João do Paraíso,MG,23910,Salinas
+3162807,São João Evangelista,MG,15315,Guanhães
+3162906,São João Nepomuceno,MG,25565,Juiz de Fora
+3162922,São Joaquim de Bicas,MG,34348,Belo Horizonte
+3162948,São José da Barra,MG,7793,Passos
+3162955,São José da Lapa,MG,26090,Belo Horizonte
+3163003,São José da Safira,MG,3806,Governador Valadares
+3163102,São José da Varginha,MG,4536,Pará de Minas
+3163201,São José do Alegre,MG,4133,Santa Rita do Sapucaí
+3163300,São José do Divino,MG,3464,Governador Valadares
+3163409,São José do Goiabal,MG,5396,Itabira
+3163508,São José do Jacuri,MG,6197,Peçanha
+3163607,São José do Mantimento,MG,2753,Manhuaçu
+3163706,São Lourenço,MG,44798,São Lourenço
+3163805,São Miguel do Anta,MG,6334,Viçosa
+3163904,São Pedro da União,MG,4885,São Sebastião do Paraíso
+3164001,São Pedro dos Ferros,MG,7166,Ponte Nova
+3164100,São Pedro do Suaçuí,MG,5103,Peçanha
+3164209,São Romão,MG,10315,Pirapora
+3164308,São Roque de Minas,MG,7129,Piuí
+3164407,São Sebastião da Bela Vista,MG,6387,Santa Rita do Sapucaí
+3164431,São Sebastião da Vargem Alegre,MG,3113,Muriaé
+3164472,São Sebastião do Anta,MG,6194,Caratinga
+3164506,São Sebastião do Maranhão,MG,10079,Peçanha
+3164605,São Sebastião do Oeste,MG,8815,Divinópolis
+3164704,São Sebastião do Paraíso,MG,71796,São Sebastião do Paraíso
+3164803,São Sebastião do Rio Preto,MG,1259,Conceição do Mato Dentro
+3164902,São Sebastião do Rio Verde,MG,2300,São Lourenço
+3165008,São Tiago,MG,11192,São João Del Rei
+3165107,São Tomás de Aquino,MG,6740,São Sebastião do Paraíso
+3165206,São Tomé das Letras,MG,6904,Varginha
+3165305,São Vicente de Minas,MG,6804,Andrelândia
+3165404,Sapucaí-Mirim,MG,6311,Pouso Alegre
+3165503,Sardoá,MG,5104,Guanhães
+3165537,Sarzedo,MG,36844,Belo Horizonte
+3165552,Setubinha,MG,9917,Teófilo Otoni
+3165560,Sem-Peixe,MG,2433,Ponte Nova
+3165578,Senador Amaral,MG,6206,Pouso Alegre
+3165602,Senador Cortes,MG,2240,Juiz de Fora
+3165701,Senador Firmino,MG,7716,Ubá
+3165800,Senador José Bento,MG,2068,Pouso Alegre
+3165909,Senador Modestino Gonçalves,MG,4008,Diamantina
+3166006,Senhora de Oliveira,MG,5483,Viçosa
+3166105,Senhora do Porto,MG,3067,Guanhães
+3166204,Senhora dos Remédios,MG,10384,Barbacena
+3166303,Sericita,MG,7345,Ponte Nova
+3166402,Seritinga,MG,1819,Andrelândia
+3166501,Serra Azul de Minas,MG,3792,Conceição do Mato Dentro
+3166600,Serra da Saudade,MG,833,Bom Despacho
+3166709,Serra dos Aimorés,MG,6944,Nanuque
+3166808,Serra do Salitre,MG,11801,Patrocínio
+3166907,Serrania,MG,7621,Alfenas
+3166956,Serranópolis de Minas,MG,4399,Janaúba
+3167004,Serranos,MG,1990,Andrelândia
+3167103,Serro,MG,21952,Conceição do Mato Dentro
+3167202,Sete Lagoas,MG,227397,Sete Lagoas
+3167301,Silveirânia,MG,2323,Ubá
+3167400,Silvianópolis,MG,6179,Santa Rita do Sapucaí
+3167509,Simão Pereira,MG,2947,Juiz de Fora
+3167608,Simonésia,MG,19750,Manhuaçu
+3167707,Sobrália,MG,5137,Governador Valadares
+3167806,Soledade de Minas,MG,5613,São Lourenço
+3167905,Tabuleiro,MG,4014,Ubá
+3168002,Taiobeiras,MG,33050,Salinas
+3168051,Taparuba,MG,3387,Aimorés
+3168101,Tapira,MG,4118,Araxá
+3168200,Tapiraí,MG,1690,Piuí
+3168309,Taquaraçu de Minas,MG,4224,Itabira
+3168408,Tarumirim,MG,14709,Caratinga
+3168507,Teixeiras,MG,12255,Viçosa
+3168606,Teófilo Otoni,MG,137418,Teófilo Otoni
+3168705,Timóteo,MG,81579,Ipatinga
+3168804,Tiradentes,MG,7744,São João Del Rei
+3168903,Tiros,MG,7883,Patos de Minas
+3169000,Tocantins,MG,16185,Ubá
+3169059,Tocos do Moji,MG,3826,Pouso Alegre
+3169109,Toledo,MG,7214,Pouso Alegre
+3169208,Tombos,MG,8609,Muriaé
+3169307,Três Corações,MG,75485,Varginha
+3169356,Três Marias,MG,28895,Três Marias
+3169406,Três Pontas,MG,55255,Varginha
+3169505,Tumiritinga,MG,5886,Governador Valadares
+3169604,Tupaciguara,MG,25470,Uberlândia
+3169703,Turmalina,MG,20000,Capelinha
+3169802,Turvolândia,MG,4935,Santa Rita do Sapucaí
+3169901,Ubá,MG,103365,Ubá
+3170008,Ubaí,MG,11708,Montes Claros
+3170057,Ubaporanga,MG,13017,Caratinga
+3170107,Uberaba,MG,337836,Uberaba
+3170206,Uberlândia,MG,713224,Uberlândia
+3170305,Umburatiba,MG,2684,Nanuque
+3170404,Unaí,MG,86619,Unaí
+3170438,União de Minas,MG,3828,Frutal
+3170479,Uruana de Minas,MG,3282,Unaí
+3170503,Urucânia,MG,10600,Ponte Nova
+3170529,Urucuia,MG,17479,Januária
+3170578,Vargem Alegre,MG,5780,Caratinga
+3170602,Vargem Bonita,MG,2158,Piuí
+3170651,Vargem Grande do Rio Pardo,MG,4633,Salinas
+3170701,Varginha,MG,136467,Varginha
+3170750,Varjão de Minas,MG,6969,Paracatu
+3170800,Várzea da Palma,MG,33744,Pirapora
+3170909,Varzelândia,MG,18840,Montes Claros
+3171006,Vazante,MG,19975,Paracatu
+3171030,Verdelândia,MG,7672,Montes Claros
+3171071,Veredinha,MG,5181,Capelinha
+3171105,Veríssimo,MG,3411,Uberaba
+3171154,Vermelho Novo,MG,4899,Ponte Nova
+3171204,Vespasiano,MG,129246,Belo Horizonte
+3171303,Viçosa,MG,76430,Viçosa
+3171402,Vieiras,MG,3700,Muriaé
+3171501,Mathias Lobato,MG,3038,Governador Valadares
+3171600,Virgem da Lapa,MG,11804,Araçuaí
+3171709,Virgínia,MG,8908,Itajubá
+3171808,Virginópolis,MG,10314,Guanhães
+3171907,Virgolândia,MG,4552,Governador Valadares
+3172004,Visconde do Rio Branco,MG,39160,Ubá
+3172103,Volta Grande,MG,4443,Cataguases
+3172202,Wenceslau Braz,MG,2356,Itajubá

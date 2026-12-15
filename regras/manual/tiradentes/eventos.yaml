@@ -6,7 +6,7 @@ versao: 1
 tipo_dado: evento
 
 assinatura:
-  formato: csv
+  formato: [csv, xlsx]
   campos_obrigatorios:
     - nome
     - tipo
@@ -27,5 +27,11 @@ mapeamento:
   local: local
   status: status
 
+ignorar_linhas:
+  - campo: evento_id
+    contem: ["DADO SIMULADO"]
+
 carga:
-  modo: acrescentar
+  modo: substituir_periodo  # vale o envio mais recente de cada ano (decisao 013)
+  chave_periodo:
+    - ano de data_inicio

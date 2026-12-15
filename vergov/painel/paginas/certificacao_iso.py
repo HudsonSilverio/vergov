@@ -86,7 +86,7 @@ def mostrar(consultas: Consultas, usuario: dict):
                 formula_html = (
                     f'<div class="iso-meta" style="margin-top: 4px;">'
                     f'Formula: <code style="color: #4C9BF5;">{ind["formula"]}</code>'
-                    f'</div>'
+                    f"</div>"
                 )
 
             fontes_texto = ind["fontes_detalhe"] or "nenhuma"
@@ -94,20 +94,20 @@ def mostrar(consultas: Consultas, usuario: dict):
             st.markdown(
                 f'<div class="iso-card">'
                 f'<div style="display: flex; justify-content: space-between; align-items: start;">'
-                f'<div>'
+                f"<div>"
                 f'<div class="iso-numero">ISO {ind["numero_iso"]}</div>'
                 f'<div class="iso-nome">{ind["nome"]}</div>'
-                f'</div>'
-                f'<div>{badge}</div>'
-                f'</div>'
+                f"</div>"
+                f"<div>{badge}</div>"
+                f"</div>"
                 f'<div class="iso-meta">'
-                f'Tema: {ind["tema"]} · Tipo: '
+                f"Tema: {ind['tema']} · Tipo: "
                 f'<span class="badge badge-azul">{ind["tipo"]}</span> · '
-                f'Unidade: {ind["unidade"]}'
-                f'</div>'
+                f"Unidade: {ind['unidade']}"
+                f"</div>"
                 f'<div class="iso-meta">Fontes: {fontes_texto}</div>'
-                f'{formula_html}'
-                f'</div>',
+                f"{formula_html}"
+                f"</div>",
                 unsafe_allow_html=True,
             )
 
@@ -119,7 +119,7 @@ def mostrar(consultas: Consultas, usuario: dict):
         unsafe_allow_html=True,
     )
     st.caption(
-        "Todos os indicadores do catalogo ISO 37120, " "independente da secretaria responsavel."
+        "Todos os indicadores do catalogo ISO 37120, independente da secretaria responsavel."
     )
 
     todos = _cached_indicadores_iso_todos(sec)

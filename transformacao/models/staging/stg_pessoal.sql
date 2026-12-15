@@ -1,12 +1,19 @@
 -- Staging: pessoal da secretaria.
--- Le da tabela Silver (tratada.pessoal).
--- Padroniza vinculos e lotacoes.
+-- A lista de servidores e uma fotografia: o envio mais recente substitui
+-- a lista inteira do municipio (decisao 013).
 
 {{ config(materialized='view', schema='tratada') }}
+
+with base as (
+    {{ com_envio(source('tratada', 'pessoal')) }}
+)
 
 select
     id                      as pessoal_id,
     envio_id,
+    linha_id,
+    cod_ibge_envio          as cod_ibge,
+    secretaria,
     matricula,
     cargo,
     lower(vinculo)          as vinculo,
@@ -16,4 +23,5 @@ select
     ativo,
     criado_em
 
-from {{ source('tratada', 'pessoal') }}
+from base
+where envio_id = ultimo_envio_id

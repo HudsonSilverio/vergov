@@ -8,8 +8,7 @@ __pycache__/
 .env.neon
 .streamlit/secrets.toml
 
-# uv
-uv.lock
+# uv.lock vai para o git: as duas maquinas e a producao instalam as mesmas versoes
 
 # dbt
 transformacao/target/
@@ -18,6 +17,9 @@ transformacao/logs/
 
 # dados reais (nunca commitar)
 dados_reais/
+
+# originais dos envios e cache dos coletores (podem ser dados reais)
+armazenamento/
 
 # dados de teste baixados (publicos, mas pesados)
 dados_teste/publico/

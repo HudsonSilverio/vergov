@@ -1,10 +1,14 @@
--- fato_contratos: contratos da secretaria com fornecedores.
--- Camada Gold — contratos com calculo de dias restantes.
+-- fato_contratos: contratos da secretaria.
+-- Camada Gold. Grao: contrato. dias_restantes conta a partir da data de referencia.
 
 {{ config(materialized='table') }}
 
 select
     contrato_id,
+    envio_id,
+    linha_id,
+    cod_ibge,
+    secretaria,
     contrato_id_externo,
     fornecedor,
     cnpj,
@@ -17,7 +21,7 @@ select
     situacao,
     case
         when situacao = 'vigente' and data_fim is not null
-        then (data_fim - current_date)
+        then (data_fim - {{ data_referencia() }})
         else null
     end as dias_restantes
 

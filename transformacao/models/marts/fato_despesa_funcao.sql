@@ -7,6 +7,7 @@
 
 with despesas as (
     select
+        envio_id,
         cod_ibge,
         exercicio,
         bimestre,
@@ -19,6 +20,7 @@ with despesas as (
 
 pivotada as (
     select
+        envio_id,
         cod_ibge,
         exercicio,
         bimestre,
@@ -33,10 +35,11 @@ pivotada as (
         sum(case when tipo_valor like 'DESPESAS LIQUIDADAS%' then valor else 0 end)
             as liquidado
     from despesas
-    group by cod_ibge, exercicio, bimestre, funcao_subfuncao, cod_conta
+    group by envio_id, cod_ibge, exercicio, bimestre, funcao_subfuncao, cod_conta
 )
 
 select
+    p.envio_id,
     p.cod_ibge,
     p.exercicio,
     p.bimestre,

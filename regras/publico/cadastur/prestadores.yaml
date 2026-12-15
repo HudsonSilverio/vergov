@@ -1,0 +1,53 @@
+# Regra de leitura: Cadastur (MTur) — prestadores de servicos turisticos
+# Fonte: CKAN https://dados.turismo.gov.br/api/3 (conferida em 15/12/2026, decisao 007)
+# 14 conjuntos de pessoa juridica (meios de hospedagem, agencias, restaurantes...),
+# um XLSX por trimestre, Brasil inteiro, cabecalho na linha 1.
+# O conjunto de guias de turismo (pessoa fisica) NAO e coletado.
+#
+# LGPD: so entram atividade, CNPJ, UF, municipio, situacoes, tipo, UHs e leitos.
+# Nome fantasia, endereco, telefone, e-mail e site ficam de fora
+# (somente_colunas_mapeadas). O fato guarda so contagens.
+#
+# O arquivo traz o NOME do municipio (sem codigo IBGE): o dbt casa nome + UF
+# com dim_municipio (macro chave_nome, decisao 018).
+
+id: cadastur_prestadores
+versao: 1
+tipo_dado: oferta_cadastur
+
+assinatura:
+  formato: xlsx
+  nome_arquivo: '^cadastur_[a-z0-9_]+_\d{4}T[1-4]\.xlsx$'
+  campos_obrigatorios:
+    - atividade_turistica
+    - numero_de_inscricao_do_cnpj
+    - uf
+    - municipio
+
+leitura:
+  cabecalho_linha: 1
+  normalizar_colunas: true          # "Município" -> municipio
+  campos_do_nome: '_(?P<trimestre>\d{4}T[1-4])\.xlsx$'
+  manter_linhas:
+    - campo: uf
+      igual: MG
+  somente_colunas_mapeadas: true
+
+mapeamento:
+  atividade_turistica: atividade
+  numero_de_inscricao_do_cnpj: cnpj
+  uf: uf
+  municipio: municipio
+  situacao_cadastral: situacao_cadastral
+  situacao_da_atividade: situacao_atividade
+  tipo_de_estabelecimento: tipo_estabelecimento
+  tipo_de_hospedagem: tipo_hospedagem
+  unidade_habitacionais: unidades_habitacionais
+  leitos: leitos
+
+carga:
+  tabela_destino: tratada.oferta_cadastur
+  modo: substituir_periodo   # vale o arquivo mais recente de cada atividade x trimestre
+  chave_periodo:
+    - atividade
+    - data_referencia

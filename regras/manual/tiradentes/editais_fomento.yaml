@@ -6,7 +6,7 @@ versao: 1
 tipo_dado: edital_fomento
 
 assinatura:
-  formato: csv
+  formato: [csv, xlsx]
   campos_obrigatorios:
     - nome_edital
     - lei_base
@@ -26,5 +26,9 @@ mapeamento:
   valor_por_projeto: valor_por_projeto
   status: status
 
+ignorar_linhas:
+  - campo: edital_id
+    contem: ["DADO SIMULADO"]
+
 carga:
-  modo: acrescentar
+  modo: substituir_tudo  # a lista e uma fotografia: vale o envio mais recente (decisao 013)

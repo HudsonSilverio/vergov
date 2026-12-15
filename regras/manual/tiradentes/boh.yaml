@@ -1,18 +1,34 @@
 # Regra de leitura: Boletim de Ocupacao Hoteleira (BOH)
-# Fonte: Secretaria de Turismo (planilha mensal, cabecalho na linha 3)
-# Dados simulados (SIM_) ou reais
+# Fonte: Secretaria de Turismo (planilha mensal, uma por mes, cabecalho na linha 3).
+# Dados simulados (SIM_) ou reais. Modelo de colunas da demo (secao 5).
+#
+# Significado das colunas (decisao 019):
+#   uh_disponiveis     UHs (quartos) da pousada
+#   uh_ocupadas_uteis  media de UHs ocupadas por dia util (segunda a quinta)
+#   uh_ocupadas_fds    media de UHs ocupadas por dia de fim de semana (sexta a domingo)
+#   diarias_vendidas   diarias vendidas no mes; hospedes; receita de hospedagem (R$)
+# Ocupacao acima de 100% e rejeitada (T1); fim de semana vazio vira aviso (T8).
 
 id: manual_boh
-versao: 1
+versao: 2
 tipo_dado: ocupacao_hoteleira
 
 assinatura:
   formato: xlsx
+  nome_arquivo: '(?i)boh.*\d{4}-\d{2}'
   campos_obrigatorios:
     - pousada
     - uh_disponiveis
     - uh_ocupadas_uteis
+
+leitura:
   cabecalho_linha: 3
+  # O mes do boletim vem do nome do arquivo: ..._boh_2026-08.xlsx
+  campos_do_nome: '(?P<ano>\d{4})-(?P<mes>\d{2})'
+
+ignorar_linhas:
+  - campo: pousada
+    contem: ["DADO SIMULADO"]
 
 mapeamento:
   pousada: pousada
@@ -26,9 +42,7 @@ mapeamento:
 
 carga:
   tabela_destino: tratada.ocupacao_hoteleira
-  modo: substituir_periodo
-
-validacao:
-  uh_ocupadas_uteis:
-    max_referencia: uh_disponiveis
-    alerta_acima: "Ocupacao acima de 100%"
+  modo: substituir_periodo   # arquivo corrigido do mesmo mes substitui (T2)
+  chave_periodo:
+    - ano
+    - mes

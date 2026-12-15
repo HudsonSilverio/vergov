@@ -23,4 +23,4 @@ mapeamento:
   ativo: ativo
 
 carga:
-  modo: acrescentar
+  modo: substituir_tudo  # a lista e uma fotografia: vale o envio mais recente (decisao 013)

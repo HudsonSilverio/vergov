@@ -1,10 +1,14 @@
--- dim_patrimonio: bens do patrimonio historico tombado.
--- Camada Gold — dimensao com estado de conservacao e alertas.
+-- dim_patrimonio: bens do patrimonio historico.
+-- Camada Gold. Grao: bem tombado. Prioridade de restauro pelo estado de conservacao.
 
 {{ config(materialized='table') }}
 
 select
     patrimonio_id,
+    envio_id,
+    linha_id,
+    cod_ibge,
+    secretaria,
     bem_id_externo,
     nome,
     tipo,

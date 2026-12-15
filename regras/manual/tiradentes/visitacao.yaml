@@ -1,12 +1,14 @@
 # Regra de leitura: Visitacao em Pontos Turisticos
-# Fonte: CSV da Secretaria de Cultura e Turismo
+# Fonte: CSV ou planilha da Secretaria de Turismo, Cultura, Esporte e Lazer.
+# Na planilha, a primeira aba tem as linhas por atrativo e mes e a aba
+# "Total" tem o total do ano digitado a mao: a conciliacao compara os dois.
 
 id: manual_visitacao
-versao: 1
+versao: 2
 tipo_dado: visitacao
 
 assinatura:
-  formato: csv
+  formato: [csv, xlsx]
   campos_obrigatorios:
     - nome
     - tipo
@@ -25,8 +27,20 @@ mapeamento:
   horario_funcionamento: horario_funcionamento
   necessita_manutencao: necessita_manutencao
 
+ignorar_linhas:
+  - campo: ponto_id
+    contem: ["DADO SIMULADO"]
+
 carga:
   modo: substituir_periodo
   chave_periodo:
     - ano
     - mes
+
+conciliacao:
+  tipo: total_em_aba        # so roda em planilha (CSV nao tem aba de total)
+  aba: Total
+  cabecalho_linha: 1
+  coluna_total: visitantes
+  campo: visitantes
+  tolerancia: 0

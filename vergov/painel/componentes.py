@@ -53,7 +53,7 @@ def status_pill(kind: str, text: str) -> str:
     if kind not in _PILL_KINDS:
         kind = "info"
     t = html.escape(str(text))
-    return f'<span class="vg-pill vg-pill--{kind}">' f'<span class="vg-pill-dot"></span>{t}</span>'
+    return f'<span class="vg-pill vg-pill--{kind}"><span class="vg-pill-dot"></span>{t}</span>'
 
 
 # ---------------------------------------------------------------------------
@@ -133,13 +133,11 @@ def alert_card(
     if owner:
         ow = html.escape(str(owner))
         meta_items.append(
-            f'<span class="vg-alert-meta-item">' f"<strong>Responsavel:</strong> {ow}</span>"
+            f'<span class="vg-alert-meta-item"><strong>Responsavel:</strong> {ow}</span>'
         )
     if action_label:
         act = html.escape(str(action_label))
-        meta_items.append(
-            f'<span class="vg-alert-meta-item">' f"<strong>Acao:</strong> {act}</span>"
-        )
+        meta_items.append(f'<span class="vg-alert-meta-item"><strong>Acao:</strong> {act}</span>')
 
     if meta_items:
         parts.append('<div class="vg-alert-meta">')
@@ -148,6 +146,55 @@ def alert_card(
 
     parts.append("</div>")
     return "\n".join(parts)
+
+
+def selo_simulado() -> str:
+    """Selo "Dado simulado" para todo cartao, grafico e tabela que use o kit SIM_."""
+    return (
+        '<span class="vg-selo-simulado" title="Numero do kit simulado (SIM_)">Dado simulado</span>'
+    )
+
+
+def selo_real(fonte: str = "") -> str:
+    """Rotulo discreto de dado real (fonte publica)."""
+    texto = f"dado real · {html.escape(fonte)}" if fonte else "dado real"
+    return f'<span class="vg-selo-real">{texto}</span>'
+
+
+_NIVEL_ROTULO = {"critico": "Critico", "atencao": "Atencao", "informativo": "Informativo"}
+
+
+def alerta_5_partes(alerta: dict) -> str:
+    """Card do alerta com as 5 partes (o que, quanto, onde, quem age, proximo passo).
+
+    alerta: saida de vergov.consultas.alertas_texto.montar().
+    """
+    nivel = alerta.get("nivel", "informativo")
+    pill_kind = {"critico": "bad", "atencao": "warn"}.get(nivel, "info")
+    titulo = html.escape(alerta.get("titulo", ""))
+    extras = status_pill(pill_kind, _NIVEL_ROTULO.get(nivel, nivel))
+    if alerta.get("historico"):
+        extras += status_pill("info", "historico")
+    if alerta.get("simulado"):
+        extras += selo_simulado()
+    linhas = []
+    for rotulo, chave in (
+        ("O que", "o_que"),
+        ("Quanto", "quanto"),
+        ("Onde", "onde"),
+        ("Quem age", "quem_age"),
+        ("Proximo passo", "proximo_passo"),
+    ):
+        linhas.append(
+            f'<div class="vg-alerta5-rotulo">{rotulo}</div>'
+            f'<div class="vg-alerta5-valor">{html.escape(str(alerta.get(chave, "")))}</div>'
+        )
+    return (
+        f'<div class="vg-alerta5 vg-alerta5--{html.escape(nivel)}">'
+        f'<div class="vg-alerta5-titulo">{titulo} {extras}</div>'
+        f'<div class="vg-alerta5-grade">{"".join(linhas)}</div>'
+        f"</div>"
+    )
 
 
 # ---------------------------------------------------------------------------

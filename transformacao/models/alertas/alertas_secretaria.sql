@@ -1,15 +1,17 @@
--- Alertas da secretaria de cultura e turismo.
--- Gera um registro para cada situacao que precisa de atencao.
+-- Alertas da secretaria de cultura e turismo (contratos, patrimonio, editais,
+-- manutencao). Um registro para cada situacao que precisa de atencao.
+-- Limites em dbt_project.yml (vars contrato_dias_*), nunca no SQL.
 
 {{ config(materialized='table') }}
 
--- Alerta 1: Contrato vencendo nos proximos 90 dias
+-- Alerta 1: Contrato vencendo
 with alertas_contratos as (
     select
+        cod_ibge,
         'contrato_vencendo' as tipo_alerta,
         case
-            when dias_restantes <= 30 then 'critico'
-            when dias_restantes <= 60 then 'alto'
+            when dias_restantes <= {{ var('contrato_dias_critico') }} then 'critico'
+            when dias_restantes <= {{ var('contrato_dias_alto') }} then 'alto'
             else 'medio'
         end as gravidade,
         'Contrato com ' || fornecedor || ' vence em ' || dias_restantes
@@ -19,12 +21,13 @@ with alertas_contratos as (
     from {{ ref('fato_contratos') }}
     where situacao = 'vigente'
         and dias_restantes is not null
-        and dias_restantes between 0 and 90
+        and dias_restantes between 0 and {{ var('contrato_dias_aviso') }}
 ),
 
 -- Alerta 2: Bem do patrimonio em estado precario ou ruinas
 alertas_patrimonio as (
     select
+        cod_ibge,
         'patrimonio_precario' as tipo_alerta,
         case
             when estado_conservacao = 'ruinas' then 'critico'
@@ -42,6 +45,7 @@ alertas_patrimonio as (
 -- Alerta 3: Edital com prestacao de contas pendente
 alertas_editais as (
     select
+        cod_ibge,
         'edital_pendente' as tipo_alerta,
         'medio' as gravidade,
         'Edital "' || nome_edital || '" (' || lei_base || ') em prestacao de contas'
@@ -55,6 +59,7 @@ alertas_editais as (
 -- Alerta 4: Ponto turistico necessitando manutencao
 alertas_manutencao as (
     select distinct
+        cod_ibge,
         'manutencao_ponto' as tipo_alerta,
         'medio' as gravidade,
         nome || ' (' || tipo || ') necessita manutencao' as mensagem,

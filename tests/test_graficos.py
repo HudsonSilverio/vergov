@@ -110,27 +110,33 @@ class TestGraficosRetornamFigure:
 
 
 class TestLayoutTemaEscuro:
-    """Layout deve aplicar cores do tema VerGov."""
+    """Layout deve aplicar cores do tema VerGov.
 
-    def test_fundo_card(self):
+    Desde o redesign (12/12), o grafico tem fundo transparente: quem pinta
+    o fundo e o card HTML em volta dele (vg-card, cor FUNDO_CARD).
+    """
+
+    TRANSPARENTE = "rgba(0,0,0,0)"
+
+    def test_fundo_transparente_sobre_o_card(self):
         fig = grafico_barra_v(["X"], [1])
-        assert fig.layout.paper_bgcolor == FUNDO_CARD
-        assert fig.layout.plot_bgcolor == FUNDO_CARD
+        assert fig.layout.paper_bgcolor == self.TRANSPARENTE
+        assert fig.layout.plot_bgcolor == self.TRANSPARENTE
+        assert FUNDO_CARD == "#0E1218"
 
     def test_cor_texto(self):
         fig = grafico_barra_v(["X"], [1])
         assert fig.layout.font.color == TEXTO_SUB
 
     def test_donut_sem_eixos(self):
-        """Donut nao deve ter eixos x/y visíveis."""
+        """Donut nao deve ter eixos x/y visiveis."""
         fig = grafico_donut(["A", "B"], [1, 2])
-        # Donut pops xaxis/yaxis, so they should be default (empty)
-        assert fig.layout.paper_bgcolor == FUNDO_CARD
+        assert fig.layout.paper_bgcolor == self.TRANSPARENTE
 
     def test_gauge_sem_eixos(self):
-        """Gauge nao deve ter eixos x/y visíveis."""
+        """Gauge nao deve ter eixos x/y visiveis."""
         fig = grafico_gauge(50)
-        assert fig.layout.paper_bgcolor == FUNDO_CARD
+        assert fig.layout.paper_bgcolor == self.TRANSPARENTE
 
 
 class TestGaugeSemaforo:

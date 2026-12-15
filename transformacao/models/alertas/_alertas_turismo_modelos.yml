@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: alertas_turismo
+    description: "Alertas da area de turismo (demo, secao 8): limites nas vars alerta_*, texto de 5 partes em config/alertas_turismo.yaml a partir de 'parametros'."
+    columns:
+      - name: alerta_chave
+        tests: [unique, not_null]
+      - name: tipo
+        tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - queda_repasse
+                  - criterio_zerado
+                  - prazo_conformidade
+                  - arquivo_nao_enviado
+                  - ocupacao_fora_normal
+                  - custo_evento
+                  - qualidade_dado
+      - name: nivel
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["critico", "atencao", "informativo"]
+      - name: parametros
+        tests: [not_null]

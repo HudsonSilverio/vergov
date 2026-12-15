@@ -1,0 +1,81 @@
+# Regra de leitura: IEPHA-MG — ICMS Patrimonio Cultural, pontuacao definitiva
+# Fonte: PDF oficial (decisao 009), ex.:
+#   https://www.mg.gov.br/system/files/media/iepha/documento_detalhado/2026/pontuacao_definitiva_exercicio_2027.pdf
+# 33 paginas, tabela em paisagem com 27 colunas (letras A a AA no cabecalho).
+# Conferido em 15/12/2026: Tiradentes 32,00 e Sao Joao del Rei 34,70 (demo, secao 4).
+#
+# O PDF traz o NOME do municipio, sem codigo IBGE: o dbt casa o nome com
+# dim_municipio (macro chave_nome, decisao 018).
+
+id: iepha_pontuacao_definitiva
+versao: 1
+tipo_dado: pontuacao_patrimonio
+
+assinatura:
+  formato: pdf
+  nome_arquivo: '^iepha_pontuacao_definitiva_\d{4}\.pdf$'
+  campos_obrigatorios:
+    - municipio
+    - pontuacao_total
+
+leitura:
+  # O exercicio vem do nome do arquivo gravado pelo coletor.
+  campos_do_nome: '^iepha_pontuacao_definitiva_(?P<exercicio>\d{4})\.pdf$'
+  tabela_pdf:
+    # Colunas A..AA, na ordem do PDF. Nomes seguem o cabecalho:
+    # B Quadro I-A (Politica Cultural, max 4), C Quadro I-B (Investimentos, max 3),
+    # D Quadro II-A (Inventario, max 2), E-S tombamentos por faixa (NH, CP, BI, BM),
+    # T protecao municipal, U somatorio dos tombamentos, V-X registros (F/E/M),
+    # Y somatorio dos registros, Z Quadro III (educacao e difusao, max 2), AA total.
+    colunas:
+      - municipio
+      - politica_cultural
+      - investimentos
+      - inventario
+      - nh_5
+      - nh_8
+      - nh_12
+      - nh_16
+      - cp_2
+      - cp_3
+      - cp_4
+      - cp_5
+      - bi_2
+      - bi_4
+      - bi_6
+      - bi_8
+      - bm_1
+      - bm_2
+      - bm_3
+      - protecao_municipal
+      - soma_tombamentos
+      - reg_2
+      - reg_3
+      - reg_4
+      - soma_registros
+      - educacao_difusao
+      - pontuacao_total
+    linha_valida:
+      campo: pontuacao_total
+      regex: '^\d+,\d{2}$'
+  somente_colunas_mapeadas: true
+
+mapeamento:
+  municipio: municipio
+  politica_cultural: politica_cultural
+  investimentos: investimentos
+  inventario: inventario
+  protecao_municipal: protecao_municipal
+  soma_tombamentos: soma_tombamentos
+  soma_registros: soma_registros
+  educacao_difusao: educacao_difusao
+  pontuacao_total: pontuacao_total
+
+carga:
+  tabela_destino: tratada.pontuacao_patrimonio
+  modo: substituir_periodo   # vale o PDF mais recente de cada exercicio
+  chave_periodo:
+    - exercicio
+
+conciliacao:
+  descricao: "Total = I-A + I-B + II-A + tombamentos + registros + III (conferido no teste)"

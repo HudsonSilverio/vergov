@@ -25,7 +25,19 @@ class EditalFomento(BaseModel):
     inscritos: int = 0
     aprovados: int = 0
     valor_por_projeto: float = 0.0
+    valor_pago: float | None = None
+    prazo_prestacao_contas: date | None = None
     status: str = "aberto"
+
+    @field_validator("valor_pago", mode="before")
+    @classmethod
+    def valor_ou_nulo(cls, v):
+        return float_flexivel(v, None)
+
+    @field_validator("prazo_prestacao_contas", mode="before")
+    @classmethod
+    def prazo_ou_nulo(cls, v):
+        return data_flexivel(v)
 
     @field_validator("lei_base")
     @classmethod

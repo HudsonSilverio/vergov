@@ -3,57 +3,11 @@
 -- Regra 5 do CLAUDE.md: "Isolamento garantido pelo banco: um usuario de banco
 -- por secretaria, acesso so as views sec_<secretaria>."
 --
--- Cria views filtradas que mostram apenas dados de Tiradentes (cod_ibge = '3168804').
--- Cria role com SELECT apenas nessas views.
+-- Cria o schema e o papel de leitura. As views NAO ficam aqui: elas dependem
+-- das tabelas que o dbt cria e sao recriadas depois de cada dbt build, a partir
+-- de vergov/banco/views/ (decisao 012).
 
 CREATE SCHEMA IF NOT EXISTS sec_cultura_turismo;
-
--- View: despesa por funcao (RREO)
-CREATE OR REPLACE VIEW sec_cultura_turismo.v_despesa_funcao AS
-SELECT
-    cod_ibge, exercicio, bimestre, funcao_subfuncao,
-    dotacao_inicial, dotacao_atualizada, empenhado, liquidado, pct_execucao
-FROM pronta.fato_despesa_funcao
-WHERE cod_ibge = '3168804';
-
--- View: despesa com pessoal (RGF)
-CREATE OR REPLACE VIEW sec_cultura_turismo.v_despesa_pessoal AS
-SELECT
-    cod_ibge, exercicio, quadrimestre, conta_rgf, cod_conta,
-    poder, instituicao, total_12_meses, pct_rcl
-FROM pronta.fato_despesa_pessoal
-WHERE cod_ibge = '3168804';
-
--- View: indicador pessoal/RCL
-CREATE OR REPLACE VIEW sec_cultura_turismo.v_indicador_pessoal_rcl AS
-SELECT
-    cod_ibge, exercicio, quadrimestre, indicador,
-    despesa_pessoal_12m, percentual_rcl, limite_maximo, situacao
-FROM pronta.indicador_pessoal_rcl
-WHERE cod_ibge = '3168804';
-
--- View: execucao por funcao
-CREATE OR REPLACE VIEW sec_cultura_turismo.v_execucao_funcao AS
-SELECT
-    cod_ibge, exercicio, bimestre, funcao_subfuncao,
-    dotacao_atualizada, empenhado, pct_execucao, situacao_execucao
-FROM pronta.indicador_execucao_funcao
-WHERE cod_ibge = '3168804';
-
--- View: alertas fiscais
-CREATE OR REPLACE VIEW sec_cultura_turismo.v_alertas AS
-SELECT
-    cod_ibge, exercicio, periodo, tipo_periodo,
-    indicador, valor_atual, valor_referencia,
-    situacao, gravidade, mensagem
-FROM pronta.alertas_fiscais
-WHERE cod_ibge = '3168804';
-
--- View: municipio (dimensao)
-CREATE OR REPLACE VIEW sec_cultura_turismo.v_municipio AS
-SELECT cod_ibge, nome, uf, populacao, microrregiao
-FROM pronta.dim_municipio
-WHERE cod_ibge = '3168804';
 
 -- Role de leitura para a secretaria
 DO $$

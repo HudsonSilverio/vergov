@@ -1,12 +1,19 @@
 -- Staging: orcamento da secretaria de cultura e turismo.
--- Le da tabela Silver (tratada.orcamento_secretaria).
--- Calcula pct_execucao e padroniza nomes para Gold.
+-- Le da tratada.orcamento_secretaria. Um arquivo corrigido do mesmo exercicio
+-- substitui o anterior: vale o envio mais recente (decisao 013).
 
 {{ config(materialized='view', schema='tratada') }}
+
+with base as (
+    {{ com_envio(source('tratada', 'orcamento_secretaria'), 'cod_ibge_envio, exercicio') }}
+)
 
 select
     id                      as orcamento_id,
     envio_id,
+    linha_id,
+    cod_ibge_envio          as cod_ibge,
+    secretaria,
     exercicio,
     funcao,
     subfuncao,
@@ -25,4 +32,5 @@ select
     end                     as pct_execucao,
     criado_em
 
-from {{ source('tratada', 'orcamento_secretaria') }}
+from base
+where envio_id = ultimo_envio_id

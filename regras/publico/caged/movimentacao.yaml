@@ -1,0 +1,35 @@
+# Regra de leitura: Novo CAGED (MTE/PDET) — movimentacoes de emprego formal
+# Fonte: FTP ftp://ftp.mtps.gov.br/pdet/microdados/NOVO CAGED/ (decisao 008)
+# O coletor (vergov/publicos/caged.py) grava o recorte dos municipios da demo
+# como CSV, com o nome e o SHA-256 do arquivo nacional em colunas.
+#
+# Quais CNAE contam como turismo fica no seed transformacao/seeds/cnae_turismo.csv.
+
+id: caged_movimentacao
+versao: 1
+tipo_dado: emprego_caged
+
+assinatura:
+  formato: csv
+  nome_arquivo: '^caged_mov_\d{6}_[a-z0-9_]+\.csv$'
+  campos_obrigatorios:
+    - competenciamov
+    - municipio
+    - subclasse
+    - saldomovimentacao
+
+leitura:
+  somente_colunas_mapeadas: true
+
+mapeamento:
+  competenciamov: competencia
+  municipio: cod_ibge6
+  subclasse: subclasse_cnae
+  saldomovimentacao: saldo
+
+carga:
+  tabela_destino: tratada.emprego_caged
+  modo: substituir_periodo   # vale o recorte mais recente de cada mes x municipio
+  chave_periodo:
+    - competencia
+    - cod_ibge6

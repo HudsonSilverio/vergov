@@ -1,101 +1,136 @@
 """
-Testes de regressao do fluxo de upload e reprocessamento.
+Testes de regressao do fluxo de envio (upload do painel e coletores).
 
 Garante que:
-- Arquivos com erro anterior (status='com_problema' ou 0 validos) podem ser
-  reenviados e reprocessados sem ficar bloqueados por hash duplicado.
-- Arquivos ja validados exigem forcar_reprocessamento=True para reprocessar.
+- Reenvio identico nao duplica nada: vira 'repetido' (padrao T2).
+- Validar o mesmo envio duas vezes nao duplica as linhas (bug corrigido
+  em 15/12: o status ficava 'aprovado' e o validador recarregava tudo).
+- Envio com problema pode ser reprocessado; envio aprovado, nao.
 """
 
-import hashlib
-from pathlib import Path
+import pytest
 
-from vergov.painel.paginas.upload import (
-    _conectar,
-    _processar_envio_upload,
-    _registrar_envio,
+from vergov.banco.conexao import conectar
+from vergov.processador.processador import receber_arquivo, reprocessar_envio
+from vergov.validador.validador import Validador
+
+CONTEUDO = (
+    b"matricula;cargo;vinculo;lotacao;salario_bruto;data_admissao;ativo\n"
+    b"99901;Agente Teste Regressao;efetivo;cultura;2500.00;02/01/2025;sim\n"
+    b"99902;Agente Teste Regressao 2;efetivo;cultura;2600.00;03/01/2025;sim\n"
 )
+NOME = "teste_regressao_pessoal.csv"
 
 
-def _limpar_envio_teste(envio_id: int, hash_sha: str, nome: str) -> None:
-    """Remove dados do envio de teste do banco e do disco."""
-    conn = _conectar()
+def _apagar_envio(envio_id: int) -> None:
+    """Remove o envio de teste e tudo que ele gerou."""
+    conn = conectar()
     try:
         cur = conn.cursor()
         cur.execute("DELETE FROM tratada.pessoal WHERE envio_id = %s;", (envio_id,))
         cur.execute("DELETE FROM tratada.rejeicoes WHERE envio_id = %s;", (envio_id,))
         cur.execute("DELETE FROM bruta.linhas_extraidas WHERE envio_id = %s;", (envio_id,))
+        cur.execute("DELETE FROM bruta.envios_repetidos WHERE envio_original_id = %s;", (envio_id,))
         cur.execute("DELETE FROM bruta.envios WHERE envio_id = %s;", (envio_id,))
         conn.commit()
     finally:
         conn.close()
 
-    pasta_uploads = Path(__file__).resolve().parent.parent / "dados_teste" / "uploads"
-    (pasta_uploads / f"{hash_sha[:12]}_{nome}").unlink(missing_ok=True)
 
-
-def test_reprocessa_envio_que_falhou_antes():
-    conteudo = (
-        b"matricula;cargo;vinculo;lotacao;salario_bruto;data_admissao;ativo\n"
-        b"99901;Agente Teste Regressao;efetivo;cultura;2500.00;02/01/2025;sim\n"
-    )
-    nome = "teste_regressao_pessoal.csv"
-    hash_sha = hashlib.sha256(conteudo).hexdigest()
-
-    envio_id, sit1 = _registrar_envio(
-        nome_arquivo=nome,
-        conteudo=conteudo,
-        secretaria="cultura_turismo",
-        usuario_email="cultura@tiradentes.gov.br",
-    )
-    assert envio_id is not None
-    assert sit1 == "novo"
-
+def _contar(sql: str, params: tuple) -> int:
+    conn = conectar()
     try:
-        # Simula falha anterior no envio
-        conn = _conectar()
+        cur = conn.cursor()
+        cur.execute(sql, params)
+        return cur.fetchone()[0]
+    finally:
+        conn.close()
+
+
+@pytest.fixture
+def envio_pessoal():
+    resultado = receber_arquivo(
+        conteudo=CONTEUDO,
+        nome_arquivo=NOME,
+        origem="secretaria",
+        fonte="upload_painel",
+        enviado_por="teste@vergov",
+        secretaria="cultura_turismo",
+        cod_ibge="3168804",
+    )
+    yield resultado
+    _apagar_envio(resultado.envio_id)
+
+
+def test_envio_novo_e_aprovado(envio_pessoal):
+    assert envio_pessoal.situacao == "novo"
+    assert envio_pessoal.status == "aprovado"
+    assert envio_pessoal.regra_id == "manual_pessoal"
+    assert envio_pessoal.validos == 2
+    assert envio_pessoal.rejeitados == 0
+
+
+def test_reenvio_identico_vira_repetido_sem_duplicar(envio_pessoal):
+    segundo = receber_arquivo(
+        conteudo=CONTEUDO,
+        nome_arquivo=NOME,
+        origem="secretaria",
+        fonte="upload_painel",
+        enviado_por="teste@vergov",
+        secretaria="cultura_turismo",
+        cod_ibge="3168804",
+    )
+    assert segundo.situacao == "repetido"
+    assert segundo.envio_id == envio_pessoal.envio_id
+    assert (
+        _contar("SELECT count(*) FROM tratada.pessoal WHERE envio_id = %s;", (segundo.envio_id,))
+        == 2
+    )
+    assert (
+        _contar(
+            "SELECT count(*) FROM bruta.envios_repetidos WHERE envio_original_id = %s;",
+            (segundo.envio_id,),
+        )
+        == 1
+    )
+
+
+def test_validar_duas_vezes_nao_duplica(envio_pessoal):
+    Validador().validar_envio(envio_pessoal.envio_id)
+    Validador().validar_todos()
+    assert (
+        _contar(
+            "SELECT count(*) FROM tratada.pessoal WHERE envio_id = %s;",
+            (envio_pessoal.envio_id,),
+        )
+        == 2
+    )
+
+
+def test_aprovado_nao_pode_ser_reprocessado(envio_pessoal):
+    with pytest.raises(ValueError, match="so envios com problema"):
+        reprocessar_envio(envio_pessoal.envio_id)
+
+
+def test_reprocessa_envio_com_problema(envio_pessoal):
+    conn = conectar()
+    try:
         cur = conn.cursor()
         cur.execute(
             "UPDATE bruta.envios SET status = 'com_problema' WHERE envio_id = %s;",
-            (envio_id,),
+            (envio_pessoal.envio_id,),
         )
         conn.commit()
+    finally:
         conn.close()
 
-        # Reenvio sem flag deve liberar reprocessamento automaticamente
-        envio_id_2, sit2 = _registrar_envio(
-            nome_arquivo=nome,
-            conteudo=conteudo,
-            secretaria="cultura_turismo",
-            usuario_email="cultura@tiradentes.gov.br",
+    resultado = reprocessar_envio(envio_pessoal.envio_id)
+    assert resultado.status == "aprovado"
+    assert resultado.validos == 2
+    assert (
+        _contar(
+            "SELECT count(*) FROM tratada.pessoal WHERE envio_id = %s;",
+            (envio_pessoal.envio_id,),
         )
-        assert envio_id_2 == envio_id
-        assert sit2 == "reprocessado"
-
-        res = _processar_envio_upload(envio_id, conteudo, nome)
-        assert res["status"] == "ok"
-        assert res["validos"] == 1
-        assert res["rejeitados"] == 0
-
-        # Agora que tem 1 valido e status aprovado, reenvio sem flag deve bloquear
-        envio_id_3, sit3 = _registrar_envio(
-            nome_arquivo=nome,
-            conteudo=conteudo,
-            secretaria="cultura_turismo",
-            usuario_email="cultura@tiradentes.gov.br",
-        )
-        assert envio_id_3 is None
-        assert sit3 == "duplicado"
-
-        # Com forcar_reprocessamento=True, deve permitir reprocessar
-        envio_id_4, sit4 = _registrar_envio(
-            nome_arquivo=nome,
-            conteudo=conteudo,
-            secretaria="cultura_turismo",
-            usuario_email="cultura@tiradentes.gov.br",
-            forcar_reprocessamento=True,
-        )
-        assert envio_id_4 == envio_id
-        assert sit4 == "reprocessado"
-    finally:
-        _limpar_envio_teste(envio_id, hash_sha, nome)
+        == 2
+    )

@@ -14,37 +14,13 @@ Uso:
     envio_id = coletor.coletar_rreo(cod_ibge="3162500", exercicio=2024, periodo=6)
 """
 
-import hashlib
 import json
-import os
-from pathlib import Path
 
 import httpx
-import psycopg2
-from dotenv import load_dotenv
 
-load_dotenv()
+from vergov.ingestao.ingestao import registrar_envio
 
 BASE_URL = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt"
-
-# Pasta para salvar os arquivos originais baixados
-PASTA_ORIGINAIS = Path(__file__).parent.parent.parent / "dados_teste" / "publico"
-
-
-def _conectar():
-    """Cria conexao com o Postgres."""
-    return psycopg2.connect(
-        host=os.getenv("POSTGRES_HOST", "localhost"),
-        port=os.getenv("POSTGRES_PORT", "5432"),
-        dbname=os.getenv("POSTGRES_DB", "vergov"),
-        user=os.getenv("POSTGRES_USER", "vergov"),
-        password=os.getenv("POSTGRES_PASSWORD", "vergov_dev"),
-    )
-
-
-def _calcular_hash(conteudo: bytes) -> str:
-    """Calcula SHA-256 do conteudo do arquivo."""
-    return hashlib.sha256(conteudo).hexdigest()
 
 
 class ColetorSiconfi:
@@ -74,59 +50,25 @@ class ColetorSiconfi:
         cod_ibge: str,
         nome_arquivo: str,
     ) -> int | None:
-        """Salva o arquivo original e registra o envio no banco.
+        """Registra o JSON baixado como envio (ingestao: hash + original guardado).
 
-        Retorna o envio_id ou None se o arquivo ja existia (hash duplicado).
+        Retorna o envio_id ou None se o mesmo arquivo ja tinha sido coletado.
+        O processamento (leitor -> validador) fica com vergov.processador.
         """
-        # Serializa pra calcular hash e salvar
         conteudo = json.dumps(dados, ensure_ascii=False, sort_keys=True).encode("utf-8")
-        hash_sha256 = _calcular_hash(conteudo)
-
-        # Salva arquivo original em disco
-        PASTA_ORIGINAIS.mkdir(parents=True, exist_ok=True)
-        caminho = PASTA_ORIGINAIS / nome_arquivo
-        caminho.write_bytes(conteudo)
-
-        # Registra no banco
-        conexao = _conectar()
-        try:
-            cursor = conexao.cursor()
-
-            # Verifica se hash ja existe
-            cursor.execute(
-                "SELECT envio_id FROM bruta.envios WHERE hash_sha256 = %s;",
-                (hash_sha256,),
-            )
-            existente = cursor.fetchone()
-            if existente:
-                # Registra como repetido
-                print(f"  Arquivo ja existe (envio_id={existente[0]}). Ignorando.")
-                return None
-
-            # Insere novo envio
-            cursor.execute(
-                """
-                INSERT INTO bruta.envios
-                    (origem, fonte, secretaria, cod_ibge, nome_arquivo,
-                     hash_sha256, tamanho_bytes, status, enviado_por)
-                VALUES
-                    ('publica', %s, NULL, %s, %s, %s, %s, 'recebido', 'coletor_siconfi')
-                RETURNING envio_id;
-                """,
-                (fonte, cod_ibge, nome_arquivo, hash_sha256, len(conteudo)),
-            )
-            envio_id = cursor.fetchone()[0]
-            conexao.commit()
-            print(
-                f"  Envio registrado: id={envio_id}, {len(dados)} registros, {len(conteudo)} bytes"
-            )
-            return envio_id
-
-        except Exception:
-            conexao.rollback()
-            raise
-        finally:
-            conexao.close()
+        resultado = registrar_envio(
+            conteudo=conteudo,
+            nome_arquivo=nome_arquivo,
+            origem="publica",
+            fonte=fonte,
+            enviado_por="coletor_siconfi",
+            cod_ibge=cod_ibge,
+        )
+        if not resultado.novo:
+            print(f"  Arquivo ja coletado antes (envio_id={resultado.envio_id}). Ignorando.")
+            return None
+        print(f"  Envio registrado: id={resultado.envio_id}, {len(dados)} registros")
+        return resultado.envio_id
 
     def coletar_rreo(
         self,

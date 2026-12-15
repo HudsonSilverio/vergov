@@ -87,7 +87,7 @@ Colunas disponiveis: Empenhadas, Liquidadas, Pagas, Restos a Pagar Processados e
 
 ## 008 — Novo CAGED: FTP acessivel, mas arquivo grande (2026-12-15)
 
-**Decisao:** Pendente de ok do fundador (ver plano da D2 no handoff).
+**Decisao:** Aprovada em 15/12/2026 (ver decisao 020).
 
 **Por que:** O FTP `ftp://ftp.mtps.gov.br/pdet/microdados/NOVO CAGED/` respondeu desta rede em 15/12/2026. Mes mais recente: 202610. Cada mes tem `CAGEDMOV` (~48 MB em .7z, Brasil inteiro), `CAGEDFOR` e `CAGEDEXC` (fora do prazo e exclusoes). Abrir .7z exige dependencia nova (`py7zr`), e o arquivo inteiro passa pelo coletor para guardar so as linhas de Tiradentes e vizinhos.
 
@@ -120,3 +120,106 @@ Colunas disponiveis: Empenhadas, Liquidadas, Pagas, Restos a Pagar Processados e
 **Decisao:** `identificar_regra` pula regras sem `campos_obrigatorios` e sem `campo_identificador`.
 
 **Por que:** a regra `fjp_robin_hood_valores_mes` descreve a assinatura com `estrutura`, que o leitor nao entende. Sem nenhum criterio, ela casava com qualquer arquivo, e por ordem alfabetica ganhava das regras do SICONFI e era a escolhida para CSVs nao reconhecidos no upload. Nao afetou dados ate hoje porque o coletor do Robin Hood grava direto na `tratada` sem passar pelo leitor (divida com a Regra 1). Teste: `test_regra_sem_criterio_nao_reconhece_nada`.
+
+---
+
+## 012 — Views das secretarias saem das migracoes (2026-12-15)
+
+**Decisao:** As views `sec_*` ficam em `vergov/banco/views/<schema>.sql` e sao recriadas depois de cada `dbt build` (`vergov.banco.views`, chamado por `vergov.processador.atualizar_camadas` e por `task preparar`). Schemas, papeis e permissoes continuam nas migracoes. As migracoes 007, 009, 010 e 011 deixaram de criar views (a 009 virou `SELECT 1`). As 3 views antigas que liam a `tratada` direto foram renomeadas para `*_legado` (migracao 013, sem DROP) e perderam o acesso da secretaria.
+
+**Por que:** as views leem tabelas que o dbt cria. Num banco novo a migracao 007 falhava (dependencia circular) e, a cada `dbt build`, o dbt troca a tabela e as views caiam junto (decisao 005). Agora `uv run task preparar` monta um banco do zero num comando (conferido em 15/12 num banco `vergov_zero`).
+
+---
+
+## 013 — Envio: status 'lido', repetidos e carga sem apagar (2026-12-15)
+
+**Decisoes:**
+1. **Novo status `lido`.** O leitor termina em `lido`; o validador da o status final (`aprovado`, `aprovado_com_avisos`, `com_problema`). Antes o leitor marcava `aprovado` e o validador nunca mudava o status: rodar o validador duas vezes duplicava todas as linhas na `tratada` (bug).
+2. **Reenvio identico (mesmo hash) vai para `bruta.envios_repetidos`** e nada e reprocessado (padrao T2).
+3. **Arquivo corrigido substitui o periodo sem apagar nada.** O validador sempre acrescenta; o staging do dbt usa so o envio mais recente de cada particao (macro `com_envio`): exercicio (orcamento), ano do evento (eventos), ano x mes (visitacao, BOH), dia (CAT), municipio inteiro (patrimonio, contratos, pessoal, editais), bimestre/quadrimestre (RREO/RGF). O modo `upsert` (Robin Hood) atualiza a linha da mesma chave.
+4. **Um unico caminho:** `vergov/ingestao` registra (hash + original em `armazenamento/originais/`, fora do git), `vergov/processador` le, valida e concilia. Upload do painel e coletores usam o mesmo codigo (regra 1). O coletor do Robin Hood deixou de gravar direto na `tratada`.
+5. **Dados da secretaria ganham municipio** pelo envio (`bruta.envios.cod_ibge`), com `operacao.secretarias` como reserva para envios antigos.
+
+**Por que:** regra 1 (nada entra por fora do processador), regra 3 (origem em cada linha) e regra 9 (nada de DELETE para trocar um periodo).
+
+---
+
+## 014 — Consultas com o papel da secretaria e auditadas (2026-12-15)
+
+**Decisao:** `vergov/consultas` faz `SET ROLE sec_<secretaria>_ro` em toda consulta e grava cada chamada em `auditoria.consultas`. O historico de envios e as rejeicoes passam por views da secretaria (`v_envios`, `v_rejeicoes`). O catalogo ISO 37120 e publico: o papel da secretaria pode le-lo. O municipio de cada secretaria vem de `operacao.secretarias`, nao de `cod_ibge` escrito nas views.
+
+**Por que:** antes o painel lia com o usuario dono do banco; o isolamento da regra 5 existia, mas nao era usado. Teste: `tests/test_consultas_isolamento.py` (o papel nao le `bruta`, `tratada`, `pronta`, `operacao` nem `auditoria`).
+
+---
+
+## 015 — Comparacao regional usa dado publico de outros municipios (2026-12-15)
+
+**Decisao:** Views `v_comparativo_*` do schema da secretaria mostram dado **publico** de outros municipios (ICMS da FJP, pontuacao do IEPHA, gasto do SICONFI, Cadastur). Dado enviado pela secretaria nunca aparece para outro municipio. Vizinhos da demo (Campo das Vertentes): Sao Joao del-Rei, Santa Cruz de Minas, Prados, Coronel Xavier Chaves, Resende Costa e Ritapolis.
+
+**Por que:** a demo (secao 9, aba Dinheiro) compara Tiradentes com os vizinhos. Isolamento (regra 5) vale para dado da secretaria; dado publico pode ser comparado. Sem ranking de "melhor" ou "pior" (demo, secao 11).
+
+---
+
+## 016 — Robin Hood: todos os criterios entram; area filtrada no dbt (2026-12-15)
+
+**Decisao:** A regra `fjp_robin_hood_valores_mes` (versao 2) carrega os 18 criterios de transferencia do mes, com o indice do mesmo criterio (juntado pelo nome). A area de turismo (Turismo, Patrimonio Cultural, Esportes) e a variavel `criterios_area_turismo` do `dbt_project.yml`. O municipio vem do nome do arquivo gravado pelo coletor e e conferido com o `ibge6` do dado. Criterio sem indice proprio (partes de Meio Ambiente) fica com indice vazio, nunca zero.
+
+**Por que:** a API nao traz linha de total: o ICMS total do municipio (base do TUR02) e a soma dos criterios. Os valores de referencia da demo (secao 4.1) viraram o teste dbt `assert_repasse_icms_valores_referencia`.
+---
+
+## 017 — Kit antigo vira simulado rotulado (2026-12-15)
+
+**Decisao:** Os 7 CSVs de `dados_teste/uploads/` (sem prefixo `SIM_`) foram convertidos por `scripts/anonimizar_kit_antigo.py` em `dados_teste/tiradentes/SIM_TIR_*.csv`: fornecedores viram "Fornecedor Simulado NN Ltda" com CNPJ ficticio (raiz 99.9xx.xxx, digitos validos) e atrativos viram nomes genericos ("Museu A", "Igreja B"). Eventos publicos mantem o nome real. Os originais sairam do repositorio (ficam no historico do git).
+
+**Por que:** regra 10 e demo (secao 0, regra 2): nada de nome real de pousada ou empresa ligado a numero simulado. Escolha do fundador: manter e renomear.
+
+---
+
+## 018 — Municipios de MG completos e casamento por nome (2026-12-15)
+
+**Decisoes:**
+1. O seed `municipios_mg.csv` tem os **853 municipios de MG**, gerado por `scripts/gerar_seed_municipios_mg.py` a partir da API de localidades do IBGE (nome oficial e microrregiao) e do Censo 2022 (SIDRA, tabela 4709). Tiradentes: 7.744 habitantes. Antes eram 36 municipios com populacao estimada.
+2. Fontes que trazem so o **nome** do municipio (IEPHA, Cadastur) casam com o seed pela macro dbt `chave_nome` (sem acento, minusculo, so letras e numeros). O CAGED usa codigo de 6 digitos: casa pelos 6 primeiros do codigo IBGE.
+
+**Por que:** a regra 2 proibe tabela de municipio no codigo; o seed e dado de referencia publico, refeito por script.
+
+---
+
+## 019 — BOH: significado das colunas e fim de semana (2026-12-15)
+
+**Decisoes:**
+1. `uh_disponiveis` = UHs (quartos) da pousada; `uh_ocupadas_uteis` e `uh_ocupadas_fds` = media de UHs ocupadas por dia util e por dia de fim de semana.
+2. **Dia util = segunda a quinta; fim de semana = sexta a domingo** (Tiradentes e destino de fim de semana).
+3. Ocupacao do mes = (UHs uteis x dias uteis + UHs fds x dias fds) / (UHs x dias do mes).
+4. UHs ocupadas acima das disponiveis: a linha vai para `rejeicoes` (T1). Fim de semana vazio: a linha entra, a ocupacao daquela pousada usa so os dias uteis e vira aviso de qualidade (T8).
+5. O mes vem do nome do arquivo (`..._boh_2026-08.xlsx`); a tabela ganhou `ano` e `mes` (migracao 013).
+
+**Por que:** o modelo de BOH do Observatorio MG nao foi baixado nesta etapa; as colunas seguem a demo (secao 5).
+
+---
+
+## 020 — Novo CAGED: recorte por municipio e atividades do turismo (2026-12-15)
+
+**Decisao:** Fecha a decisao 008. O coletor baixa o `CAGEDMOV<AAAAMM>.7z` (py7zr) para `armazenamento/cache/caged/`, guarda so as linhas de Tiradentes e dos 6 vizinhos e registra esse recorte como envio, com o nome e o SHA-256 do arquivo nacional em colunas. Quais atividades sao "turismo" fica no seed `cnae_turismo.csv` (Atividades Caracteristicas do Turismo por classe CNAE): o recorte guarda todas as atividades. Saldo de 12 meses = TUR13.
+
+**Por que:** o arquivo nacional (~48 MB por mes) nao cabe como envio; o hash do nacional preserva a evidencia (regra 3).
+
+---
+
+## 021 — Alertas da area: limites no dbt, texto no YAML (2026-12-15)
+
+**Decisao:** O modelo `pronta.alertas_turismo` calcula os 7 alertas da demo (R1 queda de repasse, R2 criterio zerado, prazo, arquivo nao enviado, ocupacao fora do normal, custo de evento, qualidade do dado) com os limites nas vars `alerta_*` do `dbt_project.yml` e entrega os numeros em `parametros`. O texto de 5 partes (o que, quanto, onde, quem age, proximo passo) fica em `config/alertas_turismo.yaml` e e montado por `vergov/consultas/alertas_texto.py` (painel e boletim usam o mesmo). A data de "hoje" e a macro `data_referencia()` (var, padrao `current_date`): os testes T1-T8 fixam 15/12/2026.
+
+**Por que:** antes os alertas R1/R2 estavam em Python com 25% e os orgaos escritos no codigo. O CLAUDE.md pede limite no `dbt_project.yml`; a demo pede regra em `config/alertas_turismo.yaml`: cada um ficou com uma parte, sem repeticao.
+
+---
+
+## 022 — Prazos de conformidade com fonte (2026-12-15)
+
+**Decisao:** `dados_manuais/tiradentes/prazos_conformidade.csv` (regra `manual_prazos_conformidade`), carregado pelo pipeline como qualquer envio. Conferidos em 15/12/2026:
+- ICMS Patrimonio Cultural, exercicio 2028: envio da documentacao pelo FTP do IEPHA ate **16/01/2027** (comunicado 01/2026 retificado).
+- ICMS Turismo, ano-referencia 2026: envio da documentacao a Secult-MG ate **01/02/2027** (Agencia Minas; Resolucao Secult 44/2021, art. 11).
+- Pontuacao provisoria do IEPHA e indice provisorio do ICMS Turismo: **a confirmar** (sem data publicada).
+Prazos de prestacao de contas de editais vem da planilha de editais (kit simulado).
+
+**Por que:** a demo pede a fonte de cada data e proibe inventar prazo.

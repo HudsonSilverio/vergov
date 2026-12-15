@@ -31,20 +31,4 @@ COMMENT ON TABLE tratada.repasse_icms IS
     'Repasses mensais de ICMS por criterio da Lei Robin Hood (FJP). '
     'Criterios de interesse: Turismo, Patrimonio Cultural, Esportes.';
 
--- View para a secretaria de cultura e turismo
-CREATE OR REPLACE VIEW sec_cultura_turismo.v_repasse_icms AS
-SELECT
-    id AS repasse_id,
-    cod_ibge,
-    ano,
-    mes,
-    criterio,
-    indice,
-    valor_rs,
-    fonte,
-    criado_em
-FROM tratada.repasse_icms
-WHERE cod_ibge = '3168804';
-
--- Conceder permissao de leitura
-GRANT SELECT ON sec_cultura_turismo.v_repasse_icms TO sec_cultura_turismo_ro;
+-- A view da secretaria fica em vergov/banco/views/ (decisao 012).

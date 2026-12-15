@@ -1,0 +1,50 @@
+contrato_id;fornecedor;cnpj;objeto;tipo;valor;data_inicio;data_fim;evento_relacionado;situacao
+CT-001/2023;Fornecedor Simulado 01 Ltda;99.900.001/0001-50;Locação de tendas e estrutura de apoio à Mostra de Cinema;locacao;96100.00;17/12/2023;18/02/2024;EVT-2024-01;encerrado
+CT-002/2023;Fornecedor Simulado 02 Ltda;99.900.002/0001-02;Hospedagem de convidados e equipe da Mostra de Cinema;servico;41200.00;29/12/2023;24/02/2024;EVT-2024-01;encerrado
+CT-001/2024;Fornecedor Simulado 03 Ltda;99.900.003/0001-49;Limpeza urbana reforçada durante a Mostra de Cinema;servico;27500.00;03/01/2024;07/02/2024;EVT-2024-01;encerrado
+CT-002/2024;Fornecedor Simulado 04 Ltda;99.900.004/0001-93;Sonorização e iluminação cênica do Carnaval;servico;62900.00;07/01/2024;24/02/2024;EVT-2024-02;encerrado
+CT-003/2024;Fornecedor Simulado 05 Ltda;99.900.005/0001-38;Locação de palco, tendas e estrutura metálica para o Carnaval;locacao;69100.00;11/01/2024;25/02/2024;EVT-2024-02;encerrado
+CT-004/2024;Fornecedor Simulado 06 Ltda;99.900.006/0001-82;Contratação de bandas e trios para o Carnaval (inexigibilidade);servico;56600.00;11/01/2024;14/03/2024;EVT-2024-02;encerrado
+CT-005/2024;Fornecedor Simulado 07 Ltda;99.900.007/0001-27;Locação de sanitários químicos para o Carnaval;locacao;15700.00;24/01/2024;03/03/2024;EVT-2024-02;encerrado
+CT-006/2024;Fornecedor Simulado 08 Ltda;99.900.008/0001-71;Segurança desarmada e controle de acesso no Carnaval;servico;31400.00;26/01/2024;04/03/2024;EVT-2024-02;encerrado
+CT-007/2024;Fornecedor Simulado 09 Ltda;99.900.009/0001-16;Locação de veículo utilitário para a Secretaria (12 meses);locacao;43200.00;01/02/2024;31/01/2025;;encerrado
+CT-008/2024;Fornecedor Simulado 10 Ltda;99.900.010/0001-40;Montagem de estruturas expositivas do Festival de Fotografia;servico;13500.00;08/03/2024;16/04/2024;EVT-2024-03;encerrado
+CT-009/2024;Fornecedor Simulado 04 Ltda;99.900.004/0001-93;Sonorização e iluminação da Semana da Inconfidência;servico;11700.00;15/03/2024;12/05/2024;EVT-2024-05;encerrado
+CT-010/2024;Fornecedor Simulado 11 Ltda;99.900.011/0001-95;Restauração das Capelas dos Passos da Paixão (pintura e cobertura);servico;61800.00;08/04/2024;06/09/2024;;encerrado
+CT-011/2024;Fornecedor Simulado 05 Ltda;99.900.005/0001-38;Locação de palco e sonorização para o Encontro de Motos;locacao;27700.00;28/04/2024;01/06/2024;EVT-2024-06;encerrado
+CT-012/2024;Fornecedor Simulado 12 Ltda;99.900.012/0001-30;Fornecimento e instalação de placas de sinalização turística;material;19800.00;03/06/2024;02/08/2024;;encerrado
+CT-013/2024;Fornecedor Simulado 01 Ltda;99.900.001/0001-50;Locação de tendas para o Festival de Cerâmica;locacao;13400.00;08/06/2024;10/08/2024;EVT-2024-10;rescindido
+CT-014/2024;Fornecedor Simulado 13 Ltda;99.900.013/0001-84;Fornecimento de troféus, medalhas e bolas para o Torneio Municipal;material;4800.00;16/07/2024;18/11/2024;EVT-2024-12;encerrado
+CT-015/2024;Fornecedor Simulado 02 Ltda;99.900.002/0001-02;Hospedagem de chefs convidados do Festival de Gastronomia;servico;21800.00;24/07/2024;18/09/2024;EVT-2024-11;encerrado
+CT-016/2024;Fornecedor Simulado 01 Ltda;99.900.001/0001-50;Locação de tendas e cozinhas-show do Festival de Gastronomia;locacao;65400.00;30/07/2024;16/09/2024;EVT-2024-11;encerrado
+CT-017/2024;Fornecedor Simulado 04 Ltda;99.900.004/0001-93;Sonorização e iluminação do Festival de Gastronomia;servico;32700.00;02/08/2024;27/09/2024;EVT-2024-11;encerrado
+CT-018/2024;Fornecedor Simulado 10 Ltda;99.900.010/0001-40;Cenografia e montagem de espaços cênicos – Tiradentes em Cena;servico;12400.00;30/08/2024;08/10/2024;EVT-2024-14;encerrado
+CT-019/2024;Fornecedor Simulado 04 Ltda;99.900.004/0001-93;Sonorização e iluminação cênica – Tiradentes em Cena;servico;10300.00;05/09/2024;15/10/2024;EVT-2024-14;encerrado
+CT-020/2024;Fornecedor Simulado 14 Ltda;99.900.014/0001-29;Fornecimento de lanches para coral e apresentações natalinas;material;3200.00;10/11/2024;23/01/2025;EVT-2024-17;encerrado
+CT-021/2024;Fornecedor Simulado 15 Ltda;99.900.015/0001-73;Decoração e iluminação natalina do Centro Histórico;servico;29200.00;18/11/2024;16/01/2025;EVT-2024-17;encerrado
+CT-022/2024;Fornecedor Simulado 16 Ltda;99.900.016/0001-18;Impressão de material de divulgação do calendário de eventos 2025;material;11600.00;02/12/2024;30/04/2025;;rescindido
+CT-023/2024;Fornecedor Simulado 02 Ltda;99.900.002/0001-02;Hospedagem de convidados e equipe da Mostra de Cinema;servico;52900.00;20/12/2024;19/02/2025;EVT-2025-01;encerrado
+CT-024/2024;Fornecedor Simulado 01 Ltda;99.900.001/0001-50;Locação de tendas e estrutura de apoio à Mostra de Cinema;locacao;123400.00;24/12/2024;19/02/2025;EVT-2025-01;encerrado
+CT-001/2025;Fornecedor Simulado 03 Ltda;99.900.003/0001-49;Limpeza urbana reforçada durante a Mostra de Cinema;servico;35300.00;11/01/2025;20/02/2025;EVT-2025-01;encerrado
+CT-002/2025;Fornecedor Simulado 04 Ltda;99.900.004/0001-93;Sonorização e iluminação cênica do Carnaval;servico;77400.00;26/01/2025;20/03/2025;EVT-2025-02;encerrado
+CT-003/2025;Fornecedor Simulado 07 Ltda;99.900.007/0001-27;Locação de sanitários químicos para o Carnaval;locacao;19400.00;27/01/2025;26/03/2025;EVT-2025-02;encerrado
+CT-004/2025;Fornecedor Simulado 08 Ltda;99.900.008/0001-71;Segurança desarmada e controle de acesso no Carnaval;servico;38700.00;01/02/2025;19/03/2025;EVT-2025-02;encerrado
+CT-005/2025;Fornecedor Simulado 09 Ltda;99.900.009/0001-16;Locação de veículo utilitário para a Secretaria (12 meses);locacao;45600.00;01/02/2025;31/01/2026;;vigente
+CT-006/2025;Fornecedor Simulado 05 Ltda;99.900.005/0001-38;Locação de palco, tendas e estrutura metálica para o Carnaval;locacao;85200.00;02/02/2025;18/03/2025;EVT-2025-02;encerrado
+CT-007/2025;Fornecedor Simulado 16 Ltda;99.900.016/0001-18;Impressão de mapas turísticos e guia do visitante (20 mil exemplares);material;18500.00;10/02/2025;10/04/2025;;encerrado
+CT-008/2025;Fornecedor Simulado 06 Ltda;99.900.006/0001-82;Contratação de bandas e trios para o Carnaval (inexigibilidade);servico;69700.00;16/02/2025;02/04/2025;EVT-2025-02;encerrado
+CT-009/2025;Fornecedor Simulado 17 Ltda;99.900.017/0001-62;Manutenção e hospedagem do portal de turismo de Tiradentes (12 meses);servico;9800.00;01/03/2025;28/02/2026;;vigente
+CT-010/2025;Fornecedor Simulado 10 Ltda;99.900.010/0001-40;Montagem de estruturas expositivas do Festival de Fotografia;servico;15000.00;06/03/2025;03/04/2025;EVT-2025-03;encerrado
+CT-011/2025;Fornecedor Simulado 04 Ltda;99.900.004/0001-93;Sonorização e iluminação da Semana da Inconfidência;servico;15500.00;31/03/2025;15/05/2025;EVT-2025-05;encerrado
+CT-012/2025;Fornecedor Simulado 05 Ltda;99.900.005/0001-38;Locação de palco e sonorização para o Encontro de Motos;locacao;37400.00;13/04/2025;11/06/2025;EVT-2025-06;encerrado
+CT-013/2025;Fornecedor Simulado 13 Ltda;99.900.013/0001-84;Aquisição de material esportivo para escolinhas e espaços de lazer;material;14200.00;14/04/2025;13/06/2025;;encerrado
+CT-014/2025;Fornecedor Simulado 11 Ltda;99.900.011/0001-95;Restauração do Chafariz de São José (cantaria, bicas e sistema hidráulico);servico;147600.00;05/05/2025;31/10/2025;;encerrado
+CT-015/2025;Fornecedor Simulado 01 Ltda;99.900.001/0001-50;Locação de tendas para o Festival de Cerâmica;locacao;14900.00;17/06/2025;04/08/2025;EVT-2025-10;encerrado
+CT-016/2025;Fornecedor Simulado 13 Ltda;99.900.013/0001-84;Fornecimento de troféus, medalhas e bolas para o Torneio Municipal;material;4400.00;20/07/2025;14/11/2025;EVT-2025-12;rescindido
+CT-017/2025;Fornecedor Simulado 02 Ltda;99.900.002/0001-02;Hospedagem de chefs convidados do Festival de Gastronomia;servico;28500.00;21/07/2025;24/09/2025;EVT-2025-11;encerrado
+CT-018/2025;Fornecedor Simulado 04 Ltda;99.900.004/0001-93;Sonorização e iluminação do Festival de Gastronomia;servico;42700.00;25/07/2025;15/09/2025;EVT-2025-11;encerrado
+CT-019/2025;Fornecedor Simulado 01 Ltda;99.900.001/0001-50;Locação de tendas e cozinhas-show do Festival de Gastronomia;locacao;85400.00;08/08/2025;11/09/2025;EVT-2025-11;encerrado
+CT-020/2025;Fornecedor Simulado 10 Ltda;99.900.010/0001-40;Cenografia e montagem de espaços cênicos – Tiradentes em Cena;servico;15700.00;16/08/2025;11/10/2025;EVT-2025-14;encerrado
+CT-021/2025;Fornecedor Simulado 04 Ltda;99.900.004/0001-93;Sonorização e iluminação cênica – Tiradentes em Cena;servico;13000.00;02/09/2025;11/10/2025;EVT-2025-14;encerrado
+CT-022/2025;Fornecedor Simulado 14 Ltda;99.900.014/0001-29;Fornecimento de lanches para coral e apresentações natalinas;material;4000.00;06/11/2025;26/01/2026;EVT-2025-17;vigente
+CT-023/2025;Fornecedor Simulado 15 Ltda;99.900.015/0001-73;Decoração e iluminação natalina do Centro Histórico;servico;36700.00;17/11/2025;23/01/2026;EVT-2025-17;vigente

@@ -602,6 +602,56 @@ div[data-baseweb="popover"] li:hover {
 .vg-pill--iso { background: rgba(251, 191, 36, 0.10); color: #FBBF24; }
 .vg-pill--iso .vg-pill-dot { background: #FBBF24; }
 
+/* Selo "Dado simulado" (demo, secao 9): contorno na cor mute, sem ambar
+   (reservado ao ISO) e sem cores de status. */
+.vg-selo-simulado {
+    display: inline-block;
+    border: 1px solid #9AA4B2;
+    color: #9AA4B2;
+    background: transparent;
+    border-radius: 999px;
+    padding: 1px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    vertical-align: middle;
+    margin-left: 6px;
+}
+.vg-selo-real {
+    display: inline-block;
+    color: #4C9BF5;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+/* Alerta de 5 partes: o que, quanto, onde, quem age, proximo passo */
+.vg-alerta5 {
+    background: #0E1218;
+    border: 1px solid #1A212B;
+    border-left: 4px solid #4C9BF5;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+}
+.vg-alerta5--critico { border-left-color: #F87171; }
+.vg-alerta5--atencao { border-left-color: #FACC15; }
+.vg-alerta5--informativo { border-left-color: #4C9BF5; }
+.vg-alerta5-titulo { color: #F2F5F9; font-weight: 600; font-size: 15px; }
+.vg-alerta5-grade {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 2px 12px;
+    margin-top: 8px;
+    font-size: 13px;
+}
+.vg-alerta5-rotulo { color: #9AA4B2; }
+.vg-alerta5-valor { color: #C3CBD6; }
+@media (max-width: 640px) {
+    .vg-alerta5-grade { grid-template-columns: 1fr; }
+}
+
 /* === VG-CHART (titulo e rodape de grafico) === */
 .vg-chart-title {
     font-family: 'Space Grotesk', sans-serif;

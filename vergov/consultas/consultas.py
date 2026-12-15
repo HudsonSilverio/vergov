@@ -14,7 +14,13 @@ Uso:
     df = c.despesas_por_funcao(exercicio=2024, bimestre=5)
 """
 
+import json
+import re
+import sys
+import time
+
 import pandas as pd
+from psycopg2 import sql as psql
 
 from vergov.banco.conexao import conectar
 
@@ -24,21 +30,56 @@ TIMEOUT_MS = 3000  # 3 segundos por consulta (PRD secao 8)
 class Consultas:
     """Porta unica de leitura para uma secretaria.
 
-    Cada instancia e vinculada a uma secretaria e le apenas
-    das views do schema sec_<secretaria>.
+    Cada instancia e vinculada a uma secretaria e le apenas das views do
+    schema sec_<secretaria>, com o papel de banco da secretaria (SET ROLE):
+    mesmo que uma consulta tente ler outra tabela, o banco recusa (regra 5).
+    Toda consulta fica registrada em auditoria.consultas (regra 8).
     """
 
-    def __init__(self, secretaria: str):
+    def __init__(self, secretaria: str, usuario: str | None = None):
+        if not re.fullmatch(r"[a-z][a-z0-9_]*", secretaria or ""):
+            raise ValueError(f"Secretaria invalida: {secretaria!r}")
         self.secretaria = secretaria
         self.schema = f"sec_{secretaria}"
+        self.papel = f"sec_{secretaria}_ro"
+        self.usuario = usuario
 
     def _consultar(self, sql: str, params: tuple = ()) -> pd.DataFrame:
-        """Executa SQL e retorna DataFrame. Conexao aberta e fechada a cada chamada."""
+        """Executa SQL com o papel da secretaria e devolve DataFrame.
+
+        Conexao aberta e fechada a cada chamada; limite de 3 s por consulta.
+        """
+        funcao = sys._getframe(1).f_code.co_name
+        inicio = time.monotonic()
         conn = conectar(statement_timeout=TIMEOUT_MS)
         try:
-            return pd.read_sql(sql, conn, params=params)
+            cursor = conn.cursor()
+            cursor.execute(psql.SQL("SET ROLE {}").format(psql.Identifier(self.papel)))
+            cursor.execute(sql, params or None)
+            colunas = [coluna[0] for coluna in cursor.description]
+            df = pd.DataFrame.from_records(cursor.fetchall(), columns=colunas, coerce_float=True)
+            cursor.execute("RESET ROLE;")
+            self._auditar(cursor, funcao, params, inicio, len(df))
+            conn.commit()
+            return df
         finally:
             conn.close()
+
+    def _auditar(self, cursor, funcao: str, params: tuple, inicio: float, linhas: int) -> None:
+        """Registra a consulta em auditoria.consultas (nunca apagada)."""
+        cursor.execute(
+            "INSERT INTO auditoria.consultas "
+            "(usuario, secretaria, funcao, parametros, duracao_ms, linhas_retorno) "
+            "VALUES (%s, %s, %s, %s, %s, %s);",
+            (
+                self.usuario,
+                self.secretaria,
+                funcao,
+                json.dumps(list(params), default=str),
+                int((time.monotonic() - inicio) * 1000),
+                linhas,
+            ),
+        )
 
     def municipio(self) -> pd.DataFrame:
         """Retorna dados do municipio da secretaria."""
@@ -187,7 +228,8 @@ class Consultas:
         sql = (
             f"SELECT evento_id, nome, tipo, data_inicio, data_fim, exercicio, "
             f"orcamento_previsto, despesa_realizada, publico_estimado, publico_real, "
-            f"patrocinio_captado, local, status, pct_execucao_evento, pct_publico_atingido "
+            f"patrocinio_captado, local, status, pct_execucao_evento, pct_publico_atingido, "
+            f"origem_recurso, situacao_prestacao_contas, custo_por_participante "
             f"FROM {self.schema}.v_eventos WHERE 1=1 "
         )
         params = []
@@ -221,7 +263,8 @@ class Consultas:
         sql = (
             f"SELECT edital_id, nome_edital, lei_base, valor_total, vagas, "
             f"data_abertura, data_encerramento, exercicio, "
-            f"inscritos, aprovados, valor_por_projeto, status, taxa_aprovacao "
+            f"inscritos, aprovados, valor_por_projeto, status, taxa_aprovacao, "
+            f"valor_pago, pct_pago, prazo_prestacao_contas, dias_para_prestacao_contas "
             f"FROM {self.schema}.v_editais WHERE 1=1 "
         )
         params = []
@@ -239,7 +282,7 @@ class Consultas:
         sql = (
             f"SELECT visitacao_id, nome, tipo, mes, ano, "
             f"visitantes, receita_ingresso, "
-            f"horario_funcionamento, necessita_manutencao "
+            f"horario_funcionamento, necessita_manutencao, ano_mes "
             f"FROM {self.schema}.v_visitacao WHERE 1=1 "
         )
         params = []
@@ -391,7 +434,7 @@ class Consultas:
         """
         sql = (
             f"SELECT repasse_id, cod_ibge, ano, mes, criterio, "
-            f"indice, valor_rs, fonte "
+            f"indice, valor_rs, fonte, ano_mes "
             f"FROM {self.schema}.v_repasse_icms WHERE 1=1 "
         )
         params = []
@@ -458,109 +501,134 @@ class Consultas:
         )
         return df["ano"].tolist() if not df.empty else []
 
-    # === ALERTAS DE TURISMO (baseados em dados reais de ICMS) ===
+    # === AREA DE TURISMO (demo de Tiradentes, D1-D4) ===
+
+    def icms_total_mensal(self, ano: int | None = None) -> pd.DataFrame:
+        """ICMS total do municipio e da area por mes (base do TUR02)."""
+        sql = (
+            f"SELECT ano, mes, ano_mes, icms_total_rs, icms_area_rs "
+            f"FROM {self.schema}.v_icms_total_mensal WHERE 1=1 "
+        )
+        params: list = []
+        if ano is not None:
+            sql += "AND ano = %s "
+            params.append(ano)
+        return self._consultar(sql + "ORDER BY ano_mes;", tuple(params))
+
+    def comparativo_icms(self, ano: int) -> pd.DataFrame:
+        """ICMS da area por municipio e criterio no ano (comparacao regional, dado publico)."""
+        return self._consultar(
+            f"SELECT cod_ibge, municipio, criterio, sum(valor_rs) AS total_rs, "
+            f"count(DISTINCT mes) AS meses, avg(indice) AS indice_medio "
+            f"FROM {self.schema}.v_comparativo_icms WHERE ano = %s "
+            f"GROUP BY cod_ibge, municipio, criterio ORDER BY municipio, criterio;",
+            (ano,),
+        )
+
+    def indices_icms(self, cod_ibge: str | None = None) -> pd.DataFrame:
+        """Serie mensal dos indices por criterio (aba Dinheiro)."""
+        sql = (
+            f"SELECT ano_mes, criterio, indice FROM {self.schema}.v_comparativo_icms "
+            f"WHERE cod_ibge = COALESCE(%s, (SELECT cod_ibge FROM {self.schema}.v_municipio)) "
+            f"ORDER BY ano_mes, criterio;"
+        )
+        return self._consultar(sql, (cod_ibge,))
+
+    def comparativo_patrimonio(self, exercicio: int | None = None) -> pd.DataFrame:
+        """Pontuacao do ICMS Patrimonio Cultural (IEPHA) - TUR04, dado publico."""
+        sql = (
+            f"SELECT cod_ibge, municipio, exercicio, politica_cultural, investimentos, "
+            f"inventario, soma_tombamentos, soma_registros, educacao_difusao, "
+            f"pontuacao_total, fonte FROM {self.schema}.v_comparativo_patrimonio WHERE 1=1 "
+        )
+        params: list = []
+        if exercicio is not None:
+            sql += "AND exercicio = %s "
+            params.append(exercicio)
+        return self._consultar(sql + "ORDER BY exercicio DESC, municipio;", tuple(params))
+
+    def comparativo_gasto_area(self) -> pd.DataFrame:
+        """Gasto da area no SICONFI (TUR05) por municipio e exercicio, dado publico."""
+        return self._consultar(
+            f"SELECT cod_ibge, municipio, populacao, exercicio, cultura_empenhado, "
+            f"desporto_lazer_empenhado, turismo_empenhado, total_empenhado, total_pago, fonte "
+            f"FROM {self.schema}.v_comparativo_gasto_area ORDER BY exercicio, municipio;"
+        )
+
+    def comparativo_oferta(self) -> pd.DataFrame:
+        """Oferta cadastrada no Cadastur por municipio e atividade (TUR14)."""
+        return self._consultar(
+            f"SELECT cod_ibge, municipio, data_referencia, atividade, quantidade, "
+            f"quantidade_regular, unidades_habitacionais, leitos, fonte "
+            f"FROM {self.schema}.v_comparativo_oferta ORDER BY municipio, atividade;"
+        )
+
+    def comparativo_emprego(self) -> pd.DataFrame:
+        """Empregos formais no turismo por municipio, mes e grupo (TUR13)."""
+        return self._consultar(
+            f"SELECT cod_ibge, municipio, ano_mes, grupo, admissoes, desligamentos, saldo, "
+            f"fonte FROM {self.schema}.v_comparativo_emprego ORDER BY ano_mes, municipio;"
+        )
+
+    def prazos_conformidade(self, dias: int | None = None) -> pd.DataFrame:
+        """Prazos (estaduais e de editais), com a fonte de cada data."""
+        sql = (
+            f"SELECT programa, etapa, data_limite, dias_restantes, responsavel, fonte, "
+            f"situacao_fonte, observacao, simulado FROM {self.schema}.v_prazos WHERE 1=1 "
+        )
+        params: list = []
+        if dias is not None:
+            sql += "AND dias_restantes BETWEEN 0 AND %s "
+            params.append(dias)
+        return self._consultar(sql + "ORDER BY data_limite NULLS LAST;", tuple(params))
+
+    def ocupacao_mensal(self) -> pd.DataFrame:
+        """TUR07, TUR08 e TUR09 por mes (simulado)."""
+        return self._consultar(
+            f"SELECT ano, mes, ano_mes, pousadas_amostra, uhs_amostra, taxa_ocupacao, "
+            f"taxa_ocupacao_uteis, taxa_ocupacao_fds, diarias, hospedes_amostra, receita, "
+            f"diaria_media, revpar, uhs_cadastur, hospedes_estimados, "
+            f"formula_hospedes_estimados, media_mesmo_mes_anos_anteriores, pousadas_sem_fds, "
+            f"simulado FROM {self.schema}.v_indicador_ocupacao ORDER BY ano_mes;"
+        )
+
+    def atendimentos_cat(self, ano_mes_inicio=None, ano_mes_fim=None) -> pd.DataFrame:
+        """Atendimentos no CAT por mes, tipo de publico e origem (TUR10, simulado)."""
+        sql = (
+            f"SELECT ano_mes, tipo_publico, uf_pais_origem, sum(quantidade) AS quantidade "
+            f"FROM {self.schema}.v_atendimento_cat WHERE 1=1 "
+        )
+        params: list = []
+        if ano_mes_inicio is not None:
+            sql += "AND ano_mes >= %s "
+            params.append(ano_mes_inicio)
+        if ano_mes_fim is not None:
+            sql += "AND ano_mes <= %s "
+            params.append(ano_mes_fim)
+        sql += "GROUP BY ano_mes, tipo_publico, uf_pais_origem ORDER BY ano_mes;"
+        return self._consultar(sql, tuple(params))
+
+    def atendimentos_cat_diarios(self, inicio, fim) -> pd.DataFrame:
+        """Atendimentos por dia num intervalo (antes, durante e depois de um evento)."""
+        return self._consultar(
+            f"SELECT data, sum(quantidade) AS quantidade FROM {self.schema}.v_atendimento_cat "
+            f"WHERE data BETWEEN %s AND %s GROUP BY data ORDER BY data;",
+            (inicio, fim),
+        )
+
+    def alertas_turismo_dados(self) -> pd.DataFrame:
+        """Alertas da area (dbt pronta.alertas_turismo); texto em alertas_texto.montar."""
+        return self._consultar(
+            f"SELECT alerta_chave, tipo, nivel, simulado, data_alerta, fonte, parametros "
+            f"FROM {self.schema}.v_alertas_turismo ORDER BY data_alerta DESC;"
+        )
 
     def alertas_turismo(self) -> list[dict]:
-        """Calcula alertas de turismo baseados nos dados reais de ICMS.
+        """Alertas da area com as 5 partes em texto, ordenados (critico primeiro)."""
+        from vergov.consultas.alertas_texto import montar, ordenar
 
-        Regras em config/alertas_turismo.yaml (anatomia de 5 partes).
-        R1: queda >25% no acumulado do ano vs mesmo periodo do ano anterior.
-        R2: criterio zerado em ano que recebia no anterior.
-
-        Returns:
-            Lista de dicts com nivel, titulo, detalhe, responsavel, proximo_passo.
-        """
-        alertas = []
-        try:
-            anos = self.anos_repasse_disponiveis()
-        except Exception:
-            return alertas
-
-        if len(anos) < 2:
-            return alertas
-
-        ano_atual = anos[0]
-        ano_anterior = anos[1]
-
-        try:
-            acum_atual = self.repasse_icms_acumulado_ano(ano_atual)
-            acum_anterior = self.repasse_icms_acumulado_ano(ano_anterior)
-        except Exception:
-            return alertas
-
-        if acum_atual.empty or acum_anterior.empty:
-            return alertas
-
-        orgaos = {
-            "Turismo": "Secult-MG",
-            "Esportes": "SEDESE",
-            "Patrimônio Cultural": "IEPHA-MG",
-        }
-
-        for _, row_ant in acum_anterior.iterrows():
-            criterio = row_ant["criterio"]
-            total_ant = float(row_ant["total_rs"])
-
-            # Buscar mesmo criterio no ano atual
-            row_atual = acum_atual[acum_atual["criterio"] == criterio]
-
-            if row_atual.empty:
-                total_at = 0.0
-                meses_at = 0
-            else:
-                total_at = float(row_atual.iloc[0]["total_rs"])
-                meses_at = int(row_atual.iloc[0]["meses"])
-
-            # Proporcionalizar o ano anterior ao mesmo numero de meses
-            meses_ant = int(row_ant["meses"])
-            if meses_ant > 0 and meses_at > 0:
-                total_ant_prop = total_ant / meses_ant * meses_at
-            else:
-                total_ant_prop = total_ant
-
-            # R2: criterio zerado
-            if total_at == 0 and total_ant > 0:
-                indice_ant = float(row_ant["indice_medio"])
-                alertas.append(
-                    {
-                        "nivel": "critico",
-                        "titulo": f"ICMS {criterio} zerado em {ano_atual}",
-                        "detalhe": (
-                            f"Indice = 0 em {ano_atual} "
-                            f"(ano anterior: {indice_ant:.6f}). "
-                            f"Em {ano_anterior} o repasse foi R$ {total_ant:,.2f}."
-                        ),
-                        "responsavel": "Secretaria de Turismo",
-                        "proximo_passo": ("Verificar habilitacao no programa e prazos de envio"),
-                        "fonte": "FJP - Lei Robin Hood",
-                    }
-                )
-                continue
-
-            # R1: queda >25%
-            if total_ant_prop > 0:
-                variacao = (total_at - total_ant_prop) / total_ant_prop * 100
-                if variacao < -25:
-                    orgao = orgaos.get(criterio, "orgao responsavel")
-                    alertas.append(
-                        {
-                            "nivel": "atencao",
-                            "titulo": f"Queda no ICMS {criterio}",
-                            "detalhe": (
-                                f"R$ {total_at:,.2f} contra R$ {total_ant_prop:,.2f} "
-                                f"no mesmo periodo ({variacao:+.0f}%). "
-                                f"Comparando {meses_at} meses de {ano_atual} "
-                                f"com proporcional de {ano_anterior}."
-                            ),
-                            "responsavel": "Secretaria de Turismo",
-                            "proximo_passo": (
-                                f"Verificar com a {orgao} o motivo da mudanca do indice"
-                            ),
-                            "fonte": "FJP - Lei Robin Hood",
-                        }
-                    )
-
-        return alertas
+        df = self.alertas_turismo_dados()
+        return ordenar([montar(linha) for linha in df.to_dict(orient="records")])
 
     # === HISTORICO DE ENVIOS ===
 
@@ -571,32 +639,18 @@ class Consultas:
         total de linhas extraidas e total de rejeicoes.
         """
         return self._consultar(
-            """
-            SELECT
-                e.envio_id,
-                e.nome_arquivo,
-                e.status,
-                e.mensagem_erro,
-                e.regra_id,
-                e.tamanho_bytes,
-                e.criado_em,
-                e.atualizado_em,
-                COALESCE(le.total_linhas, 0) AS total_linhas,
-                COALESCE(rej.total_rejeicoes, 0) AS total_rejeicoes
-            FROM bruta.envios e
-            LEFT JOIN (
-                SELECT envio_id, COUNT(*) AS total_linhas
-                FROM bruta.linhas_extraidas
-                GROUP BY envio_id
-            ) le ON le.envio_id = e.envio_id
-            LEFT JOIN (
-                SELECT envio_id, COUNT(*) AS total_rejeicoes
-                FROM tratada.rejeicoes
-                GROUP BY envio_id
-            ) rej ON rej.envio_id = e.envio_id
-            WHERE e.secretaria = %s
-            ORDER BY e.criado_em DESC
-            LIMIT %s;
-            """,
-            (self.secretaria, limite),
+            f"SELECT envio_id, nome_arquivo, status, mensagem_erro, regra_id, "
+            f"tamanho_bytes, criado_em, atualizado_em, total_linhas, total_rejeicoes, "
+            f"total_repetidos "
+            f"FROM {self.schema}.v_envios ORDER BY criado_em DESC LIMIT %s;",
+            (limite,),
+        )
+
+    def rejeicoes_envio(self, envio_id: int, limite: int = 20) -> pd.DataFrame:
+        """Motivos de rejeicao de um envio, com a linha do arquivo (para o upload)."""
+        return self._consultar(
+            f"SELECT numero_linha, aba_ou_pagina, campo, valor_original, motivo "
+            f"FROM {self.schema}.v_rejeicoes WHERE envio_id = %s "
+            f"ORDER BY numero_linha LIMIT %s;",
+            (envio_id, limite),
         )

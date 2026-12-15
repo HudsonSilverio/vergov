@@ -10,10 +10,21 @@ import pandas as pd
 import streamlit as st
 
 from vergov.consultas.consultas import Consultas
-from vergov.painel.componentes import alert_card, fmt_numero, kpi_card, status_pill
+from vergov.painel.componentes import (
+    alert_card,
+    alerta_5_partes,
+    fmt_numero,
+    kpi_card,
+    status_pill,
+)
 
 _TTL = 300
 _MAX_ALERTAS_VISIVEIS = 5
+
+
+@st.cache_data(ttl=_TTL, show_spinner=False)
+def _cached_alertas_turismo(secretaria: str) -> list[dict]:
+    return Consultas(secretaria).alertas_turismo()
 
 
 @st.cache_data(ttl=_TTL, show_spinner=False)
@@ -83,13 +94,30 @@ def mostrar(consultas: Consultas, usuario: dict):
         unsafe_allow_html=True,
     )
 
+    # === ALERTAS DA AREA DE TURISMO (5 partes, demo secao 8) ===
+    st.markdown(
+        '<div class="vg-chart-title">Turismo, cultura e esporte</div>',
+        unsafe_allow_html=True,
+    )
+    sec = consultas.secretaria
+    try:
+        alertas_turismo = _cached_alertas_turismo(sec)
+    except Exception:
+        alertas_turismo = []
+    if not alertas_turismo:
+        st.markdown(
+            '<div class="vg-card"><div class="vg-muted">Nenhum alerta da area.</div></div>',
+            unsafe_allow_html=True,
+        )
+    for alerta in alertas_turismo:
+        st.markdown(alerta_5_partes(alerta), unsafe_allow_html=True)
+    st.markdown("<br>", unsafe_allow_html=True)
+
     # === ALERTAS DA SECRETARIA ===
     st.markdown(
         '<div class="vg-chart-title">Alertas da Secretaria</div>',
         unsafe_allow_html=True,
     )
-
-    sec = consultas.secretaria
     alertas = _cached_alertas_secretaria(sec)
 
     if alertas.empty:
@@ -192,7 +220,7 @@ def mostrar(consultas: Consultas, usuario: dict):
             alert_card(
                 level=level,
                 title=af["mensagem"],
-                detail=f'{af["tipo_periodo"]} {af["periodo"]}',
+                detail=f"{af['tipo_periodo']} {af['periodo']}",
             ),
             unsafe_allow_html=True,
         )

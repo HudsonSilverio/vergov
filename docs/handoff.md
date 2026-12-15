@@ -56,60 +56,55 @@ Ultima atualizacao: 2026-12-15
 - [x] Streamlit Community Cloud + Postgres no Neon (requirements.txt, st.secrets). Fora do plano original (a Fatia 4 preve Oracle); serve para mostrar a demo.
 - [x] Redesign visual: mobile responsivo, componentes HTML (`vergov/painel/componentes.py`, `estilo.py`), KPIs, graficos com titulo-conclusao
 
-### Demo Tiradentes (docs/demo-turismo-tiradentes.md, etapas D0-D5)
-- [x] **D1** Coletor Robin Hood/FJP (`vergov/publicos/coletor_robin_hood.py`) + regra `regras/publico/fjp_robin_hood/valores_mes.yaml` + migracao 010 (`tratada.repasse_icms` + view) + aba Dinheiro (ICMS). Obs.: nao ha modelo dbt `fato_repasse_icms`; o painel le a view direto da tratada.
-- [~] **D2** Parcial: SICONFI coletado para Tiradentes (2023-2024); `config/alertas_turismo.yaml`; alertas R1/R2; abas Visao Geral, Prazos e Oferta e Empregos (placeholder). Fontes conferidas em 15/12 (decisoes 006-009).
-  - [x] **SICONFI DCA Anexo I-E** (15/12): `ColetorSiconfi.coletar_dca`, regra `regras/publico/siconfi/dca_anexo_i_e.yaml`, contrato `DespesaFuncaoAnual`, migracao 012 (`tratada.despesa_funcao_anual`), dbt `stg_despesa_funcao_anual` + `fato_despesa_funcao_anual` + teste empenhado >= liquidado >= pago, `tests/test_siconfi_dca.py` (28 testes, sem banco). Decisoes 010 e 011. **Rodado contra o banco em 15/12** (Docker Desktop reinstalado, banco novo): envios 1-4 = DCA 2024 e 2025 de Tiradentes (3168804) e SJDR (3162500); 1.059 registros, 29 linhas de total geral ignoradas pela regra, 1.030 validas, 0 rejeitadas; `fato_despesa_funcao_anual` com 232 linhas; teste empenhado >= liquidado >= pago passou.
-  - [ ] View `sec_cultura_turismo` para o DCA anual (ainda nao existe; criar quando o painel usar o dado)
-  - [ ] Conferir com a area: SJDR funcao 13 (Cultura) empenhou R$ 6,99 mi em 2024 e R$ 18,10 mi em 2025 (2,6x)
-  - [ ] Cadastur → IEPHA → CAGED (CAGED precisa de `py7zr`, aprovado para quando chegar la)
-  - [ ] `fato_repasse_icms` no dbt (faltou na D1)
-- [ ] **D3** Gerador do kit `SIM_TIR_TUR_*` + testes T1-T8 (so ha contratos e tabelas de CAT e BOH, migracao 011)
-- [~] **D4** 12 abas no dashboard; faltam pagina padrao de indicador, comparacao regional, boletim PDF, selo "simulado"
-- [ ] **D5** Assistente IA (`assistente.py` ainda so esqueleto, 7 metodos com NotImplementedError)
+### Correcao da base (15/12, decisoes 012-014)
+- [x] Banco do zero num comando: `uv run task preparar` (migracoes -> dbt build -> views). Views `sec_*` sairam das migracoes e ficam em `vergov/banco/views/` (recriadas depois de cada dbt build). Conferido num banco novo (`vergov_zero`).
+- [x] Pipeline unico (regra 1): `vergov/ingestao` (hash + original em `armazenamento/`, fora do git) -> `vergov/processador` (leitor -> validador -> conciliacao, fila com `FOR UPDATE SKIP LOCKED`) -> dbt + views. Upload e coletores usam o mesmo codigo.
+- [x] Bug: validador duplicava as linhas ao rodar de novo (novo status `lido`). Bug: envio ficava parado em `lido` se o validador caisse.
+- [x] Arquivo corrigido substitui o periodo sem apagar nada (staging usa o envio mais recente, macro `com_envio`); reenvio identico vai para `bruta.envios_repetidos` (T2).
+- [x] Regra 3: marts com `envio_id`/`linha_id`; dados da secretaria com municipio (`bruta.envios.cod_ibge` + `operacao.secretarias`).
+- [x] Regra 5 e 8: consultas com `SET ROLE sec_cultura_turismo_ro` e registro em `auditoria.consultas`.
+- [x] Leitor: cabecalho na linha N, aba, JSON aninhado, campos do nome do arquivo, filtro de linhas, so colunas mapeadas (LGPD), PDF com texto. Documentado em `regras/LEIA-ME.md`.
+- [x] Conversores: "1.234" = 1234, "R$ 1.234,56", datas em 10 formatos (T7).
+- [x] Kit antigo anonimizado (decisao 017); pre-commit instalado; `uv.lock` no git; 6 testes quebrados corrigidos.
 
-## Numeros atuais (15/12, banco novo com so o DCA carregado)
-- pytest: 146 passaram, 19 falharam. Nenhuma falha e do DCA (os 28 testes novos passaram):
-  - 13 (`test_consultas.py`, `test_contratos.py::TestTabelasSilver`): o banco novo so tem o DCA; faltam RREO/RGF de SJDR e o kit SIM da secretaria
-  - 3 (`test_excluir_envio.py`): o teste insere `regra_id` em `tratada.rejeicoes`, coluna que nenhuma migracao cria (o validador nao usa). Bug no teste.
-  - 3 (`test_graficos.py::TestLayoutTemaEscuro`): o grafico usa fundo transparente `rgba(0,0,0,0)` e o teste espera `#0E1218`. Teste desatualizado desde o redesign.
-- dbt build: 204/204 passando (29 modelos + 3 seeds + testes)
-- 12 migracoes SQL
-- 13 regras YAML
-- 13 contratos Pydantic
+### Demo Tiradentes (docs/demo-turismo-tiradentes.md, etapas D0-D5)
+- [x] **D0** base corrigida (acima).
+- [x] **D1** Robin Hood pelo pipeline (regra v2, todos os 18 criterios, decisao 016), `fato_repasse_icms`, teste dbt com os valores de referencia da secao 4.1, Tiradentes + 6 vizinhos, 2023-2026.
+- [x] **D2** IEPHA (PDF, 853 municipios; Tiradentes 32,00 e SJDR 34,70 conferem), Cadastur (14 conjuntos PJ, so MG, sem contato), SICONFI DCA (TUR05, funcoes 13/27 + 23.695) para os 7 municipios, Novo CAGED (12 meses, recorte por municipio, ACT no seed `cnae_turismo`). Seed com os 853 municipios de MG (Censo 2022). Decisoes 018 e 020.
+- [x] **D3** `scripts/gerar_kit_turismo.py` (semente fixa, identico byte a byte): BOH x 24 meses + corrigido, CAT diario, visitacao com aba Total, eventos, editais. T1-T8 em `tests/test_padroes_turismo.py`. Decisao 019.
+- [x] **D4** Pagina "Turismo" com as 7 abas, pagina padrao de indicador (exportar planilha e PDF), alertas de 5 partes (`pronta.alertas_turismo` + `config/alertas_turismo.yaml`, decisao 021), comparacao regional, boletim mensal em PDF (fpdf2 + matplotlib), selo "Dado simulado", prazos com fonte (decisao 022). Dashboard antigo virou "Gestao interna".
+- [ ] **D5** Assistente IA (fora do escopo por enquanto: falta escolher o modelo).
+
+## Numeros atuais (15/12, maquina do trabalho)
+- dbt build: 283/283 (29 modelos de tabela + views + 4 seeds + testes), banco local com todas as fontes da demo.
+- pytest (ultima rodada completa): 231 passaram, 1 falhou (`test_zero_rejeicoes`). A falha revelou um bug real
+  (CNAE com zero a esquerda rejeitado no CAGED); bug e teste foram corrigidos, mas a rodada completa depois da
+  correcao **nao foi conferida** (o reprocessamento do CAGED estava rodando quando a sessao parou).
+- 14 migracoes SQL, 17 regras YAML, 17 contratos Pydantic.
 
 ## Dividas conhecidas
-- `vergov/ingestao/` e `vergov/processador/` vazios: o upload chama o pipeline direto do painel, sem fila (Regra 1).
-- Views `sec_*` invalidam apos `dbt build` (decisao 005); recriacao ainda manual/no upload.
-- **Banco do zero nao sobe com um comando so:** as migracoes 007 e 009 criam views sobre tabelas `pronta.*` que so o dbt cria (dependencia circular). Em 15/12 foi preciso alternar migrar → dbt seed/run parcial → migrar (ver "Como rodar do zero"). Falta decidir a correcao (ex.: tirar as views `sec_*` das migracoes numeradas e criar num passo pos-dbt).
-- `dados_teste/uploads/` tem 7 arquivos sem prefixo `SIM_`: conferir se sao sinteticos (Regra 10).
-- `docs/layout-plataforma-streamlit.md` citado no roteiro da demo nao existe.
-- Decisoes do Robin Hood (API, valores de referencia) estao so no doc da demo, nao em `decisoes.md`.
-- Coletor do Robin Hood grava direto em `tratada.repasse_icms` sem passar pelo leitor/validador (Regra 1); a regra YAML dele nao e usada (decisao 011).
+- Views `*_legado` (3) continuam no schema `sec_cultura_turismo`, sem acesso. Apagar so com ok do fundador (regra 9).
+- Banco de teste `vergov_zero` (criado para conferir o banco do zero) continua no Postgres local. Apagar so com ok.
+- `docs/layout-plataforma-streamlit.md` citado no roteiro da demo nao existe: o painel segue `estilo.py` e a anatomia de 5 partes.
+- Neon / Streamlit Cloud nao recebeu as migracoes 013-014 nem os dados novos (falta `.env.neon` nesta maquina).
+- Painel novo (paginas Turismo e Indicadores, boletim PDF) **ainda nao foi aberto no navegador**: so importacao e lint conferidos.
+- D5 (IA) fora do escopo por enquanto.
 
-## Proximo passo
-1. Decidir a correcao da dependencia circular migracoes x dbt e corrigir os 6 testes quebrados (excluir_envio e graficos); recarregar RREO/RGF de SJDR e o kit SIM para os outros 13.
-2. D2 seguinte: Cadastur (coletor CKAN + casamento nome/UF → IBGE em regra YAML).
-3. Depois: IEPHA, CAGED, D3 (kit + T1-T8), D5 (IA; falta escolher o modelo).
+## Proximo passo (em casa)
+1. `/iniciar` (vai aplicar as migracoes 013 e 014 e rodar `task preparar`). Banco de casa tem dados antigos: conferir.
+2. Carregar a demo: `uv run task demo` (1o download do CAGED leva ~15 min) e rodar `uv run pytest`.
+3. Abrir o painel (`uv run task painel`) e revisar as 7 abas, a pagina de indicadores e o boletim PDF.
+4. Conferir a coluna `regra_id` em `tratada.rejeicoes` do banco de casa (a migracao 013 cria se faltar).
 
 ## Como rodar do zero
 ```bash
 docker compose up -d db
 uv sync --all-extras
-# Banco vazio: enquanto a dependencia circular existir (ver Dividas), alternar:
-uv run python -m vergov.banco.migrar      # aplica 001-006 e para na 007
-cd transformacao && DBT_PROFILES_DIR=. uv run dbt seed
-DBT_PROFILES_DIR=. uv run dbt run --select +fato_despesa_funcao +fato_despesa_pessoal +indicador_pessoal_rcl +indicador_execucao_funcao +alertas_fiscais +dim_municipio
-cd .. && uv run python -m vergov.banco.migrar   # aplica 007-008 e para na 009
-cd transformacao && DBT_PROFILES_DIR=. uv run dbt run --select +fato_orcamento_secretaria +fato_eventos +dim_patrimonio +fato_editais +fato_visitacao +fato_contratos +fato_pessoal +alertas_secretaria
-cd .. && uv run python -m vergov.banco.migrar   # aplica 009-012
-# Dados: coleta -> leitor -> validador
-uv run python -m vergov.leitor.leitor
-uv run python -m vergov.validador.validador
-cd transformacao && DBT_PROFILES_DIR=. uv run dbt build
-# dbt build derruba as views sec_*: reaplicar a 009 (psql) antes de usar o painel
-cd .. && uv run --extra dev pytest -v
-uv run streamlit run vergov/painel/app.py
+uv run --extra dev pre-commit install
+uv run task preparar     # migracoes + dbt build + views (banco novo ou existente)
+uv run task demo         # coleta fontes publicas + kit SIM_ + processa + dbt + views
+uv run --extra dev pytest
+uv run task painel
 ```
 
 ## Login de teste

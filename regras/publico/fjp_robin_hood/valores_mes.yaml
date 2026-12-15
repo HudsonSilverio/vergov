@@ -1,50 +1,54 @@
-# Regra de leitura: Lei Robin Hood — Fundacao Joao Pinheiro
-# Fonte: API JSON nao documentada (conferida em 14/12/2026)
-# Dados reais de qualquer municipio de MG
+# Regra de leitura: Lei Robin Hood — Fundacao Joao Pinheiro (ICMS por criterio)
+# Fonte: API JSON nao documentada (conferida em 14/12/2026, demo secao 4.1)
+# Dados reais de qualquer municipio de MG.
 #
 # API: GET robin-hood-config.fjp.mg.gov.br/api/valores/mes/{mes}/ano/{ano}/municipio/{id}/ordenado
-# Tiradentes: municipio_id=808, ibge6=316880, ibge7=3168804
-# Cuidados: max 1 req/s, cache local, guardar JSON bruto como evidencia
+# Cada mes traz valores.transferencias (R$ por criterio) e valores.indices
+# (indice por criterio). Le-se uma linha por transferencia e junta-se o indice
+# do mesmo criterio (pelo nome). TODOS os criterios entram: o ICMS total do
+# municipio (TUR02) e a soma deles (decisao 016). A area de turismo filtra
+# Turismo, Patrimonio Cultural e Esportes no dbt (var criterios_area_turismo).
 
 id: fjp_robin_hood_valores_mes
-versao: 1
+versao: 2
 tipo_dado: repasse_icms
 
-# Como reconhecer esse arquivo
 assinatura:
   formato: json
-  estrutura:
-    raiz: valores
-    secoes:
-      - indices
-      - transferencias
-      - dados_basicos
+  nome_arquivo: '^fjp_robin_hood_\d{7}_\d{4}_\d{2}\.json$'
+  campos_obrigatorios:
+    - mes_id
+    - ano
+    - ibge6
+    - nome
+    - valor
+  campo_identificador:
+    campo: categoria
+    valor: TRANSFERENCIA
 
-# Mapeamento: campo da API → campo do contrato Pydantic
+leitura:
+  registros: valores.transferencias
+  juntar:
+    - lista: valores.indices
+      chave: nome            # nome do criterio no indice...
+      com: nome              # ...casa com o nome do criterio na transferencia
+      campos:
+        valor: indice        # valor do indice vira o campo 'indice'
+  # O municipio (7 digitos) vem do nome do arquivo que o coletor gravou.
+  campos_do_nome: '^fjp_robin_hood_(?P<cod_ibge>\d{7})_\d{4}_\d{2}\.json$'
+  somente_colunas_mapeadas: true
+
 mapeamento:
-  transferencias:
-    nome: criterio
-    valor: valor_rs
-    municipio: municipio
-  indices:
-    nome: criterio
-    valor: indice
-  periodo:
-    mes_id: mes
-    ano: ano
+  ano: ano
+  mes_id: mes
+  nome: criterio
+  valor: valor_rs
+  indice: indice
+  ibge6: ibge6
 
-# Criterios de interesse para a secretaria de Turismo
-filtro_criterios:
-  - "Turismo"
-  - "Patrimônio Cultural"
-  - "Esportes"
+# Valores vem como texto no padrao brasileiro ("13.633,27"): o contrato
+# RepasseICMS converte com float_flexivel.
 
-# Conversao de numeros no formato brasileiro
-conversao:
-  tipo: numero_br
-  descricao: "Trocar ponto por nada, virgula por ponto (13.633,27 → 13633.27)"
-
-# Como carregar no banco
 carga:
   tabela_destino: tratada.repasse_icms
   modo: upsert
@@ -54,13 +58,5 @@ carga:
     - mes
     - criterio
 
-# Validacao
-validacao:
-  valor_rs:
-    min: 0
-  indice:
-    min: 0
-    max: 100
-
 conciliacao:
-  descricao: "Soma dos criterios filtrados bate com soma dos mesmos na API"
+  descricao: "Os valores de referencia da demo (secao 4.1) sao conferidos nos testes dbt"

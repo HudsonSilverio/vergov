@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: indicador_gasto_area_turismo
+    description: "TUR05: gasto municipal da area (funcoes 13 e 27 + subfuncao 23.695, var gasto_area_turismo), SICONFI DCA."
+    columns:
+      - name: cod_ibge
+        tests: [not_null]
+      - name: exercicio
+        tests: [not_null]
+
+  - name: indicador_ocupacao_mensal
+    description: "TUR07 (ocupacao), TUR08 (diaria media e RevPAR) e TUR09 (hospedes estimados, formula visivel). SIMULADO."
+    columns:
+      - name: ano_mes
+        tests: [not_null]
+      - name: taxa_ocupacao
+        description: "UH-dia ocupadas / UH-dia disponiveis x 100"
+        tests: [not_null]
+      - name: formula_hospedes_estimados
+        tests: [not_null]

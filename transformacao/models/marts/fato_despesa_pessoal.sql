@@ -7,6 +7,7 @@
 
 with pessoal as (
     select
+        envio_id,
         cod_ibge,
         exercicio,
         quadrimestre,
@@ -21,6 +22,7 @@ with pessoal as (
 
 pivotada as (
     select
+        envio_id,
         cod_ibge,
         exercicio,
         quadrimestre,
@@ -33,11 +35,12 @@ pivotada as (
         sum(case when tipo_valor like '%sobre a RCL%' then valor else 0 end)
             as pct_rcl
     from pessoal
-    group by cod_ibge, exercicio, quadrimestre, conta_rgf, cod_conta,
+    group by envio_id, cod_ibge, exercicio, quadrimestre, conta_rgf, cod_conta,
              poder, instituicao
 )
 
 select
+    p.envio_id,
     p.cod_ibge,
     p.exercicio,
     p.quadrimestre,

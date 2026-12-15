@@ -20,26 +20,40 @@ import streamlit as st
 def _recarregar_modulos() -> None:
     """Recarrega modulos internos em ordem de dependencia durante dev no Streamlit."""
     ordem = [
+        "vergov.banco.conexao",
         "vergov.contratos._helpers",
+        "vergov.contratos.atendimento_cat",
         "vergov.contratos.contrato_secretaria",
         "vergov.contratos.despesa_funcao",
+        "vergov.contratos.despesa_funcao_anual",
         "vergov.contratos.despesa_pessoal",
         "vergov.contratos.edital_fomento",
         "vergov.contratos.evento",
+        "vergov.contratos.ocupacao_hoteleira",
         "vergov.contratos.orcamento_secretaria",
         "vergov.contratos.patrimonio",
         "vergov.contratos.pessoal",
+        "vergov.contratos.repasse_icms",
         "vergov.contratos.visitacao",
-        "vergov.validador.validador",
+        "vergov.ingestao.ingestao",
         "vergov.leitor.leitor",
+        "vergov.validador.validador",
+        "vergov.processador.conciliacao",
+        "vergov.banco.views",
+        "vergov.processador.processador",
+        "vergov.consultas.alertas_texto",
         "vergov.consultas.consultas",
+        "vergov.consultas.indicadores_turismo",
         "vergov.acesso.autenticacao",
         "vergov.painel.estilo",
         "vergov.painel.componentes",
         "vergov.painel.graficos",
+        "vergov.painel.boletim",
         "vergov.painel.paginas.alertas",
         "vergov.painel.paginas.certificacao_iso",
         "vergov.painel.paginas.dashboard",
+        "vergov.painel.paginas.indicador",
+        "vergov.painel.paginas.turismo",
         "vergov.painel.paginas.upload",
     ]
     for nome in ordem:
@@ -61,7 +75,14 @@ def _cached_municipio(secretaria: str) -> pd.DataFrame:
     return Consultas(secretaria).municipio()
 
 
-from vergov.painel.paginas import alertas, certificacao_iso, dashboard, upload  # noqa: E402
+from vergov.painel.paginas import (  # noqa: E402
+    alertas,
+    certificacao_iso,
+    dashboard,
+    indicador,
+    turismo,
+    upload,
+)
 
 # === CONFIGURACAO DA PAGINA ===
 
@@ -102,7 +123,7 @@ def _tela_login():
         logo_login()
 
         st.markdown(
-            '<p class="login-subtitulo">' "Plataforma de dados para secretarias municipais" "</p>",
+            '<p class="login-subtitulo">Plataforma de dados para secretarias municipais</p>',
             unsafe_allow_html=True,
         )
 
@@ -147,17 +168,28 @@ def _tela_login():
 
 # Icones para cada pagina
 _ICONES_NAV = {
-    "Dashboard": "📊",
+    "Turismo": "🧭",
+    "Indicadores": "📈",
     "Alertas": "🔔",
+    "Gestao interna": "📊",
     "Certificacao ISO": "🏅",
     "Upload": "📎",
+}
+
+_PAGINAS = {
+    "Turismo": turismo,
+    "Indicadores": indicador,
+    "Alertas": alertas,
+    "Gestao interna": dashboard,
+    "Certificacao ISO": certificacao_iso,
+    "Upload": upload,
 }
 
 
 def _painel_secretaria():
     """Renderiza o painel apos login."""
     usuario = st.session_state.usuario
-    consultas = Consultas(usuario["secretaria"])
+    consultas = Consultas(usuario["secretaria"], usuario=usuario.get("email"))
 
     mun = _cached_municipio(usuario["secretaria"])
     nome_municipio = mun.iloc[0]["nome"] if not mun.empty else usuario["cod_ibge"]
@@ -219,14 +251,7 @@ def _painel_secretaria():
     )
 
     # === CONTEUDO ===
-    if pagina == "Dashboard":
-        dashboard.mostrar(consultas, usuario)
-    elif pagina == "Alertas":
-        alertas.mostrar(consultas, usuario)
-    elif pagina == "Certificacao ISO":
-        certificacao_iso.mostrar(consultas, usuario)
-    elif pagina == "Upload":
-        upload.mostrar(consultas, usuario)
+    _PAGINAS[pagina].mostrar(consultas, usuario)
 
 
 # === MAIN ===

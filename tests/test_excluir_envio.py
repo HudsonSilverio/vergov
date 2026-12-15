@@ -3,7 +3,8 @@ Testes da funcao _excluir_envio (cascata de exclusao).
 
 Garante que:
 - Exclusao remove envio e todos os dados derivados (Silver, rejeicoes, linhas)
-- Exclusao com regra_id invalida nao quebra (ignora Silver)
+- Exclusao sem regra ou com regra invalida tambem limpa a Silver (a chave
+  estrangeira impediria apagar o envio; bug corrigido em 15/12)
 - Exclusao de envio inexistente retorna ok (DELETE sem WHERE match)
 """
 
@@ -134,7 +135,7 @@ class TestExcluirEnvio:
             raise
 
     def test_exclui_sem_regra_id(self):
-        """Exclusao funciona quando regra_id e None (pula Silver)."""
+        """Exclusao funciona quando regra_id e None e limpa a Silver."""
         envio_id, _ = _criar_envio_teste()
         try:
             resultado = _excluir_envio(envio_id, None)
@@ -167,7 +168,7 @@ class TestExcluirEnvio:
         assert resultado["ok"] is True
 
     def test_exclui_com_regra_invalida(self):
-        """Exclusao com regra_id que nao esta em CONTRATOS ignora Silver."""
+        """Exclusao com regra_id que nao esta em CONTRATOS limpa a Silver."""
         envio_id, _ = _criar_envio_teste()
         try:
             resultado = _excluir_envio(envio_id, "regra_que_nao_existe")

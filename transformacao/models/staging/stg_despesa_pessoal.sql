@@ -1,12 +1,17 @@
--- Staging: despesa com pessoal e RCL (RGF Anexo 01).
--- Le da tabela Silver (tratada.despesa_pessoal) ja validada pelo Pydantic.
--- Padroniza nomes e tipos para a camada Gold.
+-- Staging: despesa com pessoal e RCL (SICONFI RGF Anexo 01).
+-- Um RGF retificado chega como outro envio: vale o mais recente de cada
+-- municipio x exercicio x quadrimestre (decisao 013).
 
 {{ config(materialized='view', schema='tratada') }}
+
+with base as (
+    {{ com_envio(source('tratada', 'despesa_pessoal'), 't.cod_ibge, t.exercicio, t.periodo') }}
+)
 
 select
     id                              as despesa_pessoal_id,
     envio_id,
+    linha_id,
     exercicio,
     periodo                         as quadrimestre,
     cod_ibge,
@@ -19,4 +24,5 @@ select
     instituicao,
     criado_em
 
-from {{ source('tratada', 'despesa_pessoal') }}
+from base
+where envio_id = ultimo_envio_id

@@ -26,6 +26,15 @@ class Evento(BaseModel):
     patrocinio_captado: float = 0.0
     local: str | None = None
     status: str = "planejado"
+    origem_recurso: str | None = None  # proprio, icms, pnab, incentivo
+    situacao_prestacao_contas: str | None = None
+
+    @field_validator("origem_recurso", "situacao_prestacao_contas", mode="before")
+    @classmethod
+    def texto_minusculo(cls, v):
+        if v is None or str(v).strip() == "":
+            return None
+        return str(v).strip().lower().replace(" ", "_")
 
     @field_validator("tipo")
     @classmethod
