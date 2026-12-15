@@ -18,6 +18,8 @@ sources:
         description: "Linhas que falharam na validacao Pydantic"
       - name: despesa_funcao
         description: "Despesa por funcao/subfuncao (RREO Anexo 02) validada"
+      - name: despesa_funcao_anual
+        description: "Despesa anual por funcao/subfuncao (SICONFI DCA Anexo I-E) validada"
       - name: despesa_pessoal
         description: "Despesa com pessoal e RCL (RGF Anexo 01) validada"
       - name: orcamento_secretaria

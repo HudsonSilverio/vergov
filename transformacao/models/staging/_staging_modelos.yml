@@ -60,3 +60,43 @@ models:
       - name: valor
         tests:
           - not_null
+
+  - name: stg_despesa_funcao_anual
+    description: >
+      Despesa anual por funcao/subfuncao do SICONFI DCA Anexo I-E, ja validada.
+      Mantem so o envio mais recente de cada municipio x exercicio (DCA retificado
+      nao soma em dobro).
+    columns:
+      - name: despesa_funcao_anual_id
+        tests:
+          - not_null
+          - unique
+      - name: exercicio
+        tests:
+          - not_null
+      - name: cod_ibge
+        tests:
+          - not_null
+      - name: tipo_valor
+        description: "Coluna do DCA (Despesas Empenhadas, Liquidadas, Pagas, Restos a Pagar)"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "Despesas Empenhadas"
+                  - "Despesas Liquidadas"
+                  - "Despesas Pagas"
+                  - "Inscrição de Restos a Pagar Não Processados"
+                  - "Inscrição de Restos a Pagar Processados"
+      - name: funcao_codigo
+        description: "Codigo da funcao com 2 digitos (ex.: 13 Cultura, 27 Desporto e Lazer)"
+        tests:
+          - not_null
+      - name: conta_codigo
+        description: "Funcao (13) ou funcao.subfuncao (23.695); 'demais' para FUxx - Demais Subfuncoes"
+        tests:
+          - not_null
+      - name: valor
+        tests:
+          - not_null

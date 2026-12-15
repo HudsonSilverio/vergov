@@ -119,3 +119,50 @@ models:
       - name: total_12_meses
         tests:
           - not_null
+
+  - name: fato_despesa_funcao_anual
+    description: >
+      Despesa do ano por funcao e subfuncao (SICONFI DCA Anexo I-E), uma linha por
+      municipio x exercicio x conta. Linhas de nivel 'funcao' somam o total do
+      municipio; linhas de nivel 'subfuncao' detalham a funcao. Base do TUR05
+      (gasto com Cultura 13, Desporto e Lazer 27 e Turismo 23.695).
+    columns:
+      - name: despesa_anual_chave
+        description: "cod_ibge-exercicio-conta_codigo"
+        tests:
+          - not_null
+          - unique
+      - name: cod_ibge
+        tests:
+          - not_null
+      - name: exercicio
+        tests:
+          - not_null
+      - name: conta_codigo
+        tests:
+          - not_null
+      - name: funcao_codigo
+        tests:
+          - not_null
+      - name: nivel
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["funcao", "subfuncao"]
+      - name: empenhado
+        tests:
+          - not_null
+      - name: liquidado
+        tests:
+          - not_null
+      - name: pago
+        tests:
+          - not_null
+      - name: envio_id
+        description: "Envio de origem (rastreabilidade ate o JSON baixado)"
+        tests:
+          - not_null
+      - name: fonte
+        tests:
+          - not_null

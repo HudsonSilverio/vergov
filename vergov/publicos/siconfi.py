@@ -1,7 +1,7 @@
 """
 Coletor de dados publicos do SICONFI (Tesouro Nacional).
 
-Baixa relatorios fiscais (RREO, RGF) de municipios via API REST,
+Baixa relatorios fiscais (RREO, RGF, DCA) de municipios via API REST,
 registra cada download como um envio no banco (com hash SHA-256)
 e salva o JSON original para rastreabilidade.
 
@@ -211,6 +211,44 @@ class ColetorSiconfi:
         nome = f"siconfi_rgf_{anexo_limpo}_{cod_ibge}_{exercicio}_quad{periodo}.json"
 
         fonte = f"siconfi_rgf_{anexo_limpo}"
+        return self._registrar_envio(dados, fonte, cod_ibge, nome)
+
+    def coletar_dca(
+        self,
+        cod_ibge: str,
+        exercicio: int,
+        anexo: str = "DCA-Anexo I-E",
+    ) -> int | None:
+        """Coleta DCA (balanco anual) de um municipio.
+
+        O Anexo I-E traz a despesa do ano por funcao e subfuncao
+        (empenhada, liquidada, paga e restos a pagar).
+
+        Args:
+            cod_ibge: Codigo IBGE do municipio (ex: '3168804')
+            exercicio: Ano (ex: 2025). Sai no ano seguinte.
+            anexo: Anexo do DCA (default: Anexo I-E - despesa por funcao)
+
+        Returns:
+            envio_id ou None se ja existia ou se a API nao retornou dados
+        """
+        print(f"Coletando DCA {anexo} de {cod_ibge}, exercicio {exercicio}...")
+
+        params = {
+            "an_exercicio": exercicio,
+            "no_anexo": anexo,
+            "id_ente": cod_ibge,
+        }
+        dados = self._baixar("dca", params)
+
+        if not dados:
+            print("  Nenhum dado retornado pela API.")
+            return None
+
+        anexo_limpo = anexo.replace(" ", "_").replace("-", "_").lower()
+        nome = f"siconfi_{anexo_limpo}_{cod_ibge}_{exercicio}.json"
+
+        fonte = f"siconfi_{anexo_limpo}"
         return self._registrar_envio(dados, fonte, cod_ibge, nome)
 
     def coletar_municipio_completo(

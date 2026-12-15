@@ -22,6 +22,7 @@ from vergov.banco.conexao import conectar as _conectar
 from vergov.contratos.atendimento_cat import AtendimentoCAT
 from vergov.contratos.contrato_secretaria import ContratoSecretaria
 from vergov.contratos.despesa_funcao import DespesaFuncao
+from vergov.contratos.despesa_funcao_anual import DespesaFuncaoAnual
 from vergov.contratos.despesa_pessoal import DespesaPessoal
 from vergov.contratos.edital_fomento import EditalFomento
 from vergov.contratos.evento import Evento
@@ -62,6 +63,23 @@ CONTRATOS = {
             "cod_conta",
             "valor",
             "rotulo",
+            "populacao",
+        ],
+    },
+    "siconfi_dca_anexo_i_e": {
+        "modelo": DespesaFuncaoAnual,
+        "tabela": "tratada.despesa_funcao_anual",
+        "campos": [
+            "envio_id",
+            "linha_id",
+            "exercicio",
+            "cod_ibge",
+            "instituicao",
+            "coluna",
+            "conta",
+            "funcao_codigo",
+            "subfuncao_codigo",
+            "valor",
             "populacao",
         ],
     },

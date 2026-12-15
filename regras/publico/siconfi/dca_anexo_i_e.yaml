@@ -1,0 +1,57 @@
+# Regra de leitura: SICONFI DCA Anexo I-E — Despesa anual por funcao e subfuncao
+# Fonte: API do Tesouro Nacional, endpoint /dca (conferida em 15/12/2026, decisao 006)
+# Dados reais de qualquer municipio. Traz a Prefeitura (nao o consorcio).
+#
+# Exemplo: /dca?an_exercicio=2025&no_anexo=DCA-Anexo I-E&id_ente=3168804
+# Atencao: cod_conta vem sempre "TotalDespesas"; o codigo da funcao sai do
+# texto da conta, no contrato DespesaFuncaoAnual (decisao 010).
+
+id: siconfi_dca_anexo_i_e
+versao: 1
+tipo_dado: despesa_funcao_anual
+
+# Como reconhecer esse arquivo
+assinatura:
+  formato: json
+  campos_obrigatorios:
+    - exercicio
+    - cod_ibge
+    - conta
+    - coluna
+    - valor
+  campo_identificador:
+    campo: anexo
+    valor: "DCA-Anexo I-E"
+
+# Mapeamento: campo da API → campo do contrato Pydantic
+mapeamento:
+  exercicio: exercicio
+  cod_ibge: cod_ibge
+  instituicao: instituicao
+  coluna: coluna
+  conta: conta
+  valor: valor
+  populacao: populacao
+
+# Linhas a ignorar: o total geral (soma de todas as funcoes).
+# Ele nao e funcao; serve so para conciliar (ver abaixo).
+ignorar_linhas:
+  - campo: conta
+    contem:
+      - "Despesas Exceto Intra"
+      - "Despesas Intra"
+
+# Como carregar no banco.
+# Um DCA retificado chega com outro hash e vira outro envio; o dbt usa so
+# o envio mais recente de cada municipio x exercicio (decisao 010).
+carga:
+  tabela_destino: tratada.despesa_funcao_anual
+  modo: substituir_periodo
+  chave_periodo:
+    - cod_ibge
+    - exercicio
+
+# Conciliacao: por coluna, a soma das linhas de funcao (sem subfuncao)
+# deve bater com a linha de total geral ignorada acima.
+conciliacao:
+  descricao: "soma(valor das funcoes NN) = valor de 'Despesas Exceto Intraorcamentarias', por coluna"

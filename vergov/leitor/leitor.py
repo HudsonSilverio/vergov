@@ -59,14 +59,19 @@ def identificar_regra(dados: list[dict], regras: dict[str, dict]) -> dict | None
 
     for regra in regras.values():
         assinatura = regra.get("assinatura", {})
+        campos_obrig = assinatura.get("campos_obrigatorios", [])
+        identificador = assinatura.get("campo_identificador")
+
+        # Regra sem nenhum criterio que o leitor entenda nunca reconhece
+        # um arquivo sozinha (senao casaria com qualquer arquivo).
+        if not campos_obrig and not identificador:
+            continue
 
         # Verifica campos obrigatorios
-        campos_obrig = assinatura.get("campos_obrigatorios", [])
         if not all(campo in primeiro for campo in campos_obrig):
             continue
 
         # Verifica campo identificador (ex: anexo = "RREO-Anexo 02")
-        identificador = assinatura.get("campo_identificador")
         if identificador:
             campo = identificador["campo"]
             valor_esperado = identificador["valor"]
