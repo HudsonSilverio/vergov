@@ -26,8 +26,10 @@ dados_teste/publico/
 .vscode/
 .idea/
 
-# claude code (memorias locais)
-.claude/
+# claude code (memorias e configuracoes locais)
+# Os comandos em .claude/commands/ vao para o git: servem nas duas maquinas.
+.claude/*
+!.claude/commands/
 
 # sistema
 .DS_Store
