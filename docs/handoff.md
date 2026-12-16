@@ -75,26 +75,32 @@ Ultima atualizacao: 2026-12-15
 - [x] **D4** Pagina "Turismo" com as 7 abas, pagina padrao de indicador (exportar planilha e PDF), alertas de 5 partes (`pronta.alertas_turismo` + `config/alertas_turismo.yaml`, decisao 021), comparacao regional, boletim mensal em PDF (fpdf2 + matplotlib), selo "Dado simulado", prazos com fonte (decisao 022). Dashboard antigo virou "Gestao interna".
 - [ ] **D5** Assistente IA (fora do escopo por enquanto: falta escolher o modelo).
 
-## Numeros atuais (15/12, maquina do trabalho)
+## Numeros atuais (15/12, maquina de casa M292)
 - dbt build: 283/283 (29 modelos de tabela + views + 4 seeds + testes), banco local com todas as fontes da demo.
-- pytest (ultima rodada completa): 231 passaram, 1 falhou (`test_zero_rejeicoes`). A falha revelou um bug real
-  (CNAE com zero a esquerda rejeitado no CAGED); bug e teste foram corrigidos, mas a rodada completa depois da
-  correcao **nao foi conferida** (o reprocessamento do CAGED estava rodando quando a sessao parou).
+- pytest: 230 passaram, 3 falharam, 0 pulados.
+  - `test_views_legadas_sem_acesso`: pre-existente (view legado nao existe em banco criado do zero).
+  - `test_t5_custo_por_participante` e `test_t6_prestacao_de_contas`: novas, provavelmente sensiveis a data (15/12/2026 vs datas do kit simulado). Investigar.
 - 14 migracoes SQL, 17 regras YAML, 17 contratos Pydantic.
+
+## Deploy remoto (Neon + Streamlit Cloud)
+- Neon atualizado: migracoes 001-014 aplicadas, dbt 283/283, views recriadas.
+- Kit SIM_ (41 arquivos) carregado e processado no Neon.
+- ~240 envios de fontes publicas (Robin Hood vizinhos, DCA, Cadastur, CAGED) ficaram com status `recebido` no Neon (download ok, processamento nao terminou por latencia de rede). O painel mostra os dados do kit simulado; para dados publicos completos, rodar o processador contra o Neon.
+- Streamlit Cloud funcional: login ok, SET ROLE ok.
 
 ## Dividas conhecidas
 - Views `*_legado` (3) continuam no schema `sec_cultura_turismo`, sem acesso. Apagar so com ok do fundador (regra 9).
 - Banco de teste `vergov_zero` (criado para conferir o banco do zero) continua no Postgres local. Apagar so com ok.
 - `docs/layout-plataforma-streamlit.md` citado no roteiro da demo nao existe: o painel segue `estilo.py` e a anatomia de 5 partes.
-- Neon / Streamlit Cloud nao recebeu as migracoes 013-014 nem os dados novos (falta `.env.neon` nesta maquina).
+- 2 testes novos falhando (T5, T6): investigar se sao sensiveis a data.
+- ~240 envios nao processados no Neon (fontes publicas).
 - Painel novo (paginas Turismo e Indicadores, boletim PDF) **ainda nao foi aberto no navegador**: so importacao e lint conferidos.
 - D5 (IA) fora do escopo por enquanto.
 
-## Proximo passo (em casa)
-1. `/iniciar` (vai aplicar as migracoes 013 e 014 e rodar `task preparar`). Banco de casa tem dados antigos: conferir.
-2. Carregar a demo: `uv run task demo` (1o download do CAGED leva ~15 min) e rodar `uv run pytest`.
-3. Abrir o painel (`uv run task painel`) e revisar as 7 abas, a pagina de indicadores e o boletim PDF.
-4. Conferir a coluna `regra_id` em `tratada.rejeicoes` do banco de casa (a migracao 013 cria se faltar).
+## Proximo passo
+1. Investigar as 2 falhas novas de teste (T5, T6) — provavelmente o kit simulado gera datas que mudam de comportamento conforme o dia atual.
+2. Abrir o painel (`uv run task painel`) e revisar as 7 abas, a pagina de indicadores e o boletim PDF.
+3. Processar os ~240 envios pendentes no Neon (rodar processador contra Neon, ou `carregar_dados_demo.py --sem-rede` com mais timeout).
 
 ## Como rodar do zero
 ```bash
