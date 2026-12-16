@@ -83,10 +83,12 @@ Ultima atualizacao: 2026-12-16
 - 15 migracoes SQL, 17 regras YAML, 17 contratos Pydantic de dados + 1 contrato de textos (ISO).
 
 ## Deploy remoto (Neon + Streamlit Cloud)
-- Neon atualizado ate a migracao 014 (falta a 015, o dbt e as views da ISO), dbt 283/283, views recriadas.
+- Neon atualizado em 16/12: migracoes 001-015 aplicadas, dbt 295/295, views recriadas; pagina ISO conferida contra o Neon (6 indicadores, mesmos valores do local).
 - Kit SIM_ (41 arquivos) carregado e processado no Neon.
-- ~240 envios de fontes publicas (Robin Hood vizinhos, DCA, Cadastur, CAGED) ficaram com status `recebido` no Neon (download ok, processamento nao terminou por latencia de rede). O painel mostra os dados do kit simulado; para dados publicos completos, rodar o processador contra o Neon.
-- Streamlit Cloud funcional: login ok, SET ROLE ok.
+- Envios no Neon (16/12): 374 aprovados, 2 aprovados com avisos, 3 com problema, 1 parado em `processando`. Os ~240 pendentes de antes ja foram processados.
+- App: https://vergov.streamlit.app (Streamlit Community Cloud, branch `trabalho`, `vergov/painel/app.py`). Deploy do codigo e automatico a cada push no `trabalho`; o banco Neon NAO: depois de migracao ou mudanca no dbt, rodar `task preparar` com as variaveis do `.env.neon` (linha `NEON_URL=`, nunca commitada).
+- Streamlit Cloud funcional: login ok, SET ROLE ok. Tela de login conferida em 16/12; a pagina ISO depois do login ainda nao foi vista no app remoto.
+- `.env.neon` existe na maquina do trabalho (nao na de casa, salvo se copiado).
 
 ## Dividas conhecidas
 - Views `*_legado` (3) continuam no schema `sec_cultura_turismo`, sem acesso. Apagar so com ok do fundador (regra 9).
@@ -96,14 +98,16 @@ Ultima atualizacao: 2026-12-16
 - Catalogo ISO: os 18 indicadores antigos (migracao 004) seguem com numeracao misturada de 2014 (ex.: "14.1 Seguranca" e "14.1 Recreacao" convivem). So afeta as outras secretarias.
 - ISO: metodo de cada indicador conferido so nas previas publicas da norma; conferir no texto (ABNT NBR ISO 37120:2021) antes de auditoria. Upload de lista de equipamentos e de areas de recreacao (17.1, 14.1, 14.2) ainda nao tem regra nem contrato.
 - `docs/demo-turismo-tiradentes.md` ainda fala em 7 abas com ISO dentro de Turismo (substituido pela decisao 023).
-- ~240 envios nao processados no Neon (fontes publicas).
+- Neon: 3 envios `com_problema` e 1 parado em `processando` (ver antes de mostrar a investidor).
+- Mensagem "Nenhum indicador ISO ligado a esta secretaria" confunde quando o banco esta sem a migracao 015: trocar por aviso de banco desatualizado.
 - Painel novo (paginas Turismo, Indicadores, Certificacao ISO, boletim PDF) **ainda nao foi aberto no navegador**: lint e renderizacao sem erro no AppTest do Streamlit conferidos.
 - D5 (IA) fora do escopo por enquanto.
 
-## Proximo passo
-1. Abrir o painel (`uv run task painel`) e revisar a pagina Certificacao ISO, as 6 abas de Turismo, a pagina de indicadores e o boletim PDF.
-2. Na maquina de casa: `/iniciar` (aplica a migracao 015) e investigar T5 e T6 comparando com o banco do trabalho.
-3. Processar os ~240 envios pendentes no Neon (rodar processador contra Neon, ou `carregar_dados_demo.py --sem-rede` com mais timeout).
+## Proximo passo (preparar a visita remota do investidor)
+1. Entrar em https://vergov.streamlit.app e revisar a pagina Certificacao ISO, as 6 abas de Turismo, a pagina de indicadores e o boletim PDF.
+2. No Streamlit Cloud, em Share: deixar o app publico ou convidar o e-mail do investidor; abrir o link antes da reuniao (o app dorme sem visitas).
+3. Conferir no Neon os 3 envios `com_problema` e o parado em `processando`.
+4. Na maquina de casa: `/iniciar` (aplica a migracao 015 no banco local) e investigar T5 e T6 comparando com o banco do trabalho.
 
 ## Como rodar do zero
 ```bash

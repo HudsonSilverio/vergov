@@ -235,6 +235,8 @@ Prazos de prestacao de contas de editais vem da planilha de editais (kit simulad
 - **5.7** = hospedes estimados no ano (TUR09) / populacao x 100 mil. Calculado sobre o BOH simulado. Ano com menos de 12 meses e marcado incompleto.
 - **17.1** = museus da lista de atrativos / populacao x 100 mil, **parcial** (faltam outras instituicoes culturais e as instalacoes esportivas). Conta museus por nome, porque o kit repete o mesmo museu com codigos diferentes.
 - **14.1 e 14.2**: sem dado, aparecem "a completar".
+- Populacao: `dim_municipio.populacao` (IBGE), a mesma para todos os anos da serie.
+- Ano incompleto: no 17.1 e no 17.3, o ano da `data_referencia()` (hoje) conta como incompleto; no 5.7, ano com menos de 12 meses de BOH. O grafico mostra esses anos em cinza e o cartao usa o ultimo ano completo.
 - Funcoes e tipos nas vars `iso_*` do `dbt_project.yml`; textos de "ja feito" e "como completar" em `config/iso_cultura_turismo.yaml`, validado pelo contrato `vergov/contratos/recomendacao_iso.py`.
 - A norma nao tem meta nem nota: a pagina mostra valor, fonte e serie, sem "bom" ou "ruim".
 
