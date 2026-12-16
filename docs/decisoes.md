@@ -223,3 +223,19 @@ Colunas disponiveis: Empenhadas, Liquidadas, Pagas, Restos a Pagar Processados e
 Prazos de prestacao de contas de editais vem da planilha de editais (kit simulado).
 
 **Por que:** a demo pede a fonte de cada data e proibe inventar prazo.
+---
+
+## 023 — ISO 37120 da secretaria de turismo e cultura (2026-12-16)
+
+**Decisao:** A pagina "Certificacao ISO" mostra so os indicadores da ISO 37120:2018 (norma vigente em 2026; no Brasil, ABNT NBR ISO 37120:2021; a 3a edicao, ISO/DIS 37120, ainda e rascunho) que dependem da secretaria: 17.1, 17.2 e 17.3 (Esporte e cultura), 14.1 e 14.2 (Recreacao) e 5.7 (estadias de visitantes, em Economia). A aba "ISO 37120" saiu da pagina Turismo. Os indicadores das outras secretarias nao aparecem.
+- Catalogo: migracao 015 acrescenta os 6 com a numeracao de 2018; os 18 antigos (migracao 004) nao mudam.
+- Valores: modelo dbt `pronta.indicador_iso_cultura_turismo` (municipio x indicador x ano), view `v_indicador_iso`.
+- **17.2** = empenhado nas funcoes 13 e 27 / empenhado em todas as funcoes (SICONFI DCA Anexo I-E). Dado real. E uma aproximacao: a norma fala em orcamento de "instalacoes" culturais e esportivas.
+- **17.3** = eventos dos tipos festival, feira e religioso / populacao x 100 mil. Esportivo fica fora (nao e evento cultural). Simulado.
+- **5.7** = hospedes estimados no ano (TUR09) / populacao x 100 mil. Calculado sobre o BOH simulado. Ano com menos de 12 meses e marcado incompleto.
+- **17.1** = museus da lista de atrativos / populacao x 100 mil, **parcial** (faltam outras instituicoes culturais e as instalacoes esportivas). Conta museus por nome, porque o kit repete o mesmo museu com codigos diferentes.
+- **14.1 e 14.2**: sem dado, aparecem "a completar".
+- Funcoes e tipos nas vars `iso_*` do `dbt_project.yml`; textos de "ja feito" e "como completar" em `config/iso_cultura_turismo.yaml`, validado pelo contrato `vergov/contratos/recomendacao_iso.py`.
+- A norma nao tem meta nem nota: a pagina mostra valor, fonte e serie, sem "bom" ou "ruim".
+
+**Por que:** o fundador pediu que a secretaria veja a sua parte na certificacao da prefeitura, so com indicadores que fazem sentido para ela e com os dados que ela ja tem. Numeracao e tipo (essencial/apoio) foram conferidos nas previas publicas da norma; o metodo detalhado esta no texto pago e deve ser conferido antes de uma auditoria.

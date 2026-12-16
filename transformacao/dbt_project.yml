@@ -75,6 +75,11 @@ vars:
     desporto_lazer: "27"
     turismo: "23.695"
 
+  # ISO 37120:2018, indicadores da secretaria de turismo e cultura (decisao 023)
+  iso_orcamento_cultura_esporte: ["13", "27"]   # 17.2: funcoes Cultura e Desporto e Lazer
+  iso_tipos_evento_cultural: ["festival", "feira", "religioso"]  # 17.3 (esportivo fica fora)
+  iso_tipos_instituicao_cultural: ["museu"]     # 17.1 (parcial: faltam instalacoes esportivas)
+
   # Alertas da area de turismo (demo, secao 8; textos em config/alertas_turismo.yaml)
   alerta_queda_repasse_pct: 25         # queda no acumulado do ano (R1)
   alerta_prazo_dias_atencao: 30        # prazo de conformidade: atencao

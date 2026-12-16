@@ -428,6 +428,34 @@ def grafico_barra_media(
     return fig
 
 
+def grafico_serie_anual(
+    anos: list[int],
+    valores: list[float],
+    completos: list[bool],
+    unidade: str = "",
+    cor: str = AZUL,
+    altura: int = 240,
+) -> go.Figure:
+    """Barras por ano para indicador ISO; ano incompleto em cor clara, com aviso no hover."""
+    cores = [cor if completo else GREY_SERIES for completo in completos]
+    textos = ["" if completo else " (ano incompleto)" for completo in completos]
+    fig = go.Figure(
+        go.Bar(
+            x=[str(a) for a in anos],
+            y=valores,
+            marker_color=cores,
+            marker_line_width=0,
+            customdata=textos,
+            hovertemplate=f"%{{x}}%{{customdata}}<br>%{{y:,.2f}} {unidade}<extra></extra>",
+        )
+    )
+    layout = _layout_base(altura, showlegend=False)
+    layout["yaxis"]["rangemode"] = "tozero"
+    layout["xaxis"]["type"] = "category"
+    fig.update_layout(**layout)
+    return fig
+
+
 def sparkline_svg(
     values: list[float],
     width: int = 60,

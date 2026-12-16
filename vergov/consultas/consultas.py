@@ -342,6 +342,7 @@ class Consultas:
                 i.numero_iso,
                 i.tema,
                 i.nome,
+                i.descricao,
                 i.tipo,
                 i.unidade,
                 i.formula,
@@ -360,11 +361,22 @@ class Consultas:
             LEFT JOIN catalogo_iso.indicador_fonte f
                 ON i.indicador_id = f.indicador_id
             WHERE isec.secretaria = %s
-            GROUP BY i.indicador_id, i.numero_iso, i.tema, i.nome,
+            GROUP BY i.indicador_id, i.numero_iso, i.tema, i.nome, i.descricao,
                      i.tipo, i.unidade, i.formula, isec.papel
             ORDER BY i.numero_iso;
             """,
             (secretaria,),
+        )
+
+    def iso_valores(self) -> pd.DataFrame:
+        """Valores por ano dos indicadores ISO 37120 da secretaria (dbt, decisao 023).
+
+        Indicador sem dado nao tem linha: o painel cruza com indicadores_iso().
+        """
+        return self._consultar(
+            f"SELECT indicador_id, numero_iso, ano, valor, numerador, denominador, unidade, "
+            f"tipo_dado, simulado, situacao, ano_completo, fonte, formula "
+            f"FROM {self.schema}.v_indicador_iso ORDER BY indicador_id, ano;"
         )
 
     def indicadores_iso_todos(self) -> pd.DataFrame:

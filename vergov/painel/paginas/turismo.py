@@ -1,11 +1,12 @@
 """
 Pagina da Secretaria de Turismo, Cultura, Esporte e Lazer (demo, secao 9).
 
-Sete abas: Visao geral, Dinheiro, Visitantes, Eventos, Oferta e empregos,
-Prazos e ISO 37120. Tres tipos de dado, sempre rotulados (demo, secao 0):
-real (fonte publica), simulado (selo "Dado simulado") e calculado (formula
-visivel). Leitura so por vergov/consultas (regra 4); cache com a secretaria
-na chave (regra 5), conexao nunca em cache.
+Seis abas: Visao geral, Dinheiro, Visitantes, Eventos, Oferta e empregos e
+Prazos (a ISO 37120 fica na pagina Certificacao ISO, decisao 023).
+Tres tipos de dado, sempre rotulados (demo, secao 0): real (fonte publica),
+simulado (selo "Dado simulado") e calculado (formula visivel). Leitura so por
+vergov/consultas (regra 4); cache com a secretaria na chave (regra 5), conexao
+nunca em cache.
 """
 
 from __future__ import annotations
@@ -813,40 +814,6 @@ def _prazos(c: Consultas) -> None:
 
 
 # ---------------------------------------------------------------------------
-# 7. ISO 37120
-# ---------------------------------------------------------------------------
-
-
-def _iso(c: Consultas) -> None:
-    st.markdown(
-        '<div class="vg-card"><div class="vg-kpi-label">ISO 37120 '
-        f"{status_pill('iso', 'definicao a confirmar')}</div>"
-        '<div class="vg-muted" style="margin-top:6px;">Secoes 14 (Recreacao) e 17 (Esporte e '
-        "cultura) ficam no campo desta secretaria. Os indicadores entram como "
-        '"definicao a confirmar" ate a conferencia na norma: nenhuma formula e inventada '
-        "(demo, secao 7).</div></div>",
-        unsafe_allow_html=True,
-    )
-    iso = _d(c, "indicadores_iso")
-    if iso.empty:
-        return
-    secoes = iso[iso["numero_iso"].astype(str).str.match(r"^(14|17)\.")]
-    tabela = secoes if not secoes.empty else iso
-    st.dataframe(
-        tabela[["numero_iso", "nome", "tipo", "fontes"]].rename(
-            columns={
-                "numero_iso": "Numero ISO",
-                "nome": "Indicador",
-                "tipo": "Tipo",
-                "fontes": "Fontes",
-            }
-        ),
-        width="stretch",
-        hide_index=True,
-    )
-
-
-# ---------------------------------------------------------------------------
 
 
 def mostrar(consultas: Consultas, usuario: dict) -> None:
@@ -865,10 +832,9 @@ def mostrar(consultas: Consultas, usuario: dict) -> None:
             "Eventos",
             "Oferta e empregos",
             "Prazos",
-            "ISO 37120",
         ]
     )
-    funcoes = [_visao_geral, _dinheiro, _visitantes, _eventos, _oferta_empregos, _prazos, _iso]
+    funcoes = [_visao_geral, _dinheiro, _visitantes, _eventos, _oferta_empregos, _prazos]
     for aba, funcao in zip(abas, funcoes, strict=True):
         with aba:
             funcao(consultas)

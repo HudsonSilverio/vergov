@@ -22,6 +22,7 @@ from vergov.painel.graficos import (
     grafico_histograma,
     grafico_linha,
     grafico_scatter,
+    grafico_serie_anual,
 )
 
 
@@ -75,6 +76,13 @@ class TestGraficosRetornamFigure:
     def test_barra_v(self):
         fig = grafico_barra_v(["A", "B", "C"], [10, 20, 30])
         assert isinstance(fig, go.Figure)
+
+    def test_serie_anual_ano_incompleto_em_cinza(self):
+        fig = grafico_serie_anual([2024, 2025], [1.0, 2.0], [True, False], unidade="%")
+        assert isinstance(fig, go.Figure)
+        cores = list(fig.data[0].marker.color)
+        assert cores[0] != cores[1]
+        assert fig.data[0].customdata[1] == " (ano incompleto)"
 
     def test_donut(self):
         fig = grafico_donut(["Bom", "Regular", "Precario"], [5, 3, 2])

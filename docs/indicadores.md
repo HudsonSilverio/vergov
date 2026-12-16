@@ -57,5 +57,13 @@ Indicador que usa dado simulado herda o rotulo "simulado".
 sexta a domingo. `uh_ocupadas_uteis` e `uh_ocupadas_fds` sao medias de UHs ocupadas
 por dia. Fim de semana vazio: a ocupacao do mes usa so os dias uteis daquela pousada.
 
-**ISO 37120:** secoes 14 (Recreacao) e 17 (Esporte e cultura), com `definicao_a_confirmar`
-ate a conferencia na norma.
+**ISO 37120:2018 (decisao 023):** pagina "Certificacao ISO", modelo `indicador_iso_cultura_turismo`.
+
+| ISO | Indicador | Calculo | Tipo | Situacao |
+|---|---|---|---|---|
+| 17.2 | % do orcamento em cultura e esporte | empenhado funcoes 13 e 27 / empenhado total x 100 (DCA) | real | com dado |
+| 17.3 | Eventos culturais por 100 mil hab. | eventos festival, feira, religioso / populacao x 100 mil | simulado | com dado |
+| 5.7 | Estadias de visitantes por 100 mil hab. | hospedes estimados (TUR09) / populacao x 100 mil | calculado | com dado |
+| 17.1 | Instituicoes culturais e esportivas por 100 mil hab. | museus / populacao x 100 mil | simulado | parcial |
+| 14.1 | m2 de recreacao coberta por hab. | sem dado | - | a completar |
+| 14.2 | m2 de recreacao ao ar livre por hab. | sem dado | - | a completar |

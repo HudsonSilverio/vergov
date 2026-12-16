@@ -1,6 +1,6 @@
 # Handoff — estado atual do projeto
 
-Ultima atualizacao: 2026-12-15
+Ultima atualizacao: 2026-12-16
 
 ## O que ja esta pronto
 
@@ -73,17 +73,17 @@ Ultima atualizacao: 2026-12-15
 - [x] **D2** IEPHA (PDF, 853 municipios; Tiradentes 32,00 e SJDR 34,70 conferem), Cadastur (14 conjuntos PJ, so MG, sem contato), SICONFI DCA (TUR05, funcoes 13/27 + 23.695) para os 7 municipios, Novo CAGED (12 meses, recorte por municipio, ACT no seed `cnae_turismo`). Seed com os 853 municipios de MG (Censo 2022). Decisoes 018 e 020.
 - [x] **D3** `scripts/gerar_kit_turismo.py` (semente fixa, identico byte a byte): BOH x 24 meses + corrigido, CAT diario, visitacao com aba Total, eventos, editais. T1-T8 em `tests/test_padroes_turismo.py`. Decisao 019.
 - [x] **D4** Pagina "Turismo" com as 7 abas, pagina padrao de indicador (exportar planilha e PDF), alertas de 5 partes (`pronta.alertas_turismo` + `config/alertas_turismo.yaml`, decisao 021), comparacao regional, boletim mensal em PDF (fpdf2 + matplotlib), selo "Dado simulado", prazos com fonte (decisao 022). Dashboard antigo virou "Gestao interna".
+- [x] **ISO 37120 da secretaria** (16/12, decisao 023): pagina "Certificacao ISO" so com os 6 indicadores da ISO 37120:2018 da secretaria (17.1 parcial, 17.2 real, 17.3 simulado, 5.7 calculado, 14.1 e 14.2 a completar), grafico por ano e "como completar" (`config/iso_cultura_turismo.yaml`). Migracao 015, modelo `indicador_iso_cultura_turismo`, view `v_indicador_iso`, consulta `iso_valores()`. Aba ISO saiu da pagina Turismo (agora 6 abas).
 - [ ] **D5** Assistente IA (fora do escopo por enquanto: falta escolher o modelo).
 
-## Numeros atuais (15/12, maquina de casa M292)
-- dbt build: 283/283 (29 modelos de tabela + views + 4 seeds + testes), banco local com todas as fontes da demo.
-- pytest: 230 passaram, 3 falharam, 0 pulados.
-  - `test_views_legadas_sem_acesso`: pre-existente (view legado nao existe em banco criado do zero).
-  - `test_t5_custo_por_participante` e `test_t6_prestacao_de_contas`: novas, provavelmente sensiveis a data (15/12/2026 vs datas do kit simulado). Investigar.
-- 14 migracoes SQL, 17 regras YAML, 17 contratos Pydantic.
+## Numeros atuais (16/12, maquina do trabalho DESKTOP-OIHC87J)
+- dbt build: 295/295 (30 modelos de tabela + views + 4 seeds + testes).
+- pytest: 252 passaram, 0 falharam, 0 pulados.
+  - Na maquina de casa (15/12) T5, T6 e `test_views_legadas_sem_acesso` falharam; aqui passaram em 16/12. Suspeita: diferenca do banco de casa (criado do zero), nao a data. Nao confirmado.
+- 15 migracoes SQL, 17 regras YAML, 17 contratos Pydantic de dados + 1 contrato de textos (ISO).
 
 ## Deploy remoto (Neon + Streamlit Cloud)
-- Neon atualizado: migracoes 001-014 aplicadas, dbt 283/283, views recriadas.
+- Neon atualizado ate a migracao 014 (falta a 015, o dbt e as views da ISO), dbt 283/283, views recriadas.
 - Kit SIM_ (41 arquivos) carregado e processado no Neon.
 - ~240 envios de fontes publicas (Robin Hood vizinhos, DCA, Cadastur, CAGED) ficaram com status `recebido` no Neon (download ok, processamento nao terminou por latencia de rede). O painel mostra os dados do kit simulado; para dados publicos completos, rodar o processador contra o Neon.
 - Streamlit Cloud funcional: login ok, SET ROLE ok.
@@ -92,14 +92,17 @@ Ultima atualizacao: 2026-12-15
 - Views `*_legado` (3) continuam no schema `sec_cultura_turismo`, sem acesso. Apagar so com ok do fundador (regra 9).
 - Banco de teste `vergov_zero` (criado para conferir o banco do zero) continua no Postgres local. Apagar so com ok.
 - `docs/layout-plataforma-streamlit.md` citado no roteiro da demo nao existe: o painel segue `estilo.py` e a anatomia de 5 partes.
-- 2 testes novos falhando (T5, T6): investigar se sao sensiveis a data.
+- T5 e T6 falharam na maquina de casa e passam na do trabalho: comparar os bancos.
+- Catalogo ISO: os 18 indicadores antigos (migracao 004) seguem com numeracao misturada de 2014 (ex.: "14.1 Seguranca" e "14.1 Recreacao" convivem). So afeta as outras secretarias.
+- ISO: metodo de cada indicador conferido so nas previas publicas da norma; conferir no texto (ABNT NBR ISO 37120:2021) antes de auditoria. Upload de lista de equipamentos e de areas de recreacao (17.1, 14.1, 14.2) ainda nao tem regra nem contrato.
+- `docs/demo-turismo-tiradentes.md` ainda fala em 7 abas com ISO dentro de Turismo (substituido pela decisao 023).
 - ~240 envios nao processados no Neon (fontes publicas).
-- Painel novo (paginas Turismo e Indicadores, boletim PDF) **ainda nao foi aberto no navegador**: so importacao e lint conferidos.
+- Painel novo (paginas Turismo, Indicadores, Certificacao ISO, boletim PDF) **ainda nao foi aberto no navegador**: lint e renderizacao sem erro no AppTest do Streamlit conferidos.
 - D5 (IA) fora do escopo por enquanto.
 
 ## Proximo passo
-1. Investigar as 2 falhas novas de teste (T5, T6) — provavelmente o kit simulado gera datas que mudam de comportamento conforme o dia atual.
-2. Abrir o painel (`uv run task painel`) e revisar as 7 abas, a pagina de indicadores e o boletim PDF.
+1. Abrir o painel (`uv run task painel`) e revisar a pagina Certificacao ISO, as 6 abas de Turismo, a pagina de indicadores e o boletim PDF.
+2. Na maquina de casa: `/iniciar` (aplica a migracao 015) e investigar T5 e T6 comparando com o banco do trabalho.
 3. Processar os ~240 envios pendentes no Neon (rodar processador contra Neon, ou `carregar_dados_demo.py --sem-rede` com mais timeout).
 
 ## Como rodar do zero

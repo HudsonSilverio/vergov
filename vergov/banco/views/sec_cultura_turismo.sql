@@ -269,6 +269,15 @@ JOIN bruta.envios e ON e.envio_id = r.envio_id
 LEFT JOIN bruta.linhas_extraidas l ON l.linha_id = r.linha_id
 WHERE e.secretaria = 'cultura_turismo';
 
+-- === ISO 37120:2018 (decisao 023) ===
+
+CREATE OR REPLACE VIEW sec_cultura_turismo.v_indicador_iso AS
+SELECT
+    indicador_id, numero_iso, ano, valor, numerador, denominador, unidade,
+    tipo_dado, simulado, situacao, ano_completo, fonte, formula, cod_ibge
+FROM pronta.indicador_iso_cultura_turismo
+WHERE cod_ibge = (SELECT cod_ibge FROM operacao.secretarias WHERE secretaria = 'cultura_turismo');
+
 -- === Permissoes (views recriadas perdem os GRANTs) ===
 -- So as views atuais; as *_legado (migracao 013) ficam sem acesso.
 GRANT USAGE ON SCHEMA sec_cultura_turismo TO sec_cultura_turismo_ro;

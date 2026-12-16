@@ -1,0 +1,91 @@
+# Pagina "Certificacao ISO" da Secretaria de Turismo, Cultura, Esporte e Lazer (decisao 023).
+#
+# Norma: ISO 37120:2018 (no Brasil, ABNT NBR ISO 37120:2021).
+# Os NUMEROS vem do dbt (pronta.indicador_iso_cultura_turismo); aqui ficam so os textos:
+# o que a secretaria ja faz e como completar o que falta, dentro do escopo dela.
+# Validado pelo contrato vergov/contratos/recomendacao_iso.py.
+#
+# Campos de cada indicador:
+#   ja_feito     o que a secretaria ja entrega para esse indicador
+#   falta        o que ainda falta (vazio = nada falta)
+#   responsavel  quem na secretaria cuida
+#   passos       como completar ou manter, em ordem
+#   fontes       de onde tirar o dado (confira antes de usar)
+
+norma: "ISO 37120:2018 (ABNT NBR ISO 37120:2021)"
+
+introducao: >-
+  A ISO 37120 mede a cidade inteira, e cada secretaria responde por uma parte.
+  Estes sao os indicadores da norma que dependem da Secretaria de Turismo,
+  Cultura, Esporte e Lazer. A norma nao define meta nem nota: ela pede o numero,
+  a fonte e a serie historica.
+
+indicadores:
+  cul_17_2:
+    ja_feito: "O numero sai do balanco anual (SICONFI DCA) que a prefeitura ja publica. Nada a enviar."
+    falta: ""
+    responsavel: "Secretaria, com apoio da Fazenda"
+    passos:
+      - "Conferir todo ano, depois da publicacao do DCA (ate 30 de abril), se o valor da area esta certo."
+      - "Para ficar mais perto da norma, separar no orcamento as acoes de manutencao de equipamentos culturais e esportivos e enviar a execucao pela pagina Upload."
+    fontes:
+      - "SICONFI, DCA Anexo I-E (coletado automaticamente)"
+
+  cul_17_3:
+    ja_feito: "A planilha de eventos enviada pela secretaria ja alimenta o indicador."
+    falta: ""
+    responsavel: "Setor de eventos e cultura"
+    passos:
+      - "Manter a planilha de eventos em dia, um envio por mes."
+      - "Classificar cada evento pelo tipo (festival, feira, religioso, esportivo) para separar os culturais."
+      - "Incluir os eventos de terceiros que a prefeitura apoia (cessao de espaco, estrutura)."
+    fontes:
+      - "Planilha de eventos da secretaria"
+
+  eco_5_7:
+    ja_feito: "O boletim de ocupacao das pousadas (BOH) e o Cadastur ja permitem estimar as estadias do ano."
+    falta: ""
+    responsavel: "Setor de turismo"
+    passos:
+      - "Receber o BOH de todas as pousadas da amostra ate o dia 10 de cada mes."
+      - "Aumentar a amostra de pousadas: quanto maior, menos a estimativa depende da expansao pelo Cadastur."
+      - "Incentivar o cadastro dos meios de hospedagem no Cadastur, que e a base da expansao."
+    fontes:
+      - "BOH das pousadas (envio mensal)"
+      - "Cadastur / Ministerio do Turismo (coletado automaticamente)"
+
+  cul_17_1:
+    ja_feito: "Os museus da lista de atrativos ja contam como instituicoes culturais."
+    falta: "Faltam as outras instituicoes culturais (bibliotecas, teatros, centros culturais) e todas as instalacoes esportivas publicas."
+    responsavel: "Setores de cultura e de esporte"
+    passos:
+      - "Montar uma lista unica de equipamentos: nome, tipo (cultural ou esportivo), endereco e se e publico."
+      - "Partir das listas oficiais e conferir no local o que ainda funciona."
+      - "Enviar a lista pela pagina Upload e atualizar uma vez por ano."
+    fontes:
+      - "IBGE, Pesquisa de Informacoes Basicas Municipais (MUNIC): blocos de cultura e de esporte"
+      - "Ibram, Cadastro Nacional de Museus"
+      - "Sistema Nacional de Bibliotecas Publicas"
+
+  rec_14_1:
+    ja_feito: "Ainda nao ha dado."
+    falta: "Falta a area, em m2, dos espacos publicos de recreacao cobertos (ginasios, centros comunitarios)."
+    responsavel: "Setor de esporte e lazer, com a Secretaria de Obras"
+    passos:
+      - "Listar os espacos cobertos de uso publico."
+      - "Pegar a area de cada um na planta ou no cadastro imobiliario (ou medir no local)."
+      - "Enviar a lista com a area em m2 pela pagina Upload e atualizar quando abrir ou fechar um espaco."
+    fontes:
+      - "Cadastro imobiliario e plantas da prefeitura"
+
+  rec_14_2:
+    ja_feito: "Ainda nao ha dado."
+    falta: "Falta a area, em m2, dos espacos publicos de recreacao ao ar livre (pracas, parques, quadras e campos abertos)."
+    responsavel: "Setor de esporte e lazer, com a Secretaria de Obras e Meio Ambiente"
+    passos:
+      - "Listar pracas, parques, quadras e campos abertos de uso publico."
+      - "Medir a area de cada um no cadastro da prefeitura ou num mapa digital."
+      - "Enviar a lista com a area em m2 pela pagina Upload e atualizar uma vez por ano."
+    fontes:
+      - "Cadastro imobiliario e plantas da prefeitura"
+      - "Mapa digital (ex.: OpenStreetMap) para medir areas"

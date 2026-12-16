@@ -9,6 +9,43 @@ models:
       - name: exercicio
         tests: [not_null]
 
+  - name: indicador_iso_cultura_turismo
+    description: >
+      Indicadores ISO 37120:2018 da secretaria de turismo e cultura (decisao 023):
+      17.2 orcamento em cultura e esporte (real), 17.3 eventos culturais (simulado),
+      5.7 estadias de visitantes (calculado) e 17.1 instituicoes culturais (parcial).
+      Funcoes e tipos nas vars iso_*. 14.1 e 14.2 ainda sem dado: nao geram linha.
+    columns:
+      - name: indicador_iso_chave
+        tests: [unique, not_null]
+      - name: cod_ibge
+        tests: [not_null]
+      - name: indicador_id
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['cul_17_1', 'cul_17_2', 'cul_17_3', 'eco_5_7']
+      - name: ano
+        tests: [not_null]
+      - name: valor
+        description: "Valor do indicador na unidade da coluna unidade"
+        tests: [not_null]
+      - name: tipo_dado
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['real', 'simulado', 'calculado']
+      - name: situacao
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['completo', 'parcial']
+      - name: formula
+        tests: [not_null]
+      - name: fonte
+        tests: [not_null]
+
   - name: indicador_ocupacao_mensal
     description: "TUR07 (ocupacao), TUR08 (diaria media e RevPAR) e TUR09 (hospedes estimados, formula visivel). SIMULADO."
     columns:
